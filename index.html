@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bobcat Holiday Classic | High School Varsity Bowling Tournament</title>
-  <script src="scores.js"></script>
   <style>
     :root {
       --kelly: #00843D;
@@ -184,6 +183,13 @@
       color: #6EE7A8;
     }
 
+    .live-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .status-badge {
       background: linear-gradient(135deg, var(--kelly) 0%, var(--kelly-dark) 100%);
       color: var(--white);
@@ -195,7 +201,44 @@
       border: 1px solid rgba(255, 255, 255, 0.3);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+    }
+
+    .live-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #86EFAC;
+      box-shadow: 0 0 0 0 rgba(134, 239, 172, 0.8);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(134, 239, 172, 0.75); }
+      70% { box-shadow: 0 0 0 6px rgba(134, 239, 172, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(134, 239, 172, 0); }
+    }
+
+    .refresh-now-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .refresh-now-btn:hover {
+      background: var(--kelly);
+      border-color: var(--white);
+    }
+
+    .refresh-now-btn:active {
+      transform: scale(0.97);
     }
 
     /* TWO-TIER NAVIGATION */
@@ -653,7 +696,6 @@
       position: relative;
       padding: 12px 10px 8px !important;
       background:
-        /* Horizontal silver ribbon */
         linear-gradient(
           180deg,
           transparent 0%,
@@ -664,7 +706,6 @@
           transparent 55%,
           transparent 100%
         ),
-        /* Vertical silver ribbon */
         linear-gradient(
           90deg,
           transparent 0%,
@@ -675,7 +716,6 @@
           transparent 56%,
           transparent 100%
         ),
-        /* Diagonal gold foil shimmer */
         repeating-linear-gradient(
           -45deg,
           rgba(255, 255, 255, 0.24) 0px,
@@ -683,7 +723,6 @@
           transparent 5px,
           transparent 11px
         ),
-        /* Rich Gold Foil Base */
         linear-gradient(135deg, #FEF08A 0%, #FACC15 48%, #CA8A04 100%) !important;
       border: 2.5px solid #94A3B8 !important;
       box-shadow: inset 0 0 0 1.5px #FFFFFF, 0 3px 8px rgba(0, 0, 0, 0.16);
@@ -695,7 +734,6 @@
       position: relative;
       padding: 12px 10px 8px !important;
       background:
-        /* Horizontal holiday red ribbon */
         linear-gradient(
           180deg,
           transparent 0%,
@@ -706,7 +744,6 @@
           transparent 55%,
           transparent 100%
         ),
-        /* Vertical holiday red ribbon */
         linear-gradient(
           90deg,
           transparent 0%,
@@ -717,7 +754,6 @@
           transparent 56%,
           transparent 100%
         ),
-        /* Diagonal silver foil shimmer */
         repeating-linear-gradient(
           -45deg,
           rgba(255, 255, 255, 0.45) 0px,
@@ -725,14 +761,12 @@
           transparent 5px,
           transparent 11px
         ),
-        /* Metallic Silver Foil Base */
         linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 52%, #94A3B8 100%) !important;
       border: 2.5px solid var(--holiday-red) !important;
       box-shadow: inset 0 0 0 1.5px #FFE4E6, 0 3px 8px rgba(200, 30, 50, 0.16);
       vertical-align: middle;
     }
 
-    /* Gift Bow sitting atop the crossed ribbons */
     .gift-bow {
       display: block;
       width: 34px;
@@ -741,7 +775,6 @@
       filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
     }
 
-    /* Crisp Gift Tag holding the score so numbers stay 100% readable */
     .gift-tag {
       display: inline-block;
       background: rgba(255, 255, 255, 0.96);
@@ -756,13 +789,8 @@
       z-index: 2;
     }
 
-    .high-game-1st .gift-tag {
-      border: 1.5px solid #94A3B8;
-    }
-
-    .high-game-2nd .gift-tag {
-      border: 1.5px solid var(--holiday-red);
-    }
+    .high-game-1st .gift-tag { border: 1.5px solid #94A3B8; }
+    .high-game-2nd .gift-tag { border: 1.5px solid var(--holiday-red); }
 
     .gift-tag-sub {
       display: block;
@@ -776,7 +804,7 @@
     .high-game-1st .gift-tag-sub { color: #475569; }
     .high-game-2nd .gift-tag-sub { color: var(--holiday-red); }
 
-    /* Summary Award Callout Cards (Also Gift-Wrapped!) */
+    /* Summary Award Callout Cards */
     .award-summary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -793,7 +821,6 @@
       overflow: hidden;
     }
 
-    /* Gold Gift-Wrapped Summary Card with Silver Ribbon */
     .award-mini-card.gold-silver-card {
       background:
         linear-gradient(
@@ -818,7 +845,6 @@
       box-shadow: inset 0 0 0 2px #FFFFFF, 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
-    /* Silver Gift-Wrapped Summary Card with Red Ribbon */
     .award-mini-card.silver-red-card {
       background:
         linear-gradient(
@@ -1102,7 +1128,7 @@
     }
 
     @media print {
-      .nav-shell, .snow-layer { display: none; }
+      .nav-shell, .snow-layer, .refresh-now-btn { display: none; }
       .tab-panel { display: block !important; page-break-after: always; }
       .main-frame { border: none; box-shadow: none; }
     }
@@ -1135,7 +1161,15 @@
             <span class="quick-pill"><strong>Host:</strong> Houghton Lake Jr./Sr. High School Bowling</span>
             <span class="quick-pill"><strong>Venue:</strong> Hi-Skore Lanes, West Branch, MI</span>
           </div>
-          <span class="status-badge" id="lastUpdatedBadge">Bobcat Holiday Classic 2026</span>
+          <div class="live-controls">
+            <span class="status-badge" title="Scores refresh automatically every 30 seconds">
+              <span class="live-pulse" aria-hidden="true"></span>
+              <span id="lastUpdatedBadge">Auto-Refresh Active</span>
+            </span>
+            <button type="button" class="refresh-now-btn" id="manualRefreshBtn" title="Check for updated scores now">
+              &#8635; Refresh
+            </button>
+          </div>
         </div>
       </header>
 
@@ -1267,11 +1301,11 @@
               <table id="table-boys-rot">
                 <thead>
                   <tr>
-                    <th class="sortable" data-sort="name">Boys Team (Draw Order)<span class="sort-icon">⇅</span></th>
-                    <th class="num sortable" data-sort="g1">Game 1 (Reg)<span class="sort-icon">⇅</span></th>
-                    <th class="num sortable" data-sort="g2">Game 2 (Reg)<span class="sort-icon">⇅</span></th>
-                    <th class="num sortable" data-sort="g3">Game 3 (Reg)<span class="sort-icon">⇅</span></th>
-                    <th class="num sortable" data-sort="baker">Games 4–5 (Baker)<span class="sort-icon">⇅</span></th>
+                    <th class="sortable" data-sort="name">Boys Team (Draw Order)<span class="sort-icon">&#8645;</span></th>
+                    <th class="num sortable" data-sort="g1">Game 1 (Reg)<span class="sort-icon">&#8645;</span></th>
+                    <th class="num sortable" data-sort="g2">Game 2 (Reg)<span class="sort-icon">&#8645;</span></th>
+                    <th class="num sortable" data-sort="g3">Game 3 (Reg)<span class="sort-icon">&#8645;</span></th>
+                    <th class="num sortable" data-sort="baker">Games 4–5 (Baker)<span class="sort-icon">&#8645;</span></th>
                   </tr>
                 </thead>
                 <tbody id="boysRotationBody"></tbody>
@@ -1285,11 +1319,11 @@
               <table id="table-girls-rot">
                 <thead>
                   <tr>
-                    <th class="sortable" data-sort="name">Girls Team (Draw Order)<span class="sort-icon">⇅</span></th>
-                    <th class="num sortable" data-sort="g1">Game 1 (Reg)<span class="sort-icon">⇅</span></th>
-                    <th class="num sortable" data-sort="g2">Game 2 (Reg)<span class="sort-icon">⇅</span></th>
-                    <th class="num sortable" data-sort="g3">Game 3 (Reg)<span class="sort-icon">⇅</span></th>
-                    <th class="num sortable" data-sort="baker">Games 4–5 (Baker)<span class="sort-icon">⇅</span></th>
+                    <th class="sortable" data-sort="name">Girls Team (Draw Order)<span class="sort-icon">&#8645;</span></th>
+                    <th class="num sortable" data-sort="g1">Game 1 (Reg)<span class="sort-icon">&#8645;</span></th>
+                    <th class="num sortable" data-sort="g2">Game 2 (Reg)<span class="sort-icon">&#8645;</span></th>
+                    <th class="num sortable" data-sort="g3">Game 3 (Reg)<span class="sort-icon">&#8645;</span></th>
+                    <th class="num sortable" data-sort="baker">Games 4–5 (Baker)<span class="sort-icon">&#8645;</span></th>
                   </tr>
                 </thead>
                 <tbody id="girlsRotationBody"></tbody>
@@ -1343,16 +1377,16 @@
           <table id="table-boys-standings">
             <thead>
               <tr>
-                <th class="num sortable sort-active" data-sort="rank">Rank<span class="sort-icon">▲</span></th>
-                <th class="sortable" data-sort="name">Team<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="sumG1">Reg G1<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="sumG2">Reg G2<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="sumG3">Reg G3<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="regTotal">Reg Total<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="b1">Baker 1<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="b2">Baker 2<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="bakerTotal">Baker Total<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="grandTotal">Grand Total<span class="sort-icon">⇅</span></th>
+                <th class="num sortable sort-active" data-sort="rank">Rank<span class="sort-icon">&#9650;</span></th>
+                <th class="sortable" data-sort="name">Team<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="sumG1">Reg G1<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="sumG2">Reg G2<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="sumG3">Reg G3<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="regTotal">Reg Total<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="b1">Baker 1<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="b2">Baker 2<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="bakerTotal">Baker Total<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="grandTotal">Grand Total<span class="sort-icon">&#8645;</span></th>
               </tr>
             </thead>
             <tbody id="boysStandingsBody"></tbody>
@@ -1378,14 +1412,14 @@
           <table id="table-boys-ind">
             <thead>
               <tr>
-                <th class="num sortable sort-active" data-sort="rank">Rank<span class="sort-icon">▲</span></th>
-                <th class="sortable" data-sort="name">Bowler<span class="sort-icon">⇅</span></th>
-                <th class="sortable" data-sort="teamName">Team<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="g1">Game 1<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="g2">Game 2<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="g3">Game 3<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="series">3-Game Series<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="highGame">High Game<span class="sort-icon">⇅</span></th>
+                <th class="num sortable sort-active" data-sort="rank">Rank<span class="sort-icon">&#9650;</span></th>
+                <th class="sortable" data-sort="name">Bowler<span class="sort-icon">&#8645;</span></th>
+                <th class="sortable" data-sort="teamName">Team<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="g1">Game 1<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="g2">Game 2<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="g3">Game 3<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="series">3-Game Series<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="highGame">High Game<span class="sort-icon">&#8645;</span></th>
               </tr>
             </thead>
             <tbody id="boysIndBody"></tbody>
@@ -1426,16 +1460,16 @@
           <table id="table-girls-standings">
             <thead>
               <tr>
-                <th class="num sortable sort-active" data-sort="rank">Rank<span class="sort-icon">▲</span></th>
-                <th class="sortable" data-sort="name">Team<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="sumG1">Reg G1<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="sumG2">Reg G2<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="sumG3">Reg G3<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="regTotal">Reg Total<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="b1">Baker 1<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="b2">Baker 2<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="bakerTotal">Baker Total<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="grandTotal">Grand Total<span class="sort-icon">⇅</span></th>
+                <th class="num sortable sort-active" data-sort="rank">Rank<span class="sort-icon">&#9650;</span></th>
+                <th class="sortable" data-sort="name">Team<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="sumG1">Reg G1<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="sumG2">Reg G2<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="sumG3">Reg G3<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="regTotal">Reg Total<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="b1">Baker 1<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="b2">Baker 2<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="bakerTotal">Baker Total<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="grandTotal">Grand Total<span class="sort-icon">&#8645;</span></th>
               </tr>
             </thead>
             <tbody id="girlsStandingsBody"></tbody>
@@ -1461,14 +1495,14 @@
           <table id="table-girls-ind">
             <thead>
               <tr>
-                <th class="num sortable sort-active" data-sort="rank">Rank<span class="sort-icon">▲</span></th>
-                <th class="sortable" data-sort="name">Bowler<span class="sort-icon">⇅</span></th>
-                <th class="sortable" data-sort="teamName">Team<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="g1">Game 1<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="g2">Game 2<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="g3">Game 3<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="series">3-Game Series<span class="sort-icon">⇅</span></th>
-                <th class="num sortable" data-sort="highGame">High Game<span class="sort-icon">⇅</span></th>
+                <th class="num sortable sort-active" data-sort="rank">Rank<span class="sort-icon">&#9650;</span></th>
+                <th class="sortable" data-sort="name">Bowler<span class="sort-icon">&#8645;</span></th>
+                <th class="sortable" data-sort="teamName">Team<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="g1">Game 1<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="g2">Game 2<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="g3">Game 3<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="series">3-Game Series<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="highGame">High Game<span class="sort-icon">&#8645;</span></th>
               </tr>
             </thead>
             <tbody id="girlsIndBody"></tbody>
@@ -1503,6 +1537,8 @@
   </div>
 
   <script>
+    const AUTO_REFRESH_MS = 30000; // Silently checks for new scores every 30 seconds
+
     const FALLBACK_DATA = {
       lastUpdated: "Pre-Tournament Schedule & Rosters",
       boys: {
@@ -1535,7 +1571,10 @@
       }
     };
 
-    const DATA = window.TOURNAMENT_DATA || FALLBACK_DATA;
+    let DATA = FALLBACK_DATA;
+    let lastDataSnapshot = "";
+    let cachedBoysStats = null;
+    let cachedGirlsStats = null;
 
     // SVG Gift Bow Helper for 1st (Silver Bow) and 2nd (Red Bow) High Games
     function getGiftBowSvg(variant) {
@@ -1563,7 +1602,7 @@
 
     function initSnowflakes() {
       const layer = document.getElementById("snowLayer");
-      const glyphs = ["❄", "❅", "❆", "•"];
+      const glyphs = ["&#10052;", "&#10053;", "&#10054;", "&bull;"];
       const count = 24;
       let html = "";
       for (let i = 0; i < count; i++) {
@@ -1586,7 +1625,7 @@
     }
 
     function fmtScore(val) {
-      return isNum(val) ? Number(val) : "—";
+      return isNum(val) ? Number(val) : "&mdash;";
     }
 
     function escapeHtml(str) {
@@ -1631,10 +1670,10 @@
         const icon = th.querySelector(".sort-icon");
         if (th.dataset.sort === sortState.key) {
           th.classList.add("sort-active");
-          if (icon) icon.textContent = sortState.dir === "asc" ? "▲" : "▼";
+          if (icon) icon.innerHTML = sortState.dir === "asc" ? "&#9650;" : "&#9660;";
         } else {
           th.classList.remove("sort-active");
-          if (icon) icon.textContent = "⇅";
+          if (icon) icon.innerHTML = "&#8645;";
         }
       });
     }
@@ -1790,10 +1829,10 @@
       body.innerHTML = sorted.map(r => `
         <tr>
           <td><strong>${escapeHtml(r.name)}</strong></td>
-          <td class="num">${r.g1 ? "Lane " + r.g1 : "—"}</td>
-          <td class="num">${r.g2 ? "Lane " + r.g2 : "—"}</td>
-          <td class="num">${r.g3 ? "Lane " + r.g3 : "—"}</td>
-          <td class="num">${r.baker ? "Lane " + r.baker : "—"}</td>
+          <td class="num">${r.g1 ? "Lane " + r.g1 : "&mdash;"}</td>
+          <td class="num">${r.g2 ? "Lane " + r.g2 : "&mdash;"}</td>
+          <td class="num">${r.g3 ? "Lane " + r.g3 : "&mdash;"}</td>
+          <td class="num">${r.baker ? "Lane " + r.baker : "&mdash;"}</td>
         </tr>
       `).join("");
 
@@ -1809,7 +1848,7 @@
         while (slots.length < 8) slots.push({ name: "", g1: null, g2: null, g3: null });
         const filledCount = slots.filter(s => (s.name || "").trim() !== "").length;
         const laneBadge = t.lanes
-          ? `Lanes ${t.lanes.g1}/${t.lanes.g2}/${t.lanes.g3} • Bkr ${t.lanes.baker}`
+          ? `Lanes ${t.lanes.g1}/${t.lanes.g2}/${t.lanes.g3} &bull; Bkr ${t.lanes.baker}`
           : "";
         return `
           <div class="roster-card">
@@ -1850,7 +1889,7 @@
         <div class="award-mini-card gold-silver-card">
           <div class="award-card-content">
             <div class="award-mini-label">High Baker Game Medal Leader</div>
-            <div class="award-mini-value">${stats.highBakerScore > 0 ? stats.highBakerScore : "—"}</div>
+            <div class="award-mini-value">${stats.highBakerScore > 0 ? stats.highBakerScore : "&mdash;"}</div>
             <div class="award-mini-sub">${stats.highBakerTeams.length ? escapeHtml(stats.highBakerTeams.join(", ")) : "Single highest Baker game in qualifying"}</div>
           </div>
         </div>
@@ -1875,14 +1914,14 @@
               <strong>${escapeHtml(t.name)}</strong>
               ${isTop4 ? `<span class="medal-badge">Top 4 Seed</span>` : ""}
             </td>
-            <td class="num">${t.sumG1 !== null ? t.sumG1 : "—"}</td>
-            <td class="num">${t.sumG2 !== null ? t.sumG2 : "—"}</td>
-            <td class="num">${t.sumG3 !== null ? t.sumG3 : "—"}</td>
-            <td class="num"><strong>${t.regTotal !== null ? t.regTotal : "—"}</strong></td>
-            <td class="num ${b1High ? "baker-high-cell" : ""}">${t.b1 !== null ? t.b1 : "—"}${b1High ? `<span class="gift-tag-sub" style="color:var(--kelly-deep);">High Baker</span>` : ""}</td>
-            <td class="num ${b2High ? "baker-high-cell" : ""}">${t.b2 !== null ? t.b2 : "—"}${b2High ? `<span class="gift-tag-sub" style="color:var(--kelly-deep);">High Baker</span>` : ""}</td>
-            <td class="num"><strong>${t.bakerTotal !== null ? t.bakerTotal : "—"}</strong></td>
-            <td class="num" style="font-size:1rem;"><strong>${t.grandTotal !== null ? t.grandTotal : "—"}</strong></td>
+            <td class="num">${t.sumG1 !== null ? t.sumG1 : "&mdash;"}</td>
+            <td class="num">${t.sumG2 !== null ? t.sumG2 : "&mdash;"}</td>
+            <td class="num">${t.sumG3 !== null ? t.sumG3 : "&mdash;"}</td>
+            <td class="num"><strong>${t.regTotal !== null ? t.regTotal : "&mdash;"}</strong></td>
+            <td class="num ${b1High ? "baker-high-cell" : ""}">${t.b1 !== null ? t.b1 : "&mdash;"}${b1High ? `<span class="gift-tag-sub" style="color:var(--kelly-deep);">High Baker</span>` : ""}</td>
+            <td class="num ${b2High ? "baker-high-cell" : ""}">${t.b2 !== null ? t.b2 : "&mdash;"}${b2High ? `<span class="gift-tag-sub" style="color:var(--kelly-deep);">High Baker</span>` : ""}</td>
+            <td class="num"><strong>${t.bakerTotal !== null ? t.bakerTotal : "&mdash;"}</strong></td>
+            <td class="num" style="font-size:1rem;"><strong>${t.grandTotal !== null ? t.grandTotal : "&mdash;"}</strong></td>
           </tr>
         `;
       }).join("");
@@ -1913,8 +1952,8 @@
 
       const sortedRows = sortRows(rows, sortState, ["name"]);
       const arrow = (col) => {
-        if (sortState.key !== col) return `<span class="sort-icon">⇅</span>`;
-        return `<span class="sort-icon">${sortState.dir === "asc" ? "▲" : "▼"}</span>`;
+        if (sortState.key !== col) return `<span class="sort-icon">&#8645;</span>`;
+        return `<span class="sort-icon">${sortState.dir === "asc" ? "&#9650;" : "&#9660;"}</span>`;
       };
       const activeCls = (col) => (sortState.key === col ? "sort-active" : "");
 
@@ -1955,17 +1994,17 @@
               <tfoot>
                 <tr>
                   <td colspan="2">Regular Team Totals</td>
-                  <td class="num">${team.sumG1 !== null ? team.sumG1 : "—"}</td>
-                  <td class="num">${team.sumG2 !== null ? team.sumG2 : "—"}</td>
-                  <td class="num">${team.sumG3 !== null ? team.sumG3 : "—"}</td>
-                  <td class="num">${team.regTotal !== null ? team.regTotal : "—"}</td>
+                  <td class="num">${team.sumG1 !== null ? team.sumG1 : "&mdash;"}</td>
+                  <td class="num">${team.sumG2 !== null ? team.sumG2 : "&mdash;"}</td>
+                  <td class="num">${team.sumG3 !== null ? team.sumG3 : "&mdash;"}</td>
+                  <td class="num">${team.regTotal !== null ? team.regTotal : "&mdash;"}</td>
                 </tr>
                 <tr>
                   <td colspan="2">Baker Games (G4 &amp; G5) / Grand Total</td>
-                  <td class="num">B1: ${team.b1 !== null ? team.b1 : "—"}</td>
-                  <td class="num">B2: ${team.b2 !== null ? team.b2 : "—"}</td>
-                  <td class="num">Bkr: ${team.bakerTotal !== null ? team.bakerTotal : "—"}</td>
-                  <td class="num" style="color:var(--kelly-dark); font-size:1rem;">${team.grandTotal !== null ? team.grandTotal : "—"}</td>
+                  <td class="num">B1: ${team.b1 !== null ? team.b1 : "&mdash;"}</td>
+                  <td class="num">B2: ${team.b2 !== null ? team.b2 : "&mdash;"}</td>
+                  <td class="num">Bkr: ${team.bakerTotal !== null ? team.bakerTotal : "&mdash;"}</td>
+                  <td class="num" style="color:var(--kelly-dark); font-size:1rem;">${team.grandTotal !== null ? team.grandTotal : "&mdash;"}</td>
                 </tr>
               </tfoot>
             </table>
@@ -2018,21 +2057,21 @@
         <div class="award-mini-card gold-silver-card">
           <div class="award-card-content">
             <div class="award-mini-label">1st High Game (Gold &amp; Silver Wrap)</div>
-            <div class="award-mini-value">${stats.firstHighGame || "—"}</div>
+            <div class="award-mini-value">${stats.firstHighGame || "&mdash;"}</div>
             <div class="award-mini-sub">${firstBowlers.length ? escapeHtml(firstBowlers.join(", ")) : "Highest single qualifying game"}</div>
           </div>
         </div>
         <div class="award-mini-card silver-red-card">
           <div class="award-card-content">
             <div class="award-mini-label">2nd High Game (Silver &amp; Red Wrap)</div>
-            <div class="award-mini-value">${stats.secondHighGame || "—"}</div>
+            <div class="award-mini-value">${stats.secondHighGame || "&mdash;"}</div>
             <div class="award-mini-sub">${secondBowlers.length ? escapeHtml(secondBowlers.join(", ")) : "2nd highest single qualifying game"}</div>
           </div>
         </div>
         <div class="award-mini-card kelly-card">
           <div class="award-card-content">
             <div class="award-mini-label">All-Tournament Series Leader (Top 5)</div>
-            <div class="award-mini-value">${seriesLeader ? `${escapeHtml(seriesLeader.name)} (${seriesLeader.series})` : "—"}</div>
+            <div class="award-mini-value">${seriesLeader ? `${escapeHtml(seriesLeader.name)} (${seriesLeader.series})` : "&mdash;"}</div>
             <div class="award-mini-sub">${seriesLeader ? escapeHtml(seriesLeader.teamName) : "Top 5 individual series earn medals"}</div>
           </div>
         </div>
@@ -2058,7 +2097,7 @@
         const isAllTourney = ind.rank <= 5 && ind.hasScore;
 
         const renderGameCell = (val) => {
-          if (!isNum(val)) return `<td class="num">—</td>`;
+          if (!isNum(val)) return `<td class="num">&mdash;</td>`;
           const n = Number(val);
           if (stats.firstHighGame && n === stats.firstHighGame) {
             return `
@@ -2092,8 +2131,8 @@
             ${renderGameCell(ind.g1)}
             ${renderGameCell(ind.g2)}
             ${renderGameCell(ind.g3)}
-            <td class="num" style="font-size:0.98rem;"><strong>${ind.series !== null ? ind.series : "—"}</strong></td>
-            <td class="num">${ind.highGame !== null ? ind.highGame : "—"}</td>
+            <td class="num" style="font-size:0.98rem;"><strong>${ind.series !== null ? ind.series : "&mdash;"}</strong></td>
+            <td class="num">${ind.highGame !== null ? ind.highGame : "&mdash;"}</td>
           </tr>
         `;
       }).join("");
@@ -2166,14 +2205,14 @@
                 <td><span class="seed-tag">${escapeHtml(teamA.seed)}</span>${escapeHtml(teamA.name)}</td>
                 <td class="num">${fmtScore(evalM.g1a)}</td>
                 <td class="num">${fmtScore(evalM.g2a)}</td>
-                <td class="num"><strong>${evalM.hasA ? evalM.totA : "—"}</strong></td>
+                <td class="num"><strong>${evalM.hasA ? evalM.totA : "&mdash;"}</strong></td>
                 <td class="num">${fmtScore(evalM.tba)}</td>
               </tr>
               <tr class="${evalM.winner === "B" ? "match-winner" : ""}">
                 <td><span class="seed-tag">${escapeHtml(teamB.seed)}</span>${escapeHtml(teamB.name)}</td>
                 <td class="num">${fmtScore(evalM.g1b)}</td>
                 <td class="num">${fmtScore(evalM.g2b)}</td>
-                <td class="num"><strong>${evalM.hasB ? evalM.totB : "—"}</strong></td>
+                <td class="num"><strong>${evalM.hasB ? evalM.totB : "&mdash;"}</strong></td>
                 <td class="num">${fmtScore(evalM.tbb)}</td>
               </tr>
             </tbody>
@@ -2227,7 +2266,7 @@
       girls: "panel-girls-standings"
     };
 
-    function activatePanel(panelId) {
+    function activatePanel(panelId, updateUrl = true) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       const target = document.getElementById(panelId);
       if (target) target.classList.add("active");
@@ -2237,9 +2276,24 @@
         btn.classList.toggle("active", isMatch);
         btn.setAttribute("aria-selected", isMatch ? "true" : "false");
       });
+
+      if (updateUrl && history.replaceState) {
+        history.replaceState(null, "", "#" + panelId);
+      }
     }
 
-    function renderSubNav(primaryKey) {
+    function selectPrimaryAndPanel(primaryKey, panelId = null, updateUrl = true) {
+      const primaryBtns = document.querySelectorAll(".primary-btn");
+      primaryBtns.forEach(b => {
+        const isMatch = b.dataset.primary === primaryKey;
+        b.classList.toggle("active", isMatch);
+        b.setAttribute("aria-selected", isMatch ? "true" : "false");
+      });
+
+      if (panelId) {
+        ACTIVE_SUB_BY_PRIMARY[primaryKey] = panelId;
+      }
+
       const subNavBar = document.getElementById("subNavBar");
       const items = NAV_CONFIG[primaryKey] || [];
       const activeId = ACTIVE_SUB_BY_PRIMARY[primaryKey] || items[0].id;
@@ -2258,11 +2312,26 @@
       subNavBar.querySelectorAll(".sub-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           ACTIVE_SUB_BY_PRIMARY[primaryKey] = btn.dataset.panel;
-          activatePanel(btn.dataset.panel);
+          activatePanel(btn.dataset.panel, true);
         });
       });
 
-      activatePanel(activeId);
+      activatePanel(activeId, updateUrl);
+    }
+
+    function restoreTabFromHash() {
+      const rawHash = window.location.hash.replace(/^#/, "").trim();
+      if (!rawHash) {
+        selectPrimaryAndPanel("info", "panel-info-overview", false);
+        return;
+      }
+      for (const [primaryKey, items] of Object.entries(NAV_CONFIG)) {
+        if (items.some(item => item.id === rawHash)) {
+          selectPrimaryAndPanel(primaryKey, rawHash, false);
+          return;
+        }
+      }
+      selectPrimaryAndPanel("info", "panel-info-overview", false);
     }
 
     function bindSortableTable(tableId, stateKey, stringCols, rerenderFn) {
@@ -2283,26 +2352,23 @@
       });
     }
 
-    let cachedBoysStats = null;
-    let cachedGirlsStats = null;
-
-    function initTournamentPage() {
-      initSnowflakes();
-
-      if (DATA.lastUpdated) {
-        document.getElementById("lastUpdatedBadge").textContent = "Updated: " + DATA.lastUpdated;
+    // Re-renders all data views in-place without changing active tab or sort order
+    function refreshAllViews() {
+      const badge = document.getElementById("lastUpdatedBadge");
+      if (badge) {
+        badge.textContent = DATA.lastUpdated
+          ? `Updated: ${DATA.lastUpdated} (Live)`
+          : "Live Auto-Refresh Active";
       }
 
       cachedBoysStats = computeDivisionStats("boys");
       cachedGirlsStats = computeDivisionStats("girls");
 
-      // Render Rotation Tables & Rosters
       renderRotationTable("boys", "boysRot", "table-boys-rot", "boysRotationBody");
       renderRotationTable("girls", "girlsRot", "table-girls-rot", "girlsRotationBody");
       renderRosters("boys", "boysRosterGrid");
       renderRosters("girls", "girlsRosterGrid");
 
-      // Render Standings, Box Scores, Individuals & Brackets
       renderStandings(cachedBoysStats, "boysStandings", "table-boys-standings", "boysStandingsCards", "boysStandingsBody");
       renderBoxScores(cachedBoysStats, "boysBoxGrid");
       renderIndividualLeaderboard(cachedBoysStats, "boysInd", "table-boys-ind", "boysIndCards", "boysIndBody");
@@ -2313,8 +2379,64 @@
 
       renderBracket("boys", cachedBoysStats, "boysBracketContainer");
       renderBracket("girls", cachedGirlsStats, "girlsBracketContainer");
+    }
 
-      // Bind Sortable Headers
+    // Cache-busted dynamic loader for scores.js (bypasses browser cache & supports 30s auto-refresh)
+    function fetchLatestScores(isManual = false) {
+      const btn = document.getElementById("manualRefreshBtn");
+      if (isManual && btn) {
+        btn.textContent = "Checking...";
+        btn.disabled = true;
+      }
+
+      const oldScript = document.getElementById("live-scores-script");
+      if (oldScript) oldScript.remove();
+
+      const script = document.createElement("script");
+      script.id = "live-scores-script";
+      script.src = `scores.js?t=${Date.now()}`;
+
+      script.onload = () => {
+        if (window.TOURNAMENT_DATA) {
+          const snapshot = JSON.stringify(window.TOURNAMENT_DATA);
+          if (snapshot !== lastDataSnapshot) {
+            DATA = window.TOURNAMENT_DATA;
+            lastDataSnapshot = snapshot;
+            refreshAllViews();
+          }
+        } else if (!lastDataSnapshot) {
+          lastDataSnapshot = JSON.stringify(DATA);
+          refreshAllViews();
+        }
+        if (isManual && btn) {
+          btn.innerHTML = "&#10003; Up to Date";
+          setTimeout(() => {
+            btn.innerHTML = "&#8635; Refresh";
+            btn.disabled = false;
+          }, 1500);
+        }
+      };
+
+      script.onerror = () => {
+        if (!lastDataSnapshot) {
+          lastDataSnapshot = JSON.stringify(DATA);
+          refreshAllViews();
+        }
+        if (isManual && btn) {
+          btn.innerHTML = "&#8635; Refresh";
+          btn.disabled = false;
+        }
+      };
+
+      document.head.appendChild(script);
+    }
+
+    function initTournamentPage() {
+      initSnowflakes();
+      restoreTabFromHash();
+      refreshAllViews();
+
+      // Bind Sortable Headers once
       bindSortableTable("table-boys-rot", "boysRot", ["name"], () =>
         renderRotationTable("boys", "boysRot", "table-boys-rot", "boysRotationBody")
       );
@@ -2324,7 +2446,7 @@
       bindSortableTable("table-boys-standings", "boysStandings", ["name"], () =>
         renderStandings(cachedBoysStats, "boysStandings", "table-boys-standings", "boysStandingsCards", "boysStandingsBody")
       );
-      bindSortableTable("table-girls-standings", "girlsStandings", "girlsStandings", ["name"], () =>
+      bindSortableTable("table-girls-standings", "girlsStandings", ["name"], () =>
         renderStandings(cachedGirlsStats, "girlsStandings", "table-girls-standings", "girlsStandingsCards", "girlsStandingsBody")
       );
       bindSortableTable("table-boys-ind", "boysInd", ["name", "teamName"], () =>
@@ -2334,22 +2456,35 @@
         renderIndividualLeaderboard(cachedGirlsStats, "girlsInd", "table-girls-ind", "girlsIndCards", "girlsIndBody")
       );
 
-      // Bind Primary Navigation
-      const primaryBtns = document.querySelectorAll(".primary-btn");
-      primaryBtns.forEach(btn => {
+      // Primary Navigation Click Handlers
+      document.querySelectorAll(".primary-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          primaryBtns.forEach(b => {
-            b.classList.remove("active");
-            b.setAttribute("aria-selected", "false");
-          });
-          btn.classList.add("active");
-          btn.setAttribute("aria-selected", "true");
-          renderSubNav(btn.dataset.primary);
+          selectPrimaryAndPanel(btn.dataset.primary, null, true);
         });
       });
 
-      // Initialize Default Sub-Nav
-      renderSubNav("info");
+      // Manual Refresh Button
+      document.getElementById("manualRefreshBtn").addEventListener("click", () => {
+        fetchLatestScores(true);
+      });
+
+      // Keep active tab synced if user uses browser Back/Forward
+      window.addEventListener("hashchange", restoreTabFromHash);
+
+      // Initial cache-busted fetch + 30-second background auto-refresh
+      fetchLatestScores(false);
+      setInterval(() => {
+        if (!document.hidden) {
+          fetchLatestScores(false);
+        }
+      }, AUTO_REFRESH_MS);
+
+      // Also check immediately when a mobile user switches back to this browser tab
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          fetchLatestScores(false);
+        }
+      });
     }
 
     initTournamentPage();
