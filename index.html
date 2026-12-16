@@ -2729,4 +2729,168 @@
       selectPrimaryAndPanel("info", "panel-info-overview", false);
     }
 
-    function bindSortableTable(tableId, stateKey, string
+    function bindSortableTable(tableId, stateKey, stringCols, rerenderFn) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+      table.querySelectorAll("th.sortable").forEach(th => {
+        th.addEventListener("click", () => {
+          const col = th.dataset.sort;
+          const cur = SORT_STATES[stateKey];
+          if (cur.key === col) {
+            cur.dir = cur.dir === "asc" ? "desc" : "asc";
+          } else {
+            cur.key = col;
+            cur.dir = (col === "rank" || col === "bakerRank" || stringCols.includes(col)) ? "asc" : "desc";
+          }
+          rerenderFn();
+        });
+      });
+    }
+
+    // Re-renders all data views in-place without changing active tab or sort order
+    function refreshAllViews() {
+      const badge = document.getElementById("lastUpdatedBadge");
+      if (badge) {
+        badge.textContent = DATA.lastUpdated
+          ? `Updated: ${DATA.lastUpdated} (Live)`
+          : "Live Auto-Refresh Active";
+      }
+
+      cachedBoysStats = computeDivisionStats("boys");
+      cachedGirlsStats = computeDivisionStats("girls");
+
+      renderRotationTable("boys", "boysRot", "table-boys-rot", "boysRotationBody");
+      renderRotationTable("girls", "girlsRot", "table-girls-rot", "girlsRotationBody");
+      renderRosters("boys", "boysRosterGrid");
+      renderRosters("girls", "girlsRosterGrid");
+
+      renderStandings(cachedBoysStats, "boysStandings", "table-boys-standings", "boysStandingsCards", "boysStandingsBody");
+      renderBoxScores(cachedBoysStats, "boysBoxGrid");
+      renderIndividualLeaderboard(cachedBoysStats, "boysInd", "table-boys-ind", "boysIndCards", "boysIndBody");
+      renderBakerHighTable(cachedBoysStats, "boysBakerHigh", "table-boys-baker-high", "boysBakerHighBody");
+
+      renderStandings(cachedGirlsStats, "girlsStandings", "table-girls-standings", "girlsStandingsCards", "girlsStandingsBody");
+      renderBoxScores(cachedGirlsStats, "girlsBoxGrid");
+      renderIndividualLeaderboard(cachedGirlsStats, "girlsInd", "table-girls-ind", "girlsIndCards", "girlsIndBody");
+      renderBakerHighTable(cachedGirlsStats, "girlsBakerHigh", "table-girls-baker-high", "girlsBakerHighBody");
+
+      renderBracket("boys", cachedBoysStats, "boysBracketContainer");
+      renderBracket("girls", cachedGirlsStats, "girlsBracketContainer");
+    }
+
+    // Cache-busted dynamic loader for scores.js (bypasses browser cache & supports 30s auto-refresh)
+    function fetchLatestScores(isManual = false) {
+      const btn = document.getElementById("manualRefreshBtn");
+      if (isManual && btn) {
+        btn.textContent = "Checking...";
+        btn.disabled = true;
+      }
+
+      const oldScript = document.getElementById("live-scores-script");
+      if (oldScript) oldScript.remove();
+
+      const script = document.createElement("script");
+      script.id = "live-scores-script";
+      script.src = `scores.js?t=${Date.now()}`;
+
+      script.onload = () => {
+        if (window.TOURNAMENT_DATA) {
+          const snapshot = JSON.stringify(window.TOURNAMENT_DATA);
+          if (snapshot !== lastDataSnapshot) {
+            DATA = window.TOURNAMENT_DATA;
+            lastDataSnapshot = snapshot;
+            refreshAllViews();
+          }
+        } else if (!lastDataSnapshot) {
+          lastDataSnapshot = JSON.stringify(DATA);
+          refreshAllViews();
+        }
+        if (isManual && btn) {
+          btn.innerHTML = "&#10003; Up to Date";
+          setTimeout(() => {
+            btn.innerHTML = "&#8635; Refresh";
+            btn.disabled = false;
+          }, 1500);
+        }
+      };
+
+      script.onerror = () => {
+        if (!lastDataSnapshot) {
+          lastDataSnapshot = JSON.stringify(DATA);
+          refreshAllViews();
+        }
+        if (isManual && btn) {
+          btn.innerHTML = "&#8635; Refresh";
+          btn.disabled = false;
+        }
+      };
+
+      document.head.appendChild(script);
+    }
+
+    function initTournamentPage() {
+      initSnowflakes();
+      restoreTabFromHash();
+      refreshAllViews();
+
+      // Bind Sortable Headers once
+      bindSortableTable("table-boys-rot", "boysRot", ["name"], () =>
+        renderRotationTable("boys", "boysRot", "table-boys-rot", "boysRotationBody")
+      );
+      bindSortableTable("table-girls-rot", "girlsRot", ["name"], () =>
+        renderRotationTable("girls", "girlsRot", "table-girls-rot", "girlsRotationBody")
+      );
+      bindSortableTable("table-boys-standings", "boysStandings", ["name"], () =>
+        renderStandings(cachedBoysStats, "boysStandings", "table-boys-standings", "boysStandingsCards", "boysStandingsBody")
+      );
+      bindSortableTable("table-girls-standings", "girlsStandings", ["name"], () =>
+        renderStandings(cachedGirlsStats, "girlsStandings", "table-girls-standings", "girlsStandingsCards", "girlsStandingsBody")
+      );
+      bindSortableTable("table-boys-ind", "boysInd", ["name", "teamName"], () =>
+        renderIndividualLeaderboard(cachedBoysStats, "boysInd", "table-boys-ind", "boysIndCards", "boysIndBody")
+      );
+      bindSortableTable("table-girls-ind", "girlsInd", ["name", "teamName"], () =>
+        renderIndividualLeaderboard(cachedGirlsStats, "girlsInd", "table-girls-ind", "girlsIndCards", "girlsIndBody")
+      );
+      bindSortableTable("table-boys-baker-high", "boysBakerHigh", ["name"], () =>
+        renderBakerHighTable(cachedBoysStats, "boysBakerHigh", "table-boys-baker-high", "boysBakerHighBody")
+      );
+      bindSortableTable("table-girls-baker-high", "girlsBakerHigh", ["name"], () =>
+        renderBakerHighTable(cachedGirlsStats, "girlsBakerHigh", "table-girls-baker-high", "girlsBakerHighBody")
+      );
+
+      // Primary Navigation Click Handlers
+      document.querySelectorAll(".primary-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectPrimaryAndPanel(btn.dataset.primary, null, true);
+        });
+      });
+
+      // Manual Refresh Button
+      document.getElementById("manualRefreshBtn").addEventListener("click", () => {
+        fetchLatestScores(true);
+      });
+
+      // Keep active tab synced if user uses browser Back/Forward
+      window.addEventListener("hashchange", restoreTabFromHash);
+
+      // Initial cache-busted fetch + 30-second background auto-refresh
+      fetchLatestScores(false);
+      setInterval(() => {
+        if (!document.hidden) {
+          fetchLatestScores(false);
+        }
+      }, AUTO_REFRESH_MS);
+
+      // Check immediately when a user switches back to this browser tab
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          fetchLatestScores(false);
+        }
+      });
+    }
+
+    initTournamentPage();
+  </script>
+</body>
+</html>
