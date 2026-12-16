@@ -1,8 +1,8 @@
 // Bobcat Holiday Classic — Tournament Data File
-// Generated via admin.html on Dec 16, 2026, 9:33 AM
+// Generated via admin.html on Dec 16, 2026, 9:41 AM
 
 window.TOURNAMENT_DATA = {
-  "lastUpdated": "Dec 16, 2026, 9:33 AM",
+  "lastUpdated": "Dec 16, 2026, 9:41 AM",
   "boys": {
     "teams": [
       {
@@ -19,31 +19,31 @@ window.TOURNAMENT_DATA = {
             "name": "Tom",
             "g1": 141,
             "g2": 192,
-            "g3": null
+            "g3": 202
           },
           {
             "name": "Terry",
             "g1": 169,
             "g2": 171,
-            "g3": null
+            "g3": 211
           },
           {
             "name": "Tim",
             "g1": 200,
             "g2": 188,
-            "g3": null
+            "g3": 152
           },
           {
             "name": "Troy",
             "g1": 110,
             "g2": 172,
-            "g3": null
+            "g3": 188
           },
           {
             "name": "Todd",
             "g1": 99,
             "g2": 110,
-            "g3": null
+            "g3": 144
           },
           {
             "name": "",
@@ -83,31 +83,31 @@ window.TOURNAMENT_DATA = {
             "name": "Fred",
             "g1": 100,
             "g2": 129,
-            "g3": null
+            "g3": 210
           },
           {
             "name": "Felix",
             "g1": 220,
             "g2": 200,
-            "g3": null
+            "g3": 229
           },
           {
             "name": "Ferdinand",
             "g1": 192,
             "g2": 151,
-            "g3": null
+            "g3": 185
           },
           {
             "name": "Fabio",
             "g1": 89,
             "g2": 112,
-            "g3": null
+            "g3": 142
           },
           {
             "name": "Fitz",
             "g1": 92,
             "g2": 104,
-            "g3": null
+            "g3": 106
           },
           {
             "name": "",
@@ -147,31 +147,31 @@ window.TOURNAMENT_DATA = {
             "name": "Carl",
             "g1": 249,
             "g2": 210,
-            "g3": null
+            "g3": 201
           },
           {
             "name": "Donut",
             "g1": 200,
             "g2": 222,
-            "g3": null
+            "g3": 262
           },
           {
             "name": "Katia",
             "g1": 152,
             "g2": 162,
-            "g3": null
+            "g3": 201
           },
           {
             "name": "Modicai",
             "g1": 155,
             "g2": 141,
-            "g3": null
+            "g3": 182
           },
           {
             "name": "Ellie",
             "g1": 120,
             "g2": 110,
-            "g3": null
+            "g3": 198
           },
           {
             "name": "",
@@ -211,31 +211,31 @@ window.TOURNAMENT_DATA = {
             "name": "Ti",
             "g1": 220,
             "g2": 248,
-            "g3": null
+            "g3": 201
           },
           {
             "name": "Trenten",
             "g1": 242,
             "g2": 229,
-            "g3": null
+            "g3": 241
           },
           {
             "name": "Avery",
             "g1": 200,
             "g2": 162,
-            "g3": null
+            "g3": 269
           },
           {
             "name": "Micah",
             "g1": 149,
             "g2": 131,
-            "g3": null
+            "g3": 182
           },
           {
             "name": "Bradley",
             "g1": 48,
             "g2": 92,
-            "g3": null
+            "g3": 112
           },
           {
             "name": "",
@@ -275,31 +275,31 @@ window.TOURNAMENT_DATA = {
             "name": "Drizzt",
             "g1": 195,
             "g2": 215,
-            "g3": null
+            "g3": 231
           },
           {
             "name": "Cattibrie",
             "g1": 194,
             "g2": 201,
-            "g3": null
+            "g3": 199
           },
           {
             "name": "Wulfgar",
             "g1": 181,
             "g2": 132,
-            "g3": null
+            "g3": 162
           },
           {
             "name": "Brunor",
             "g1": 129,
             "g2": 141,
-            "g3": null
+            "g3": 151
           },
           {
             "name": "Regis",
             "g1": 88,
             "g2": 112,
-            "g3": null
+            "g3": 92
           },
           {
             "name": "",
@@ -339,31 +339,31 @@ window.TOURNAMENT_DATA = {
             "name": "Nick",
             "g1": 200,
             "g2": 182,
-            "g3": null
+            "g3": 210
           },
           {
             "name": "Aaron",
             "g1": 191,
             "g2": 190,
-            "g3": null
+            "g3": 215
           },
           {
             "name": "Andy",
             "g1": 188,
             "g2": 178,
-            "g3": null
+            "g3": 201
           },
           {
             "name": "Travis",
             "g1": 172,
             "g2": 142,
-            "g3": null
+            "g3": 188
           },
           {
             "name": "Billy",
             "g1": 121,
             "g2": 162,
-            "g3": null
+            "g3": 150
           },
           {
             "name": "",
