@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bobcat Holiday Classic — Score Entry Admin</title>
+  <script src="scores.js"></script>
+  <style>
+    :root {
+      --kelly: #00843D;
+      --kelly-dark: #005F2B;
+      --kelly-light: #E8F6EE;
+      --black: #111815;
+      --charcoal: #1E2823;
+      --slate: #4B5952;
+      --border: #CBD7D0;
+      --bg: #F0F5F2;
+      --white: #FFFFFF;
+      --red: #C81E32;
+      --gold: #D4AF37;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--black);
+      padding: 16px 14px 60px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 18px 22px;
+      border-bottom: 4px solid var(--kelly);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .topbar h1 {
+      font-size: 1.35rem;
+    }
+
+    .topbar p {
+      font-size: 0.86rem;
+      color: #A7F3D0;
+      margin-top: 2px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--kelly);
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+
+    .btn-primary:hover { background: var(--kelly-dark); }
+
+    .btn-secondary {
+      background: #283630;
+      color: var(--white);
+      border: 1px solid #4B6358;
+    }
+
+    .btn-secondary:hover { background: #364941; }
+
+    .btn-danger {
+      background: #FFF1F2;
+      color: var(--red);
+      border: 1px solid #FDA4AF;
+    }
+
+    .btn-danger:hover { background: #FFE4E6; }
+
+    .instructions-box {
+      background: var(--white);
+      border-left: 5px solid var(--kelly);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--white);
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--charcoal);
+    }
+
+    .tab-btn.active {
+      background: var(--kelly);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 560px) {
+      .team-grid { grid-template-columns: 1fr; }
+    }
+
+    .team-card {
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+
+    .team-card-head {
+      background: var(--kelly-dark);
+      color: var(--white);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .team-name-input {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 5px 9px;
+      border-radius: 6px;
+      width: 220px;
+    }
+
+    .team-grand-pill {
+      background: var(--black);
+      color: #6EE7A8;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: #EEF4F1;
+      padding: 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th.num, td.num { text-align: center; }
+
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #EDF2EF;
+    }
+
+    input[type="text"].bowler-input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    input[type="number"].score-input {
+      width: 68px;
+      padding: 6px 4px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    input:focus {
+      outline: 2px solid var(--kelly);
+      border-color: var(--kelly);
+      background: var(--kelly-light);
+    }
+
+    .totals-row td {
+      background: #F4F8F6;
+      font-weight: 800;
+      border-top: 2px solid var(--kelly);
+    }
+
+    .baker-box {
+      background: #FAFDFB;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bracket-admin-card {
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .bracket-admin-card h3 {
+      margin-bottom: 12px;
+      color: var(--kelly-dark);
+    }
+
+    .match-box {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+      background: #FAFDFB;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--black);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: 10px;
+      border-left: 5px solid var(--kelly);
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div>
+        <h1>Bobcat Holiday Classic — Score Entry Admin</h1>
+        <p>Enter bowler names &amp; game scores, then download <strong>scores.js</strong> to update your GitHub Pages site.</p>
+      </div>
+      <div class="action-bar">
+        <a href="index.html" target="_blank" class="btn btn-secondary">Preview Scoreboard &nearr;</a>
+        <button id="copyBtn" class="btn btn-secondary">Copy scores.js</button>
+        <button id="downloadBtn" class="btn btn-primary">Download scores.js</button>
+      </div>
+    </div>
+
+    <div class="instructions-box" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+      <div>
+        <strong>How to update live results:</strong> Type names and scores below (auto-saved in your browser as you type). Click <strong>Download scores.js</strong>, then upload/replace <code>scores.js</code> in your <code>Bobcat2026</code> GitHub repository.
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <label class="btn btn-secondary" style="cursor:pointer;">
+          Load Existing scores.js
+          <input type="file" id="importFile" accept=".js,.json" style="display:none;" />
+        </label>
+        <button id="resetBtn" class="btn btn-danger">Reset All to Blank</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-panel="panel-boys">Boys Division (Teams &amp; Bowlers)</button>
+      <button class="tab-btn" data-panel="panel-girls">Girls Division (Teams &amp; Bowlers)</button>
+      <button class="tab-btn" data-panel="panel-brackets">Match Play Finals Brackets</button>
+    </div>
+
+    <!-- BOYS PANEL -->
+    <section id="panel-boys" class="panel active">
+      <div class="team-grid" id="boysAdminGrid"></div>
+      <div style="margin-top:16px;">
+        <button class="btn btn-secondary" onclick="addTeam('boys')">+ Add Another Boys Team</button>
+      </div>
+    </section>
+
+    <!-- GIRLS PANEL -->
+    <section id="panel-girls" class="panel">
+      <div class="team-grid" id="girlsAdminGrid"></div>
+      <div style="margin-top:16px;">
+        <button class="btn btn-secondary" onclick="addTeam('girls')">+ Add Another Girls Team</button>
+      </div>
+    </section>
+
+    <!-- BRACKETS PANEL -->
+    <section id="panel-brackets" class="panel">
+      <div class="bracket-admin-card">
+        <h3>Boys Division — Head-to-Head Baker Bracket</h3>
+        <div id="boysBracketAdmin"></div>
+      </div>
+      <div class="bracket-admin-card">
+        <h3>Girls Division — Head-to-Head Baker Bracket</h3>
+        <div id="girlsBracketAdmin"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "bobcat_holiday_classic_2026_draft";
+
+    function createBlankState() {
+      return {
+        lastUpdated: "",
+        boys: {
+          teams: [
+            { id: "boys-frankenmuth", name: "Frankenmuth", lanes: { g1: 1, g2: 3, g3: 5, baker: 2 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+            { id: "boys-tawas", name: "Tawas", lanes: { g1: 2, g2: 6, g3: 4, baker: 1 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+            { id: "boys-ogemaw-heights", name: "Ogemaw Heights", lanes: { g1: 3, g2: 5, g3: 1, baker: 4 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+            { id: "boys-houghton-lake", name: "Houghton Lake", lanes: { g1: 4, g2: 2, g3: 6, baker: 3 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+            { id: "boys-ogemaw-heights-2", name: "Ogemaw Heights 2", lanes: { g1: 5, g2: 1, g3: 3, baker: 6 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+            { id: "boys-standish-sterling", name: "Standish-Sterling", lanes: { g1: 6, g2: 4, g3: 2, baker: 5 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } }
+          ],
+          bracket: {
+            sf1: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null },
+            sf2: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null },
+            final: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null }
+          }
+        },
+        girls: {
+          teams: [
+            { id: "girls-standish-sterling", name: "Standish-Sterling", lanes: { g1: 13, g2: 15, g3: 14, baker: 16 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+            { id: "girls-houghton-lake", name: "Houghton Lake", lanes: { g1: 14, g2: 16, g3: 13, baker: 15 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+            { id: "girls-tawas", name: "Tawas", lanes: { g1: 15, g2: 13, g3: 16, baker: 14 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+            { id: "girls-ogemaw-heights", name: "Ogemaw Heights", lanes: { g1: 16, g2: 14, g3: 15, baker: 13 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } }
+          ],
+          bracket: {
+            sf1: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null },
+            sf2: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null },
+            final: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null }
+          }
+        }
+      };
+    }
+
+    function loadInitialState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      if (window.TOURNAMENT_DATA) {
+        return JSON.parse(JSON.stringify(window.TOURNAMENT_DATA));
+      }
+      return createBlankState();
+    }
+
+    let state = loadInitialState();
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 3000);
+    }
+
+    function isNum(val) {
+      return val !== null && val !== "" && !isNaN(Number(val));
+    }
+
+    function parseScoreInput(raw) {
+      if (raw === "" || raw === null || raw === undefined) return null;
+      const n = Number(raw);
+      return isNaN(n) ? null : n;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function calcTeamTotals(team) {
+      let g1 = 0, g2 = 0, g3 = 0;
+      (team.bowlers || []).forEach(b => {
+        if (isNum(b.g1)) g1 += Number(b.g1);
+        if (isNum(b.g2)) g2 += Number(b.g2);
+        if (isNum(b.g3)) g3 += Number(b.g3);
+      });
+      const reg = g1 + g2 + g3;
+      const b1 = isNum(team.baker?.g1) ? Number(team.baker.g1) : 0;
+      const b2 = isNum(team.baker?.g2) ? Number(team.baker.g2) : 0;
+      const baker = b1 + b2;
+      return { g1, g2, g3, reg, baker, grand: reg + baker };
+    }
+
+    function renderDivisionAdmin(divKey, containerId) {
+      const container = document.getElementById(containerId);
+      const teams = state[divKey].teams;
+
+      container.innerHTML = teams.map((team, tIdx) => {
+        while (team.bowlers.length < 8) {
+          team.bowlers.push({ name: "", g1: null, g2: null, g3: null });
+        }
+        const tot = calcTeamTotals(team);
+
+        return `
+          <div class="team-card" id="card-${divKey}-${tIdx}">
+            <div class="team-card-head">
+              <input
+                type="text"
+                class="team-name-input"
+                value="${escapeHtml(team.name)}"
+                onchange="updateTeamName('${divKey}', ${tIdx}, this.value)"
+                aria-label="Team Name"
+              />
+              <span class="team-grand-pill" id="grand-${divKey}-${tIdx}">Grand Total: ${tot.grand}</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">#</th>
+                  <th>Bowler Name (8-Slot Roster)</th>
+                  <th class="num">Game 1</th>
+                  <th class="num">Game 2</th>
+                  <th class="num">Game 3</th>
+                  <th class="num">Series</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${team.bowlers.map((b, bIdx) => {
+                  const ser = (isNum(b.g1) ? Number(b.g1) : 0) + (isNum(b.g2) ? Number(b.g2) : 0) + (isNum(b.g3) ? Number(b.g3) : 0);
+                  const hasAny = isNum(b.g1) || isNum(b.g2) || isNum(b.g3);
+                  return `
+                    <tr>
+                      <td class="num"><strong>${bIdx + 1}</strong></td>
+                      <td>
+                        <input
+                          type="text"
+                          class="bowler-input"
+                          placeholder="Bowler ${bIdx + 1} Name"
+                          value="${escapeHtml(b.name)}"
+                          oninput="updateBowlerName('${divKey}', ${tIdx}, ${bIdx}, this.value)"
+                        />
+                      </td>
+                      <td class="num">
+                        <input type="number" min="0" max="300" class="score-input" value="${b.g1 !== null ? b.g1 : ""}"
+                          oninput="updateBowlerScore('${divKey}', ${tIdx}, ${bIdx}, 'g1', this.value)" />
+                      </td>
+                      <td class="num">
+                        <input type="number" min="0" max="300" class="score-input" value="${b.g2 !== null ? b.g2 : ""}"
+                          oninput="updateBowlerScore('${divKey}', ${tIdx}, ${bIdx}, 'g2', this.value)" />
+                      </td>
+                      <td class="num">
+                        <input type="number" min="0" max="300" class="score-input" value="${b.g3 !== null ? b.g3 : ""}"
+                          oninput="updateBowlerScore('${divKey}', ${tIdx}, ${bIdx}, 'g3', this.value)" />
+                      </td>
+                      <td class="num" id="ser-${divKey}-${tIdx}-${bIdx}"><strong>${hasAny ? ser : "—"}</strong></td>
+                    </tr>
+                  `;
+                }).join("")}
+                <tr class="totals-row">
+                  <td colspan="2">Team Regular Game Totals</td>
+                  <td class="num" id="tg1-${divKey}-${tIdx}">${tot.g1}</td>
+                  <td class="num" id="tg2-${divKey}-${tIdx}">${tot.g2}</td>
+                  <td class="num" id="tg3-${divKey}-${tIdx}">${tot.g3}</td>
+                  <td class="num" id="treg-${divKey}-${tIdx}">${tot.reg}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="baker-box">
+              <strong>Baker Games (G4 &amp; G5):</strong>
+              <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <label>Baker 1:
+                  <input type="number" min="0" max="300" class="score-input" value="${team.baker?.g1 !== null ? team.baker.g1 : ""}"
+                    oninput="updateBakerScore('${divKey}', ${tIdx}, 'g1', this.value)" />
+                </label>
+                <label>Baker 2:
+                  <input type="number" min="0" max="300" class="score-input" value="${team.baker?.g2 !== null ? team.baker.g2 : ""}"
+                    oninput="updateBakerScore('${divKey}', ${tIdx}, 'g2', this.value)" />
+                </label>
+                <span id="tbkr-${divKey}-${tIdx}" style="font-weight:800; color:var(--kelly-dark);">Baker Total: ${tot.baker}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateTeamName(divKey, tIdx, val) {
+      state[divKey].teams[tIdx].name = val;
+      saveDraft();
+      renderBracketsAdmin();
+    }
+
+    function updateBowlerName(divKey, tIdx, bIdx, val) {
+      state[divKey].teams[tIdx].bowlers[bIdx].name = val;
+      saveDraft();
+    }
+
+    function updateBowlerScore(divKey, tIdx, bIdx, gameKey, rawVal) {
+      const team = state[divKey].teams[tIdx];
+      team.bowlers[bIdx][gameKey] = parseScoreInput(rawVal);
+
+      const b = team.bowlers[bIdx];
+      const hasAny = isNum(b.g1) || isNum(b.g2) || isNum(b.g3);
+      const ser = (isNum(b.g1) ? Number(b.g1) : 0) + (isNum(b.g2) ? Number(b.g2) : 0) + (isNum(b.g3) ? Number(b.g3) : 0);
+      document.getElementById(`ser-${divKey}-${tIdx}-${bIdx}`).innerHTML = `<strong>${hasAny ? ser : "—"}</strong>`;
+
+      const tot = calcTeamTotals(team);
+      document.getElementById(`tg1-${divKey}-${tIdx}`).textContent = tot.g1;
+      document.getElementById(`tg2-${divKey}-${tIdx}`).textContent = tot.g2;
+      document.getElementById(`tg3-${divKey}-${tIdx}`).textContent = tot.g3;
+      document.getElementById(`treg-${divKey}-${tIdx}`).textContent = tot.reg;
+      document.getElementById(`grand-${divKey}-${tIdx}`).textContent = `Grand Total: ${tot.grand}`;
+
+      saveDraft();
+      renderBracketsAdmin();
+    }
+
+    function updateBakerScore(divKey, tIdx, gameKey, rawVal) {
+      const team = state[divKey].teams[tIdx];
+      if (!team.baker) team.baker = { g1: null, g2: null };
+      team.baker[gameKey] = parseScoreInput(rawVal);
+
+      const tot = calcTeamTotals(team);
+      document.getElementById(`tbkr-${divKey}-${tIdx}`).textContent = `Baker Total: ${tot.baker}`;
+      document.getElementById(`grand-${divKey}-${tIdx}`).textContent = `Grand Total: ${tot.grand}`;
+
+      saveDraft();
+      renderBracketsAdmin();
+    }
+
+    function addTeam(divKey) {
+      const num = state[divKey].teams.length + 1;
+      state[divKey].teams.push({
+        id: `${divKey}-team-${Date.now()}`,
+        name: `Team ${num}`,
+        lanes: { g1: "", g2: "", g3: "", baker: "" },
+        bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })),
+        baker: { g1: null, g2: null }
+      });
+      saveDraft();
+      renderAll();
+    }
+
+    function getTop4Seeds(divKey) {
+      const ranked = [...state[divKey].teams]
+        .map((t, idx) => ({ ...t, idx, tot: calcTeamTotals(t) }))
+        .sort((a, b) => b.tot.grand - a.tot.grand || a.idx - b.idx);
+
+      return [0, 1, 2, 3].map(i => {
+        const t = ranked[i];
+        return t && t.tot.grand > 0 ? `#${i + 1} ${t.name}` : `Seed #${i + 1} (TBD)`;
+      });
+    }
+
+    function renderBracketsAdmin() {
+      ["boys", "girls"].forEach(divKey => {
+        const container = document.getElementById(`${divKey}BracketAdmin`);
+        const seeds = getTop4Seeds(divKey);
+        const br = state[divKey].bracket;
+
+        const buildMatchHtml = (matchKey, label, teamALabel, teamBLabel) => {
+          const m = br[matchKey];
+          const totA = (isNum(m.g1_a) ? Number(m.g1_a) : 0) + (isNum(m.g2_a) ? Number(m.g2_a) : 0);
+          const totB = (isNum(m.g1_b) ? Number(m.g1_b) : 0) + (isNum(m.g2_b) ? Number(m.g2_b) : 0);
+
+          return `
+            <div class="match-box">
+              <strong style="display:block; margin-bottom:8px;">${label}</strong>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Team</th>
+                    <th class="num">Baker 1</th>
+                    <th class="num">Baker 2</th>
+                    <th class="num">Total</th>
+                    <th class="num">5-Fr Tiebreaker</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>${escapeHtml(teamALabel)}</strong></td>
+                    <td class="num"><input type="number" class="score-input" value="${m.g1_a !== null ? m.g1_a : ""}" oninput="updateBracket('${divKey}','${matchKey}','g1_a',this.value)" /></td>
+                    <td class="num"><input type="number" class="score-input" value="${m.g2_a !== null ? m.g2_a : ""}" oninput="updateBracket('${divKey}','${matchKey}','g2_a',this.value)" /></td>
+                    <td class="num"><strong>${totA}</strong></td>
+                    <td class="num"><input type="number" class="score-input" value="${m.tb_a !== null ? m.tb_a : ""}" oninput="updateBracket('${divKey}','${matchKey}','tb_a',this.value)" /></td>
+                  </tr>
+                  <tr>
+                    <td><strong>${escapeHtml(teamBLabel)}</strong></td>
+                    <td class="num"><input type="number" class="score-input" value="${m.g1_b !== null ? m.g1_b : ""}" oninput="updateBracket('${divKey}','${matchKey}','g1_b',this.value)" /></td>
+                    <td class="num"><input type="number" class="score-input" value="${m.g2_b !== null ? m.g2_b : ""}" oninput="updateBracket('${divKey}','${matchKey}','g2_b',this.value)" /></td>
+                    <td class="num"><strong>${totB}</strong></td>
+                    <td class="num"><input type="number" class="score-input" value="${m.tb_b !== null ? m.tb_b : ""}" oninput="updateBracket('${divKey}','${matchKey}','tb_b',this.value)" /></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          `;
+        };
+
+        container.innerHTML =
+          buildMatchHtml("sf1", "Semifinal 1 (Seed #1 vs. Seed #4)", seeds[0], seeds[3]) +
+          buildMatchHtml("sf2", "Semifinal 2 (Seed #2 vs. Seed #3)", seeds[1], seeds[2]) +
+          buildMatchHtml("final", "Championship Final (Winner SF1 vs. Winner SF2)", "Winner Semifinal 1", "Winner Semifinal 2");
+      });
+    }
+
+    function updateBracket(divKey, matchKey, field, rawVal) {
+      state[divKey].bracket[matchKey][field] = parseScoreInput(rawVal);
+      saveDraft();
+      renderBracketsAdmin();
+    }
+
+    function generateScoresJsContent() {
+      const now = new Date();
+      state.lastUpdated = now.toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+      });
+      saveDraft();
+      return `// Bobcat Holiday Classic — Tournament Data File\n// Generated via admin.html on ${state.lastUpdated}\n\nwindow.TOURNAMENT_DATA = ${JSON.stringify(state, null, 2)};\n`;
+    }
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const content = generateScoresJsContent();
+      const blob = new Blob([content], { type: "application/javascript" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "scores.js";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded scores.js — Upload to your Bobcat2026 repo!");
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const content = generateScoresJsContent();
+      await navigator.clipboard.writeText(content);
+      showToast("Copied scores.js contents to clipboard!");
+    });
+
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          let text = evt.target.result.trim();
+          const eqIdx = text.indexOf("=");
+          if (text.startsWith("//") || text.includes("window.TOURNAMENT_DATA")) {
+            text = text.slice(eqIdx + 1).trim();
+            if (text.endsWith(";")) text = text.slice(0, -1);
+          }
+          const parsed = JSON.parse(text);
+          if (parsed.boys && parsed.girls) {
+            state = parsed;
+            saveDraft();
+            renderAll();
+            showToast("Loaded scores.js successfully!");
+          }
+        } catch (err) {
+          alert("Could not parse scores.js file. Make sure it is a valid scores.js generated by this admin page.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Clear all entered bowler names and scores and reset to the blank preset teams?")) {
+        state = createBlankState();
+        saveDraft();
+        renderAll();
+        showToast("Reset to blank template.");
+      }
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.panel).classList.add("active");
+      });
+    });
+
+    function renderAll() {
+      renderDivisionAdmin("boys", "boysAdminGrid");
+      renderDivisionAdmin("girls", "girlsAdminGrid");
+      renderBracketsAdmin();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
