@@ -1,706 +1,184 @@
 // Bobcat Holiday Classic — Tournament Data File
-// Generated via admin.html on Dec 16, 2026, 9:46 AM
+// Edit via admin.html and replace this file in your Bobcat2026 repository.
 
 window.TOURNAMENT_DATA = {
-  "lastUpdated": "Dec 16, 2026, 9:46 AM",
-  "boys": {
-    "teams": [
+  lastUpdated: "Pre-Tournament Roster & Schedule Posted",
+  boys: {
+    teams: [
       {
-        "id": "boys-frankenmuth",
-        "name": "Frankenmuth",
-        "lanes": {
-          "g1": 1,
-          "g2": 3,
-          "g3": 5,
-          "baker": 2
-        },
-        "bowlers": [
-          {
-            "name": "Tom",
-            "g1": 141,
-            "g2": 192,
-            "g3": 202
-          },
-          {
-            "name": "Terry",
-            "g1": 169,
-            "g2": 171,
-            "g3": 211
-          },
-          {
-            "name": "Tim",
-            "g1": 200,
-            "g2": 188,
-            "g3": 152
-          },
-          {
-            "name": "Troy",
-            "g1": 110,
-            "g2": 172,
-            "g3": 188
-          },
-          {
-            "name": "Todd",
-            "g1": 99,
-            "g2": 110,
-            "g3": 144
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          }
+        id: "boys-frankenmuth",
+        name: "Frankenmuth",
+        lanes: { g1: 1, g2: 3, g3: 5, baker: 2 },
+        bowlers: [
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null }
         ],
-        "baker": {
-          "g1": 182,
-          "g2": 140
-        }
+        baker: { g1: null, g2: null }
       },
       {
-        "id": "boys-tawas",
-        "name": "Tawas",
-        "lanes": {
-          "g1": 2,
-          "g2": 6,
-          "g3": 4,
-          "baker": 1
-        },
-        "bowlers": [
-          {
-            "name": "Fred",
-            "g1": 100,
-            "g2": 129,
-            "g3": 210
-          },
-          {
-            "name": "Felix",
-            "g1": 220,
-            "g2": 200,
-            "g3": 229
-          },
-          {
-            "name": "Ferdinand",
-            "g1": 192,
-            "g2": 151,
-            "g3": 185
-          },
-          {
-            "name": "Fabio",
-            "g1": 89,
-            "g2": 112,
-            "g3": 142
-          },
-          {
-            "name": "Fitz",
-            "g1": 92,
-            "g2": 104,
-            "g3": 106
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          }
+        id: "boys-tawas",
+        name: "Tawas",
+        lanes: { g1: 2, g2: 6, g3: 4, baker: 1 },
+        bowlers: [
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null }
         ],
-        "baker": {
-          "g1": 220,
-          "g2": 255
-        }
+        baker: { g1: null, g2: null }
       },
       {
-        "id": "boys-ogemaw-heights",
-        "name": "Ogemaw Heights",
-        "lanes": {
-          "g1": 3,
-          "g2": 5,
-          "g3": 1,
-          "baker": 4
-        },
-        "bowlers": [
-          {
-            "name": "Carl",
-            "g1": 249,
-            "g2": 210,
-            "g3": 201
-          },
-          {
-            "name": "Donut",
-            "g1": 200,
-            "g2": 222,
-            "g3": 262
-          },
-          {
-            "name": "Katia",
-            "g1": 152,
-            "g2": 162,
-            "g3": 201
-          },
-          {
-            "name": "Modicai",
-            "g1": 155,
-            "g2": 141,
-            "g3": 182
-          },
-          {
-            "name": "Ellie",
-            "g1": 120,
-            "g2": 110,
-            "g3": 198
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          }
+        id: "boys-ogemaw-heights",
+        name: "Ogemaw Heights",
+        lanes: { g1: 3, g2: 5, g3: 1, baker: 4 },
+        bowlers: [
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null }
         ],
-        "baker": {
-          "g1": 161,
-          "g2": 132
-        }
+        baker: { g1: null, g2: null }
       },
       {
-        "id": "boys-houghton-lake",
-        "name": "Houghton Lake",
-        "lanes": {
-          "g1": 4,
-          "g2": 2,
-          "g3": 6,
-          "baker": 3
-        },
-        "bowlers": [
-          {
-            "name": "Ti",
-            "g1": 220,
-            "g2": 248,
-            "g3": 201
-          },
-          {
-            "name": "Trenten",
-            "g1": 242,
-            "g2": 229,
-            "g3": 241
-          },
-          {
-            "name": "Avery",
-            "g1": 200,
-            "g2": 162,
-            "g3": 269
-          },
-          {
-            "name": "Micah",
-            "g1": 149,
-            "g2": 131,
-            "g3": 182
-          },
-          {
-            "name": "Bradley",
-            "g1": 48,
-            "g2": 92,
-            "g3": 112
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          }
+        id: "boys-houghton-lake",
+        name: "Houghton Lake",
+        lanes: { g1: 4, g2: 2, g3: 6, baker: 3 },
+        bowlers: [
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null }
         ],
-        "baker": {
-          "g1": 191,
-          "g2": 211
-        }
+        baker: { g1: null, g2: null }
       },
       {
-        "id": "boys-ogemaw-heights-2",
-        "name": "Ogemaw Heights 2",
-        "lanes": {
-          "g1": 5,
-          "g2": 1,
-          "g3": 3,
-          "baker": 6
-        },
-        "bowlers": [
-          {
-            "name": "Drizzt",
-            "g1": 195,
-            "g2": 215,
-            "g3": 231
-          },
-          {
-            "name": "Cattibrie",
-            "g1": 194,
-            "g2": 201,
-            "g3": 199
-          },
-          {
-            "name": "Wulfgar",
-            "g1": 181,
-            "g2": 132,
-            "g3": 162
-          },
-          {
-            "name": "Brunor",
-            "g1": 129,
-            "g2": 141,
-            "g3": 151
-          },
-          {
-            "name": "Regis",
-            "g1": 88,
-            "g2": 112,
-            "g3": 92
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          }
+        id: "boys-ogemaw-heights-2",
+        name: "Ogemaw Heights 2",
+        lanes: { g1: 5, g2: 1, g3: 3, baker: 6 },
+        bowlers: [
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null }
         ],
-        "baker": {
-          "g1": 121,
-          "g2": 161
-        }
+        baker: { g1: null, g2: null }
       },
       {
-        "id": "boys-standish-sterling",
-        "name": "Standish-Sterling",
-        "lanes": {
-          "g1": 6,
-          "g2": 4,
-          "g3": 2,
-          "baker": 5
-        },
-        "bowlers": [
-          {
-            "name": "Nick",
-            "g1": 200,
-            "g2": 182,
-            "g3": 210
-          },
-          {
-            "name": "Aaron",
-            "g1": 191,
-            "g2": 190,
-            "g3": 215
-          },
-          {
-            "name": "Andy",
-            "g1": 188,
-            "g2": 178,
-            "g3": 201
-          },
-          {
-            "name": "Travis",
-            "g1": 172,
-            "g2": 142,
-            "g3": 188
-          },
-          {
-            "name": "Billy",
-            "g1": 121,
-            "g2": 162,
-            "g3": 150
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          }
+        id: "boys-standish-sterling",
+        name: "Standish-Sterling",
+        lanes: { g1: 6, g2: 4, g3: 2, baker: 5 },
+        bowlers: [
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null }
         ],
-        "baker": {
-          "g1": 222,
-          "g2": 152
-        }
+        baker: { g1: null, g2: null }
       }
     ],
-    "bracket": {
-      "sf1": {
-        "g1_a": null,
-        "g2_a": null,
-        "tb_a": null,
-        "g1_b": null,
-        "g2_b": null,
-        "tb_b": null
-      },
-      "sf2": {
-        "g1_a": null,
-        "g2_a": null,
-        "tb_a": null,
-        "g1_b": null,
-        "g2_b": null,
-        "tb_b": null
-      },
-      "final": {
-        "g1_a": null,
-        "g2_a": null,
-        "tb_a": null,
-        "g1_b": null,
-        "g2_b": null,
-        "tb_b": null
-      }
+    bracket: {
+      sf1: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null },
+      sf2: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null },
+      final: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null }
     }
   },
-  "girls": {
-    "teams": [
+  girls: {
+    teams: [
       {
-        "id": "girls-standish-sterling",
-        "name": "Standish-Sterling",
-        "lanes": {
-          "g1": 13,
-          "g2": 15,
-          "g3": 14,
-          "baker": 16
-        },
-        "bowlers": [
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          }
+        id: "girls-standish-sterling",
+        name: "Standish-Sterling",
+        lanes: { g1: 13, g2: 15, g3: 14, baker: 16 },
+        bowlers: [
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null }
         ],
-        "baker": {
-          "g1": null,
-          "g2": null
-        }
+        baker: { g1: null, g2: null }
       },
       {
-        "id": "girls-houghton-lake",
-        "name": "Houghton Lake",
-        "lanes": {
-          "g1": 14,
-          "g2": 16,
-          "g3": 13,
-          "baker": 15
-        },
-        "bowlers": [
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          }
+        id: "girls-houghton-lake",
+        name: "Houghton Lake",
+        lanes: { g1: 14, g2: 16, g3: 13, baker: 15 },
+        bowlers: [
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null }
         ],
-        "baker": {
-          "g1": null,
-          "g2": null
-        }
+        baker: { g1: null, g2: null }
       },
       {
-        "id": "girls-tawas",
-        "name": "Tawas",
-        "lanes": {
-          "g1": 15,
-          "g2": 13,
-          "g3": 16,
-          "baker": 14
-        },
-        "bowlers": [
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          }
+        id: "girls-tawas",
+        name: "Tawas",
+        lanes: { g1: 15, g2: 13, g3: 16, baker: 14 },
+        bowlers: [
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null }
         ],
-        "baker": {
-          "g1": null,
-          "g2": null
-        }
+        baker: { g1: null, g2: null }
       },
       {
-        "id": "girls-ogemaw-heights",
-        "name": "Ogemaw Heights",
-        "lanes": {
-          "g1": 16,
-          "g2": 14,
-          "g3": 15,
-          "baker": 13
-        },
-        "bowlers": [
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          },
-          {
-            "name": "",
-            "g1": null,
-            "g2": null,
-            "g3": null
-          }
+        id: "girls-ogemaw-heights",
+        name: "Ogemaw Heights",
+        lanes: { g1: 16, g2: 14, g3: 15, baker: 13 },
+        bowlers: [
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null }
         ],
-        "baker": {
-          "g1": null,
-          "g2": null
-        }
+        baker: { g1: null, g2: null }
       }
     ],
-    "bracket": {
-      "sf1": {
-        "g1_a": null,
-        "g2_a": null,
-        "tb_a": null,
-        "g1_b": null,
-        "g2_b": null,
-        "tb_b": null
-      },
-      "sf2": {
-        "g1_a": null,
-        "g2_a": null,
-        "tb_a": null,
-        "g1_b": null,
-        "g2_b": null,
-        "tb_b": null
-      },
-      "final": {
-        "g1_a": null,
-        "g2_a": null,
-        "tb_a": null,
-        "g1_b": null,
-        "g2_b": null,
-        "tb_b": null
-      }
+    bracket: {
+      sf1: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null },
+      sf2: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null },
+      final: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null }
     }
   }
 };
