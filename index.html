@@ -22,8 +22,10 @@
       --holiday-red-light: #FDF0F2;
       --gold: #D4AF37;
       --gold-bright: #FACC15;
+      --gold-deep: #854D0E;
       --gold-light: #FFF8DB;
       --silver: #94A3B8;
+      --silver-deep: #334155;
       --silver-light: #F1F5F9;
       --shadow: 0 14px 34px rgba(17, 24, 21, 0.12);
     }
@@ -241,6 +243,45 @@
       transform: scale(0.97);
     }
 
+    /* School Logos Inline Styling */
+    .team-with-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      vertical-align: middle;
+    }
+
+    .school-logo {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .team-box-header .school-logo {
+      width: 28px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 2px;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .award-mini-value .school-logo {
+      width: 24px;
+      height: 24px;
+    }
+
+    .award-mini-sub .school-logo {
+      width: 18px;
+      height: 18px;
+    }
+
+    .award-mini-sub .team-with-logo {
+      gap: 5px;
+    }
+
     /* TWO-TIER NAVIGATION */
     .nav-shell {
       background: linear-gradient(180deg, #16211B 0%, #1E2C24 100%);
@@ -369,6 +410,20 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .sub-section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--black);
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .holiday-accent-tag {
@@ -649,9 +704,17 @@
     }
 
     .rank-1 {
-      background: var(--gold-bright);
+      background: linear-gradient(135deg, #FEF08A 0%, #FACC15 55%, #CA8A04 100%);
       color: var(--black);
-      border: 1.5px solid #9A7B1C;
+      border: 1.5px solid #854D0E;
+      box-shadow: 0 1px 4px rgba(133, 77, 14, 0.3);
+    }
+
+    .rank-2-silver {
+      background: linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 55%, #94A3B8 100%);
+      color: var(--black);
+      border: 1.5px solid #475569;
+      box-shadow: 0 1px 4px rgba(51, 65, 85, 0.25);
     }
 
     .rank-top4 {
@@ -670,6 +733,99 @@
       border: 1px solid var(--kelly);
       margin-left: 6px;
       white-space: nowrap;
+    }
+
+    .champ-gold-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FEF08A 0%, #FACC15 60%, #EAB308 100%);
+      color: #111815;
+      border: 1.5px solid #854D0E;
+      margin-left: 6px;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(133, 77, 14, 0.22);
+    }
+
+    .runnerup-silver-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 55%, #CBD5E1 100%);
+      color: #1E293B;
+      border: 1.5px solid #64748B;
+      margin-left: 6px;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(51, 65, 85, 0.18);
+    }
+
+    /* High Series Champion (Gold) & Runner-Up (Silver) Table Row & Series Cell Highlights */
+    tr.row-series-champ {
+      background: linear-gradient(90deg, rgba(254, 249, 195, 0.65) 0%, rgba(254, 240, 138, 0.45) 100%) !important;
+    }
+
+    tr.row-series-runnerup {
+      background: linear-gradient(90deg, rgba(241, 245, 249, 0.85) 0%, rgba(226, 232, 240, 0.65) 100%) !important;
+    }
+
+    td.series-champ-cell {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.28) 0px,
+          rgba(255, 255, 255, 0.28) 5px,
+          transparent 5px,
+          transparent 10px
+        ),
+        linear-gradient(135deg, #FEF08A 0%, #FACC15 55%, #CA8A04 100%) !important;
+      color: var(--black) !important;
+      font-weight: 900 !important;
+      font-size: 1.02rem;
+      border: 2.5px solid #854D0E !important;
+      box-shadow: inset 0 0 0 1.5px #FFFBEB;
+    }
+
+    td.series-runnerup-cell {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.45) 0px,
+          rgba(255, 255, 255, 0.45) 5px,
+          transparent 5px,
+          transparent 10px
+        ),
+        linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 55%, #94A3B8 100%) !important;
+      color: var(--black) !important;
+      font-weight: 900 !important;
+      font-size: 1rem;
+      border: 2.5px solid #475569 !important;
+      box-shadow: inset 0 0 0 1.5px #FFFFFF;
+    }
+
+    .series-pill-tag {
+      display: block;
+      font-size: 0.63rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 900;
+      margin-top: 2px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .series-champ-cell .series-pill-tag {
+      color: #854D0E;
+      border: 1px solid #CA8A04;
+    }
+
+    .series-runnerup-cell .series-pill-tag {
+      color: #334155;
+      border: 1px solid #64748B;
     }
 
     .baker-high-cell {
@@ -807,18 +963,48 @@
     /* Summary Award Callout Cards */
     .award-summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
       margin-bottom: 20px;
     }
 
     .award-mini-card {
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 15px 16px;
       border: 2px solid var(--border);
       background: var(--white);
       position: relative;
       overflow: hidden;
+    }
+
+    /* Gold Champion Summary Card */
+    .award-mini-card.champ-gold-card {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.26) 0px,
+          rgba(255, 255, 255, 0.26) 6px,
+          transparent 6px,
+          transparent 12px
+        ),
+        linear-gradient(135deg, #FEF9C3 0%, #FACC15 58%, #CA8A04 100%);
+      border: 3px solid #854D0E;
+      box-shadow: inset 0 0 0 2px #FFFBEB, 0 5px 14px rgba(133, 77, 14, 0.16);
+    }
+
+    /* Silver Runner-Up Summary Card */
+    .award-mini-card.runnerup-silver-card {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.45) 0px,
+          rgba(255, 255, 255, 0.45) 6px,
+          transparent 6px,
+          transparent 12px
+        ),
+        linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 58%, #94A3B8 100%);
+      border: 3px solid #475569;
+      box-shadow: inset 0 0 0 2px #FFFFFF, 0 5px 14px rgba(51, 65, 85, 0.12);
     }
 
     .award-mini-card.gold-silver-card {
@@ -875,22 +1061,27 @@
     }
 
     .award-card-content {
-      background: rgba(255, 255, 255, 0.90);
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 9px;
       padding: 10px 12px;
       max-width: 84%;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
 
+    .champ-gold-card .award-card-content,
+    .runnerup-silver-card .award-card-content,
+    .kelly-card .award-card-content {
+      max-width: 100%;
+    }
+
     .kelly-card .award-card-content {
       background: transparent;
       padding: 0;
-      max-width: 100%;
       box-shadow: none;
     }
 
     .award-mini-label {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.6px;
@@ -899,13 +1090,13 @@
     }
 
     .award-mini-value {
-      font-size: 1.18rem;
+      font-size: 1.14rem;
       font-weight: 900;
       color: var(--black);
     }
 
     .award-mini-sub {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: var(--charcoal);
       margin-top: 2px;
     }
@@ -938,6 +1129,7 @@
       align-items: center;
       font-weight: 800;
       border-bottom: 3px solid var(--holiday-red);
+      gap: 8px;
     }
 
     .team-box-header span.lane-tag {
@@ -970,6 +1162,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .roster-slots { list-style: none; }
@@ -1404,10 +1597,15 @@
 
       <section id="panel-boys-ind" class="tab-panel">
         <div class="section-header">
-          <h2>Boys Division — High Game &amp; All-Tournament Series</h2>
-          <span class="sort-hint">Click Game 1, Game 2, Game 3, Series, or High Game to sort</span>
+          <h2>Boys Division — High Game, High Series &amp; Baker Games</h2>
+          <span class="sort-hint">Click any column header to sort</span>
         </div>
         <div class="award-summary-grid" id="boysIndCards"></div>
+
+        <div class="sub-section-title">
+          <span>Individual Regular Games &amp; 3-Game Series Championship</span>
+          <span style="font-size:0.78rem; color:var(--slate); font-weight:600;">Gold Champion &amp; Silver Runner-Up appear once all 3 games are entered</span>
+        </div>
         <div class="table-wrap">
           <table id="table-boys-ind">
             <thead>
@@ -1423,6 +1621,26 @@
               </tr>
             </thead>
             <tbody id="boysIndBody"></tbody>
+          </table>
+        </div>
+
+        <div class="sub-section-title">
+          <span>Qualifying Baker Games (Games 4 &amp; 5)</span>
+          <span style="font-size:0.78rem; color:var(--slate); font-weight:600;">Single highest Baker game earns High Baker Game medals</span>
+        </div>
+        <div class="table-wrap">
+          <table id="table-boys-baker-high">
+            <thead>
+              <tr>
+                <th class="num sortable sort-active" data-sort="bakerRank">Rank<span class="sort-icon">&#9650;</span></th>
+                <th class="sortable" data-sort="name">Team<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="b1">Baker Game 1<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="b2">Baker Game 2<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="bakerTotal">Baker Total<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="highBaker">High Baker Game<span class="sort-icon">&#8645;</span></th>
+              </tr>
+            </thead>
+            <tbody id="boysBakerHighBody"></tbody>
           </table>
         </div>
       </section>
@@ -1487,10 +1705,15 @@
 
       <section id="panel-girls-ind" class="tab-panel">
         <div class="section-header">
-          <h2>Girls Division — High Game &amp; All-Tournament Series</h2>
-          <span class="sort-hint">Click Game 1, Game 2, Game 3, Series, or High Game to sort</span>
+          <h2>Girls Division — High Game, High Series &amp; Baker Games</h2>
+          <span class="sort-hint">Click any column header to sort</span>
         </div>
         <div class="award-summary-grid" id="girlsIndCards"></div>
+
+        <div class="sub-section-title">
+          <span>Individual Regular Games &amp; 3-Game Series Championship</span>
+          <span style="font-size:0.78rem; color:var(--slate); font-weight:600;">Gold Champion &amp; Silver Runner-Up appear once all 3 games are entered</span>
+        </div>
         <div class="table-wrap">
           <table id="table-girls-ind">
             <thead>
@@ -1506,6 +1729,26 @@
               </tr>
             </thead>
             <tbody id="girlsIndBody"></tbody>
+          </table>
+        </div>
+
+        <div class="sub-section-title">
+          <span>Qualifying Baker Games (Games 4 &amp; 5)</span>
+          <span style="font-size:0.78rem; color:var(--slate); font-weight:600;">Single highest Baker game earns High Baker Game medals</span>
+        </div>
+        <div class="table-wrap">
+          <table id="table-girls-baker-high">
+            <thead>
+              <tr>
+                <th class="num sortable sort-active" data-sort="bakerRank">Rank<span class="sort-icon">&#9650;</span></th>
+                <th class="sortable" data-sort="name">Team<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="b1">Baker Game 1<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="b2">Baker Game 2<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="bakerTotal">Baker Total<span class="sort-icon">&#8645;</span></th>
+                <th class="num sortable" data-sort="highBaker">High Baker Game<span class="sort-icon">&#8645;</span></th>
+              </tr>
+            </thead>
+            <tbody id="girlsBakerHighBody"></tbody>
           </table>
         </div>
       </section>
@@ -1575,6 +1818,35 @@
     let lastDataSnapshot = "";
     let cachedBoysStats = null;
     let cachedGirlsStats = null;
+
+    // School PNG Logo Resolver
+    function getSchoolLogoUrl(teamName) {
+      const normalized = String(teamName || "").toLowerCase().trim();
+      if (!normalized) return null;
+      if (normalized.includes("frankenmuth")) return "Frankenmuth.png";
+      if (normalized.includes("tawas")) return "Tawas.png";
+      if (normalized.includes("ogemaw")) return "Ogemaw.png";
+      if (normalized.includes("houghton lake") || normalized.includes("houghtonlake")) return "HoughtonLake.png";
+      if (normalized.includes("standish")) return "Standish-Sterling.png";
+      return null;
+    }
+
+    function renderTeamWithLogo(teamName, isBold = false, suffixHtml = "") {
+      const logoUrl = getSchoolLogoUrl(teamName);
+      const safeName = escapeHtml(teamName);
+      const labelHtml = isBold ? `<strong>${safeName}</strong>` : safeName;
+      if (!logoUrl) {
+        return `${labelHtml}${suffixHtml}`;
+      }
+      return `<span class="team-with-logo"><img src="${logoUrl}" alt="${safeName} logo" class="school-logo" onerror="this.style.display='none'" /><span>${labelHtml}${suffixHtml}</span></span>`;
+    }
+
+    function renderBowlerWithSchoolLogo(bowlerName, teamName) {
+      const logoUrl = getSchoolLogoUrl(teamName);
+      const safeLabel = `${escapeHtml(bowlerName)} (${escapeHtml(teamName)})`;
+      if (!logoUrl) return safeLabel;
+      return `<span class="team-with-logo"><img src="${logoUrl}" alt="${escapeHtml(teamName)} logo" class="school-logo" onerror="this.style.display='none'" /><span>${safeLabel}</span></span>`;
+    }
 
     // SVG Gift Bow Helper for 1st (Silver Bow) and 2nd (Red Bow) High Games
     function getGiftBowSvg(variant) {
@@ -1660,7 +1932,7 @@
         if (Number(va) !== Number(vb)) {
           return (Number(va) - Number(vb)) * mult;
         }
-        return (a.rank || 0) - (b.rank || 0);
+        return (a.rank || a.bakerRank || 0) - (b.rank || b.bakerRank || 0);
       });
     }
 
@@ -1682,7 +1954,7 @@
     function computeDivisionStats(divKey) {
       const div = DATA[divKey];
       let highBakerScore = 0;
-      let highBakerTeams = [];
+      let highBakerEntries = [];
 
       const teamStats = div.teams.map((team, idx) => {
         const bowlers = (team.bowlers || []).slice(0, 8);
@@ -1704,14 +1976,15 @@
         const b2 = team.baker && isNum(team.baker.g2) ? Number(team.baker.g2) : null;
         const hasBaker = b1 !== null || b2 !== null;
         const bakerTotal = (b1 || 0) + (b2 || 0);
+        const highBaker = hasBaker ? Math.max(b1 || 0, b2 || 0) : null;
 
         [b1, b2].forEach((bScore, gIdx) => {
           if (bScore !== null && bScore > 0) {
             if (bScore > highBakerScore) {
               highBakerScore = bScore;
-              highBakerTeams = [`${team.name} (Baker ${gIdx + 1})`];
+              highBakerEntries = [{ teamName: team.name, gameNum: gIdx + 1 }];
             } else if (bScore === highBakerScore) {
-              highBakerTeams.push(`${team.name} (Baker ${gIdx + 1})`);
+              highBakerEntries.push({ teamName: team.name, gameNum: gIdx + 1 });
             }
           }
         });
@@ -1730,10 +2003,12 @@
           regTotal: hasReg ? regTotal : null,
           b1, b2, hasBaker,
           bakerTotal: hasBaker ? bakerTotal : null,
+          highBaker,
           hasAnyScore,
           grandTotal: hasAnyScore ? grandTotal : null,
           rawGrand: grandTotal,
-          rawBaker: bakerTotal
+          rawBaker: bakerTotal,
+          rawHighBaker: highBaker || 0
         };
       });
 
@@ -1747,8 +2022,19 @@
         })
         .map((t, i) => ({ ...t, rank: i + 1 }));
 
+      const bakerRankedTeams = [...teamStats]
+        .sort((a, b) => {
+          if (a.hasBaker && !b.hasBaker) return -1;
+          if (!a.hasBaker && b.hasBaker) return 1;
+          if (b.rawBaker !== a.rawBaker) return b.rawBaker - a.rawBaker;
+          if (b.rawHighBaker !== a.rawHighBaker) return b.rawHighBaker - a.rawHighBaker;
+          return a.drawIndex - b.drawIndex;
+        })
+        .map((t, i) => ({ ...t, bakerRank: i + 1 }));
+
       const individuals = [];
       const allGameScoresSet = new Set();
+      const completeThreeGameSeriesSet = new Set();
 
       teamStats.forEach(team => {
         team.bowlers.forEach((b, slotIdx) => {
@@ -1758,16 +2044,25 @@
             const g1 = isNum(b.g1) ? Number(b.g1) : null;
             const g2 = isNum(b.g2) ? Number(b.g2) : null;
             const g3 = isNum(b.g3) ? Number(b.g3) : null;
+
             [g1, g2, g3].forEach(sc => {
               if (sc !== null && sc > 0) allGameScoresSet.add(sc);
             });
+
+            const hasAllThree = g1 !== null && g2 !== null && g3 !== null;
             const seriesVal = (g1 || 0) + (g2 || 0) + (g3 || 0);
             const highGameVal = Math.max(g1 || 0, g2 || 0, g3 || 0);
+
+            if (hasAllThree) {
+              completeThreeGameSeriesSet.add(seriesVal);
+            }
+
             individuals.push({
               name: cleanName || `Bowler #${slotIdx + 1}`,
               teamName: team.name,
               g1, g2, g3,
               hasScore,
+              hasAllThree,
               series: hasScore ? seriesVal : null,
               highGame: hasScore ? highGameVal : null,
               rawSeries: seriesVal,
@@ -1780,6 +2075,11 @@
       const distinctGames = Array.from(allGameScoresSet).sort((a, b) => b - a);
       const firstHighGame = distinctGames.length > 0 ? distinctGames[0] : null;
       const secondHighGame = distinctGames.length > 1 ? distinctGames[1] : null;
+
+      // Only populate 1st (Gold Champion) and 2nd (Silver Runner-Up) series from bowlers with ALL 3 games entered
+      const distinctCompleteSeries = Array.from(completeThreeGameSeriesSet).sort((a, b) => b - a);
+      const firstHighSeries = distinctCompleteSeries.length > 0 ? distinctCompleteSeries[0] : null;
+      const secondHighSeries = distinctCompleteSeries.length > 1 ? distinctCompleteSeries[1] : null;
 
       individuals.sort((a, b) => {
         if (a.hasScore && !b.hasScore) return -1;
@@ -1794,11 +2094,14 @@
       return {
         teamStats,
         rankedTeams,
+        bakerRankedTeams,
         highBakerScore,
-        highBakerTeams,
+        highBakerEntries,
         individuals: rankedIndividuals,
         firstHighGame,
-        secondHighGame
+        secondHighGame,
+        firstHighSeries,
+        secondHighSeries
       };
     }
 
@@ -1810,6 +2113,8 @@
       girlsStandings: { key: "rank", dir: "asc" },
       boysInd: { key: "rank", dir: "asc" },
       girlsInd: { key: "rank", dir: "asc" },
+      boysBakerHigh: { key: "bakerRank", dir: "asc" },
+      girlsBakerHigh: { key: "bakerRank", dir: "asc" },
       boxScores: {}
     };
 
@@ -1828,7 +2133,7 @@
       const body = document.getElementById(bodyId);
       body.innerHTML = sorted.map(r => `
         <tr>
-          <td><strong>${escapeHtml(r.name)}</strong></td>
+          <td>${renderTeamWithLogo(r.name, true)}</td>
           <td class="num">${r.g1 ? "Lane " + r.g1 : "&mdash;"}</td>
           <td class="num">${r.g2 ? "Lane " + r.g2 : "&mdash;"}</td>
           <td class="num">${r.g3 ? "Lane " + r.g3 : "&mdash;"}</td>
@@ -1853,7 +2158,7 @@
         return `
           <div class="roster-card">
             <h4>
-              <span>${escapeHtml(t.name)}</span>
+              <span>${renderTeamWithLogo(t.name, true)}</span>
               <span style="font-size:0.74rem; color:var(--kelly-dark); font-weight:700;">${filledCount}/8 Bowlers</span>
             </h4>
             <div style="font-size:0.78rem; color:var(--slate); margin-bottom:8px; font-weight:600;">${laneBadge}</div>
@@ -1878,11 +2183,15 @@
       const bodyEl = document.getElementById(bodyId);
       const leader = stats.rankedTeams[0];
 
+      const bakerLeaderHtml = stats.highBakerEntries.length
+        ? stats.highBakerEntries.map(e => renderTeamWithLogo(e.teamName, false, ` (Baker ${e.gameNum})`)).join(", ")
+        : "Single highest Baker game in qualifying";
+
       cardsEl.innerHTML = `
         <div class="award-mini-card kelly-card">
           <div class="award-card-content">
             <div class="award-mini-label">Current Qualifying Leader</div>
-            <div class="award-mini-value">${leader && leader.hasAnyScore ? escapeHtml(leader.name) : "Awaiting Qualifying Scores"}</div>
+            <div class="award-mini-value">${leader && leader.hasAnyScore ? renderTeamWithLogo(leader.name, true) : "Awaiting Qualifying Scores"}</div>
             <div class="award-mini-sub">${leader && leader.hasAnyScore ? `Total Pinfall: <strong>${leader.grandTotal}</strong>` : "3 Regular + 2 Baker Games"}</div>
           </div>
         </div>
@@ -1890,7 +2199,7 @@
           <div class="award-card-content">
             <div class="award-mini-label">High Baker Game Medal Leader</div>
             <div class="award-mini-value">${stats.highBakerScore > 0 ? stats.highBakerScore : "&mdash;"}</div>
-            <div class="award-mini-sub">${stats.highBakerTeams.length ? escapeHtml(stats.highBakerTeams.join(", ")) : "Single highest Baker game in qualifying"}</div>
+            <div class="award-mini-sub">${bakerLeaderHtml}</div>
           </div>
         </div>
       `;
@@ -1904,6 +2213,7 @@
         const isCutLine = isDefaultOrder && idx === 3 && sortedTeams.length > 4;
         const b1High = stats.highBakerScore > 0 && t.b1 === stats.highBakerScore;
         const b2High = stats.highBakerScore > 0 && t.b2 === stats.highBakerScore;
+        const seedBadge = isTop4 ? `<span class="medal-badge">Top 4 Seed</span>` : "";
 
         return `
           <tr class="${isCutLine ? "cut-line-row" : ""}">
@@ -1911,8 +2221,7 @@
               <span class="rank-pill ${t.rank === 1 && t.hasAnyScore ? "rank-1" : (isTop4 ? "rank-top4" : "")}">${t.rank}</span>
             </td>
             <td>
-              <strong>${escapeHtml(t.name)}</strong>
-              ${isTop4 ? `<span class="medal-badge">Top 4 Seed</span>` : ""}
+              ${renderTeamWithLogo(t.name, true, seedBadge)}
             </td>
             <td class="num">${t.sumG1 !== null ? t.sumG1 : "&mdash;"}</td>
             <td class="num">${t.sumG2 !== null ? t.sumG2 : "&mdash;"}</td>
@@ -1964,7 +2273,7 @@
       return `
         <div class="team-box-card" id="boxcard-${escapeHtml(boxKey)}">
           <div class="team-box-header">
-            <span>${escapeHtml(team.name)}</span>
+            <span>${renderTeamWithLogo(team.name, true)}</span>
             <span class="lane-tag">${laneInfo}</span>
           </div>
           <div class="table-wrap" style="border:none; border-radius:0; margin-bottom:0;">
@@ -2040,39 +2349,68 @@
       const cardsEl = document.getElementById(cardsId);
       const bodyEl = document.getElementById(bodyId);
 
-      const firstBowlers = [];
-      const secondBowlers = [];
+      // High Series Champion (1st) & Runner-Up (2nd) — only after all 3 games are entered
+      const champBowlers = [];
+      const runnerUpBowlers = [];
       stats.individuals.forEach(ind => {
-        if (stats.firstHighGame && [ind.g1, ind.g2, ind.g3].includes(stats.firstHighGame)) {
-          firstBowlers.push(`${ind.name} (${ind.teamName})`);
+        if (ind.hasAllThree && stats.firstHighSeries !== null && ind.series === stats.firstHighSeries) {
+          champBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName));
         }
-        if (stats.secondHighGame && [ind.g1, ind.g2, ind.g3].includes(stats.secondHighGame)) {
-          secondBowlers.push(`${ind.name} (${ind.teamName})`);
+        if (ind.hasAllThree && stats.secondHighSeries !== null && ind.series === stats.secondHighSeries) {
+          runnerUpBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName));
         }
       });
 
-      const seriesLeader = stats.individuals.find(i => i.hasScore);
+      // 1st & 2nd Single High Game
+      const firstGameBowlers = [];
+      const secondGameBowlers = [];
+      stats.individuals.forEach(ind => {
+        if (stats.firstHighGame && [ind.g1, ind.g2, ind.g3].includes(stats.firstHighGame)) {
+          firstGameBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName));
+        }
+        if (stats.secondHighGame && [ind.g1, ind.g2, ind.g3].includes(stats.secondHighGame)) {
+          secondGameBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName));
+        }
+      });
+
+      const bakerLeaderHtml = stats.highBakerEntries.length
+        ? stats.highBakerEntries.map(e => renderTeamWithLogo(e.teamName, false, ` (Baker ${e.gameNum})`)).join(", ")
+        : "Highest single Baker game";
 
       cardsEl.innerHTML = `
+        <div class="award-mini-card champ-gold-card">
+          <div class="award-card-content">
+            <div class="award-mini-label">High Series Champion (1st &bull; Gold)</div>
+            <div class="award-mini-value">${stats.firstHighSeries !== null ? stats.firstHighSeries : "&mdash;"}</div>
+            <div class="award-mini-sub">${champBowlers.length ? champBowlers.join(", ") : "Revealed once all 3 games are entered"}</div>
+          </div>
+        </div>
+        <div class="award-mini-card runnerup-silver-card">
+          <div class="award-card-content">
+            <div class="award-mini-label">High Series Runner-Up (2nd &bull; Silver)</div>
+            <div class="award-mini-value">${stats.secondHighSeries !== null ? stats.secondHighSeries : "&mdash;"}</div>
+            <div class="award-mini-sub">${runnerUpBowlers.length ? runnerUpBowlers.join(", ") : "Revealed once all 3 games are entered"}</div>
+          </div>
+        </div>
         <div class="award-mini-card gold-silver-card">
           <div class="award-card-content">
-            <div class="award-mini-label">1st High Game (Gold &amp; Silver Wrap)</div>
+            <div class="award-mini-label">1st High Single Game (Gold/Silver Wrap)</div>
             <div class="award-mini-value">${stats.firstHighGame || "&mdash;"}</div>
-            <div class="award-mini-sub">${firstBowlers.length ? escapeHtml(firstBowlers.join(", ")) : "Highest single qualifying game"}</div>
+            <div class="award-mini-sub">${firstGameBowlers.length ? firstGameBowlers.join(", ") : "Highest single qualifying game"}</div>
           </div>
         </div>
         <div class="award-mini-card silver-red-card">
           <div class="award-card-content">
-            <div class="award-mini-label">2nd High Game (Silver &amp; Red Wrap)</div>
+            <div class="award-mini-label">2nd High Single Game (Silver/Red Wrap)</div>
             <div class="award-mini-value">${stats.secondHighGame || "&mdash;"}</div>
-            <div class="award-mini-sub">${secondBowlers.length ? escapeHtml(secondBowlers.join(", ")) : "2nd highest single qualifying game"}</div>
+            <div class="award-mini-sub">${secondGameBowlers.length ? secondGameBowlers.join(", ") : "2nd highest single qualifying game"}</div>
           </div>
         </div>
         <div class="award-mini-card kelly-card">
           <div class="award-card-content">
-            <div class="award-mini-label">All-Tournament Series Leader (Top 5)</div>
-            <div class="award-mini-value">${seriesLeader ? `${escapeHtml(seriesLeader.name)} (${seriesLeader.series})` : "&mdash;"}</div>
-            <div class="award-mini-sub">${seriesLeader ? escapeHtml(seriesLeader.teamName) : "Top 5 individual series earn medals"}</div>
+            <div class="award-mini-label">High Team Baker Game</div>
+            <div class="award-mini-value">${stats.highBakerScore > 0 ? stats.highBakerScore : "&mdash;"}</div>
+            <div class="award-mini-sub">${bakerLeaderHtml}</div>
           </div>
         </div>
       `;
@@ -2095,6 +2433,16 @@
 
       bodyEl.innerHTML = sortedInds.map(ind => {
         const isAllTourney = ind.rank <= 5 && ind.hasScore;
+        const isSeriesChamp = ind.hasAllThree && stats.firstHighSeries !== null && ind.series === stats.firstHighSeries;
+        const isSeriesRunnerUp = !isSeriesChamp && ind.hasAllThree && stats.secondHighSeries !== null && ind.series === stats.secondHighSeries;
+
+        const rowClass = isSeriesChamp
+          ? "row-series-champ"
+          : (isSeriesRunnerUp ? "row-series-runnerup" : "");
+
+        const rankPillClass = isSeriesChamp
+          ? "rank-1"
+          : (isSeriesRunnerUp ? "rank-2-silver" : (isAllTourney ? "rank-top4" : ""));
 
         const renderGameCell = (val) => {
           if (!isNum(val)) return `<td class="num">&mdash;</td>`;
@@ -2118,24 +2466,71 @@
           return `<td class="num">${n}</td>`;
         };
 
+        let seriesCellHtml = `<td class="num" style="font-size:0.98rem;"><strong>${ind.series !== null ? ind.series : "&mdash;"}</strong></td>`;
+        if (isSeriesChamp) {
+          seriesCellHtml = `<td class="num series-champ-cell">${ind.series}<span class="series-pill-tag">Champion</span></td>`;
+        } else if (isSeriesRunnerUp) {
+          seriesCellHtml = `<td class="num series-runnerup-cell">${ind.series}<span class="series-pill-tag">Runner-Up</span></td>`;
+        }
+
+        let nameBadgesHtml = "";
+        if (isSeriesChamp) {
+          nameBadgesHtml += `<span class="champ-gold-badge">Tournament Champion</span>`;
+        } else if (isSeriesRunnerUp) {
+          nameBadgesHtml += `<span class="runnerup-silver-badge">Runner-Up</span>`;
+        }
+        if (isAllTourney) {
+          nameBadgesHtml += `<span class="medal-badge">All-Tournament #${ind.rank}</span>`;
+        }
+
         return `
-          <tr>
+          <tr class="${rowClass}">
             <td class="num">
-              <span class="rank-pill ${ind.rank === 1 && ind.hasScore ? "rank-1" : (isAllTourney ? "rank-top4" : "")}">${ind.rank}</span>
+              <span class="rank-pill ${rankPillClass}">${ind.rank}</span>
             </td>
             <td>
               <strong>${escapeHtml(ind.name)}</strong>
-              ${isAllTourney ? `<span class="medal-badge">All-Tournament #${ind.rank}</span>` : ""}
+              ${nameBadgesHtml}
             </td>
-            <td>${escapeHtml(ind.teamName)}</td>
+            <td>${renderTeamWithLogo(ind.teamName, false)}</td>
             ${renderGameCell(ind.g1)}
             ${renderGameCell(ind.g2)}
             ${renderGameCell(ind.g3)}
-            <td class="num" style="font-size:0.98rem;"><strong>${ind.series !== null ? ind.series : "&mdash;"}</strong></td>
+            ${seriesCellHtml}
             <td class="num">${ind.highGame !== null ? ind.highGame : "&mdash;"}</td>
           </tr>
         `;
       }).join("");
+    }
+
+    function renderBakerHighTable(stats, stateKey, tableId, bodyId) {
+      const bodyEl = document.getElementById(bodyId);
+      const sortState = SORT_STATES[stateKey];
+      const sortedTeams = sortRows(stats.bakerRankedTeams, sortState, ["name"]);
+
+      bodyEl.innerHTML = sortedTeams.map(t => {
+        const b1High = stats.highBakerScore > 0 && t.b1 === stats.highBakerScore;
+        const b2High = stats.highBakerScore > 0 && t.b2 === stats.highBakerScore;
+        const isHighTeam = stats.highBakerScore > 0 && t.highBaker === stats.highBakerScore;
+        const badgeHtml = isHighTeam ? `<span class="champ-gold-badge">High Baker Game</span>` : "";
+
+        return `
+          <tr>
+            <td class="num">
+              <span class="rank-pill ${t.bakerRank === 1 && t.hasBaker ? "rank-1" : ""}">${t.bakerRank}</span>
+            </td>
+            <td>
+              ${renderTeamWithLogo(t.name, true, badgeHtml)}
+            </td>
+            <td class="num ${b1High ? "baker-high-cell" : ""}">${t.b1 !== null ? t.b1 : "&mdash;"}${b1High ? `<span class="gift-tag-sub" style="color:var(--kelly-deep);">High Baker</span>` : ""}</td>
+            <td class="num ${b2High ? "baker-high-cell" : ""}">${t.b2 !== null ? t.b2 : "&mdash;"}${b2High ? `<span class="gift-tag-sub" style="color:var(--kelly-deep);">High Baker</span>` : ""}</td>
+            <td class="num"><strong>${t.bakerTotal !== null ? t.bakerTotal : "&mdash;"}</strong></td>
+            <td class="num"><strong>${t.highBaker !== null ? t.highBaker : "&mdash;"}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      updateSortHeaderUI(document.getElementById(tableId), sortState);
     }
 
     function evaluateMatch(teamA, teamB, mData) {
@@ -2202,14 +2597,14 @@
             </thead>
             <tbody>
               <tr class="${evalM.winner === "A" ? "match-winner" : ""}">
-                <td><span class="seed-tag">${escapeHtml(teamA.seed)}</span>${escapeHtml(teamA.name)}</td>
+                <td><span class="seed-tag">${escapeHtml(teamA.seed)}</span>${renderTeamWithLogo(teamA.name, false)}</td>
                 <td class="num">${fmtScore(evalM.g1a)}</td>
                 <td class="num">${fmtScore(evalM.g2a)}</td>
                 <td class="num"><strong>${evalM.hasA ? evalM.totA : "&mdash;"}</strong></td>
                 <td class="num">${fmtScore(evalM.tba)}</td>
               </tr>
               <tr class="${evalM.winner === "B" ? "match-winner" : ""}">
-                <td><span class="seed-tag">${escapeHtml(teamB.seed)}</span>${escapeHtml(teamB.name)}</td>
+                <td><span class="seed-tag">${escapeHtml(teamB.seed)}</span>${renderTeamWithLogo(teamB.name, false)}</td>
                 <td class="num">${fmtScore(evalM.g1b)}</td>
                 <td class="num">${fmtScore(evalM.g2b)}</td>
                 <td class="num"><strong>${evalM.hasB ? evalM.totB : "&mdash;"}</strong></td>
@@ -2230,7 +2625,7 @@
             ${matchCardHtml("Championship Final", "2-Game Baker Pinfall", finalistA, finalistB, fin, true)}
             <div class="champ-banner">
               ${champ
-                ? `Tournament Champion Plaque: <span style="color:var(--kelly-dark);">${escapeHtml(champ.name)}</span> (${escapeHtml(champ.seed)})`
+                ? `Tournament Champion Plaque: <span style="color:var(--kelly-dark);">${renderTeamWithLogo(champ.name, true)}</span> (${escapeHtml(champ.seed)})`
                 : `Tournament Champion Plaque: Awaiting Final Match Results`}
             </div>
           </div>
@@ -2247,14 +2642,14 @@
       boys: [
         { id: "panel-boys-standings", label: "Team Standings" },
         { id: "panel-boys-boxes", label: "Team Box Scores" },
-        { id: "panel-boys-ind", label: "High Game & Series" },
+        { id: "panel-boys-ind", label: "High Game, Series & Baker" },
         { id: "panel-boys-rosters", label: "Rosters & Lanes" },
         { id: "panel-boys-bracket", label: "Finals Bracket" }
       ],
       girls: [
         { id: "panel-girls-standings", label: "Team Standings" },
         { id: "panel-girls-boxes", label: "Team Box Scores" },
-        { id: "panel-girls-ind", label: "High Game & Series" },
+        { id: "panel-girls-ind", label: "High Game, Series & Baker" },
         { id: "panel-girls-rosters", label: "Rosters & Lanes" },
         { id: "panel-girls-bracket", label: "Finals Bracket" }
       ]
@@ -2334,160 +2729,4 @@
       selectPrimaryAndPanel("info", "panel-info-overview", false);
     }
 
-    function bindSortableTable(tableId, stateKey, stringCols, rerenderFn) {
-      const table = document.getElementById(tableId);
-      if (!table) return;
-      table.querySelectorAll("th.sortable").forEach(th => {
-        th.addEventListener("click", () => {
-          const col = th.dataset.sort;
-          const cur = SORT_STATES[stateKey];
-          if (cur.key === col) {
-            cur.dir = cur.dir === "asc" ? "desc" : "asc";
-          } else {
-            cur.key = col;
-            cur.dir = (col === "rank" || stringCols.includes(col)) ? "asc" : "desc";
-          }
-          rerenderFn();
-        });
-      });
-    }
-
-    // Re-renders all data views in-place without changing active tab or sort order
-    function refreshAllViews() {
-      const badge = document.getElementById("lastUpdatedBadge");
-      if (badge) {
-        badge.textContent = DATA.lastUpdated
-          ? `Updated: ${DATA.lastUpdated} (Live)`
-          : "Live Auto-Refresh Active";
-      }
-
-      cachedBoysStats = computeDivisionStats("boys");
-      cachedGirlsStats = computeDivisionStats("girls");
-
-      renderRotationTable("boys", "boysRot", "table-boys-rot", "boysRotationBody");
-      renderRotationTable("girls", "girlsRot", "table-girls-rot", "girlsRotationBody");
-      renderRosters("boys", "boysRosterGrid");
-      renderRosters("girls", "girlsRosterGrid");
-
-      renderStandings(cachedBoysStats, "boysStandings", "table-boys-standings", "boysStandingsCards", "boysStandingsBody");
-      renderBoxScores(cachedBoysStats, "boysBoxGrid");
-      renderIndividualLeaderboard(cachedBoysStats, "boysInd", "table-boys-ind", "boysIndCards", "boysIndBody");
-
-      renderStandings(cachedGirlsStats, "girlsStandings", "table-girls-standings", "girlsStandingsCards", "girlsStandingsBody");
-      renderBoxScores(cachedGirlsStats, "girlsBoxGrid");
-      renderIndividualLeaderboard(cachedGirlsStats, "girlsInd", "table-girls-ind", "girlsIndCards", "girlsIndBody");
-
-      renderBracket("boys", cachedBoysStats, "boysBracketContainer");
-      renderBracket("girls", cachedGirlsStats, "girlsBracketContainer");
-    }
-
-    // Cache-busted dynamic loader for scores.js (bypasses browser cache & supports 30s auto-refresh)
-    function fetchLatestScores(isManual = false) {
-      const btn = document.getElementById("manualRefreshBtn");
-      if (isManual && btn) {
-        btn.textContent = "Checking...";
-        btn.disabled = true;
-      }
-
-      const oldScript = document.getElementById("live-scores-script");
-      if (oldScript) oldScript.remove();
-
-      const script = document.createElement("script");
-      script.id = "live-scores-script";
-      script.src = `scores.js?t=${Date.now()}`;
-
-      script.onload = () => {
-        if (window.TOURNAMENT_DATA) {
-          const snapshot = JSON.stringify(window.TOURNAMENT_DATA);
-          if (snapshot !== lastDataSnapshot) {
-            DATA = window.TOURNAMENT_DATA;
-            lastDataSnapshot = snapshot;
-            refreshAllViews();
-          }
-        } else if (!lastDataSnapshot) {
-          lastDataSnapshot = JSON.stringify(DATA);
-          refreshAllViews();
-        }
-        if (isManual && btn) {
-          btn.innerHTML = "&#10003; Up to Date";
-          setTimeout(() => {
-            btn.innerHTML = "&#8635; Refresh";
-            btn.disabled = false;
-          }, 1500);
-        }
-      };
-
-      script.onerror = () => {
-        if (!lastDataSnapshot) {
-          lastDataSnapshot = JSON.stringify(DATA);
-          refreshAllViews();
-        }
-        if (isManual && btn) {
-          btn.innerHTML = "&#8635; Refresh";
-          btn.disabled = false;
-        }
-      };
-
-      document.head.appendChild(script);
-    }
-
-    function initTournamentPage() {
-      initSnowflakes();
-      restoreTabFromHash();
-      refreshAllViews();
-
-      // Bind Sortable Headers once
-      bindSortableTable("table-boys-rot", "boysRot", ["name"], () =>
-        renderRotationTable("boys", "boysRot", "table-boys-rot", "boysRotationBody")
-      );
-      bindSortableTable("table-girls-rot", "girlsRot", ["name"], () =>
-        renderRotationTable("girls", "girlsRot", "table-girls-rot", "girlsRotationBody")
-      );
-      bindSortableTable("table-boys-standings", "boysStandings", ["name"], () =>
-        renderStandings(cachedBoysStats, "boysStandings", "table-boys-standings", "boysStandingsCards", "boysStandingsBody")
-      );
-      bindSortableTable("table-girls-standings", "girlsStandings", ["name"], () =>
-        renderStandings(cachedGirlsStats, "girlsStandings", "table-girls-standings", "girlsStandingsCards", "girlsStandingsBody")
-      );
-      bindSortableTable("table-boys-ind", "boysInd", ["name", "teamName"], () =>
-        renderIndividualLeaderboard(cachedBoysStats, "boysInd", "table-boys-ind", "boysIndCards", "boysIndBody")
-      );
-      bindSortableTable("table-girls-ind", "girlsInd", ["name", "teamName"], () =>
-        renderIndividualLeaderboard(cachedGirlsStats, "girlsInd", "table-girls-ind", "girlsIndCards", "girlsIndBody")
-      );
-
-      // Primary Navigation Click Handlers
-      document.querySelectorAll(".primary-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          selectPrimaryAndPanel(btn.dataset.primary, null, true);
-        });
-      });
-
-      // Manual Refresh Button
-      document.getElementById("manualRefreshBtn").addEventListener("click", () => {
-        fetchLatestScores(true);
-      });
-
-      // Keep active tab synced if user uses browser Back/Forward
-      window.addEventListener("hashchange", restoreTabFromHash);
-
-      // Initial cache-busted fetch + 30-second background auto-refresh
-      fetchLatestScores(false);
-      setInterval(() => {
-        if (!document.hidden) {
-          fetchLatestScores(false);
-        }
-      }, AUTO_REFRESH_MS);
-
-      // Also check immediately when a mobile user switches back to this browser tab
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) {
-          fetchLatestScores(false);
-        }
-      });
-    }
-
-    initTournamentPage();
-  </script>
-</body>
-</html>
+    function bindSortableTable(tableId, stateKey, string
