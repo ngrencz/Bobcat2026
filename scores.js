@@ -1,8 +1,5 @@
-// Bobcat Holiday Classic — Tournament Data File
-// Edit via admin.html and replace this file in your Bobcat2026 repository.
-
 window.TOURNAMENT_DATA = {
-  lastUpdated: "Pre-Tournament Roster & Schedule Posted",
+  lastUpdated: "Pre-Tournament Schedule & Rosters",
   boys: {
     teams: [
       {
@@ -111,9 +108,25 @@ window.TOURNAMENT_DATA = {
   girls: {
     teams: [
       {
+        id: "girls-whittemore-prescott",
+        name: "Whittemore-Prescott",
+        lanes: { g1: 12, g2: 16, g3: 14, baker: 12 },
+        bowlers: [
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null },
+          { name: "", g1: null, g2: null, g3: null }
+        ],
+        baker: { g1: null, g2: null }
+      },
+      {
         id: "girls-standish-sterling",
         name: "Standish-Sterling",
-        lanes: { g1: 13, g2: 15, g3: 14, baker: 16 },
+        lanes: { g1: 13, g2: 15, g3: 11, baker: 14 },
         bowlers: [
           { name: "", g1: null, g2: null, g3: null },
           { name: "", g1: null, g2: null, g3: null },
@@ -129,7 +142,7 @@ window.TOURNAMENT_DATA = {
       {
         id: "girls-houghton-lake",
         name: "Houghton Lake",
-        lanes: { g1: 14, g2: 16, g3: 13, baker: 15 },
+        lanes: { g1: 14, g2: 12, g3: 16, baker: 11 },
         bowlers: [
           { name: "", g1: null, g2: null, g3: null },
           { name: "", g1: null, g2: null, g3: null },
@@ -145,7 +158,7 @@ window.TOURNAMENT_DATA = {
       {
         id: "girls-tawas",
         name: "Tawas",
-        lanes: { g1: 15, g2: 13, g3: 16, baker: 14 },
+        lanes: { g1: 15, g2: 11, g3: 13, baker: 16 },
         bowlers: [
           { name: "", g1: null, g2: null, g3: null },
           { name: "", g1: null, g2: null, g3: null },
@@ -161,7 +174,7 @@ window.TOURNAMENT_DATA = {
       {
         id: "girls-ogemaw-heights",
         name: "Ogemaw Heights",
-        lanes: { g1: 16, g2: 14, g3: 15, baker: 13 },
+        lanes: { g1: 16, g2: 14, g3: 12, baker: 15 },
         bowlers: [
           { name: "", g1: null, g2: null, g3: null },
           { name: "", g1: null, g2: null, g3: null },
