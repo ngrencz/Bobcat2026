@@ -162,9 +162,27 @@
       color: var(--white);
       padding: 10px 14px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+    }
+
+    .team-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .team-logo-preview {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 2px;
+      border-radius: 6px;
+      flex-shrink: 0;
     }
 
     .team-name-input {
@@ -175,7 +193,17 @@
       font-size: 1rem;
       padding: 5px 9px;
       border-radius: 6px;
-      width: 220px;
+      width: 210px;
+    }
+
+    .lane-mini-tag {
+      background: rgba(255, 255, 255, 0.14);
+      color: #E2EFE8;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .team-grand-pill {
@@ -185,6 +213,7 @@
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 800;
+      white-space: nowrap;
     }
 
     table {
@@ -372,10 +401,11 @@
         },
         girls: {
           teams: [
-            { id: "girls-standish-sterling", name: "Standish-Sterling", lanes: { g1: 13, g2: 15, g3: 14, baker: 16 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-            { id: "girls-houghton-lake", name: "Houghton Lake", lanes: { g1: 14, g2: 16, g3: 13, baker: 15 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-            { id: "girls-tawas", name: "Tawas", lanes: { g1: 15, g2: 13, g3: 16, baker: 14 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-            { id: "girls-ogemaw-heights", name: "Ogemaw Heights", lanes: { g1: 16, g2: 14, g3: 15, baker: 13 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } }
+            { id: "girls-whittemore-prescott", name: "Whittemore-Prescott", lanes: { g1: 12, g2: 16, g3: 14, baker: 12 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+            { id: "girls-standish-sterling", name: "Standish-Sterling", lanes: { g1: 13, g2: 15, g3: 11, baker: 14 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+            { id: "girls-houghton-lake", name: "Houghton Lake", lanes: { g1: 14, g2: 12, g3: 16, baker: 11 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+            { id: "girls-tawas", name: "Tawas", lanes: { g1: 15, g2: 11, g3: 13, baker: 16 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+            { id: "girls-ogemaw-heights", name: "Ogemaw Heights", lanes: { g1: 16, g2: 14, g3: 12, baker: 15 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } }
           ],
           bracket: {
             sf1: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null },
@@ -384,6 +414,19 @@
           }
         }
       };
+    }
+
+    // School PNG Logo Resolver (matches index.html)
+    function getSchoolLogoUrl(teamName) {
+      const normalized = String(teamName || "").toLowerCase().trim();
+      if (!normalized) return null;
+      if (normalized.includes("frankenmuth")) return "Frankenmuth.png";
+      if (normalized.includes("tawas")) return "Tawas.png";
+      if (normalized.includes("ogemaw")) return "Ogemaw.png";
+      if (normalized.includes("houghton lake") || normalized.includes("houghtonlake")) return "HoughtonLake.png";
+      if (normalized.includes("standish")) return "Standish-Sterling.png";
+      if (normalized.includes("whittemore")) return "Whittemore-Prescott.png";
+      return null;
     }
 
     function loadInitialState() {
@@ -454,17 +497,32 @@
           team.bowlers.push({ name: "", g1: null, g2: null, g3: null });
         }
         const tot = calcTeamTotals(team);
+        const logoUrl = getSchoolLogoUrl(team.name);
+        const lanesText = (team.lanes && team.lanes.g1)
+          ? `G1 #${team.lanes.g1} &bull; G2 #${team.lanes.g2} &bull; G3 #${team.lanes.g3} &bull; Bkr #${team.lanes.baker}`
+          : "Lanes TBD";
 
         return `
           <div class="team-card" id="card-${divKey}-${tIdx}">
             <div class="team-card-head">
-              <input
-                type="text"
-                class="team-name-input"
-                value="${escapeHtml(team.name)}"
-                onchange="updateTeamName('${divKey}', ${tIdx}, this.value)"
-                aria-label="Team Name"
-              />
+              <div class="team-head-left">
+                <img
+                  id="logo-${divKey}-${tIdx}"
+                  src="${logoUrl || ""}"
+                  alt="${escapeHtml(team.name)} logo"
+                  class="team-logo-preview"
+                  style="${logoUrl ? "" : "display:none;"}"
+                  onerror="this.style.display='none'"
+                />
+                <input
+                  type="text"
+                  class="team-name-input"
+                  value="${escapeHtml(team.name)}"
+                  onchange="updateTeamName('${divKey}', ${tIdx}, this.value)"
+                  aria-label="Team Name"
+                />
+                <span class="lane-mini-tag">${lanesText}</span>
+              </div>
               <span class="team-grand-pill" id="grand-${divKey}-${tIdx}">Grand Total: ${tot.grand}</span>
             </div>
             <table>
@@ -495,15 +553,15 @@
                         />
                       </td>
                       <td class="num">
-                        <input type="number" min="0" max="300" class="score-input" value="${b.g1 !== null ? b.g1 : ""}"
+                        <input type="number" min="0" max="300" class="score-input" value="${b.g1 ?? ""}"
                           oninput="updateBowlerScore('${divKey}', ${tIdx}, ${bIdx}, 'g1', this.value)" />
                       </td>
                       <td class="num">
-                        <input type="number" min="0" max="300" class="score-input" value="${b.g2 !== null ? b.g2 : ""}"
+                        <input type="number" min="0" max="300" class="score-input" value="${b.g2 ?? ""}"
                           oninput="updateBowlerScore('${divKey}', ${tIdx}, ${bIdx}, 'g2', this.value)" />
                       </td>
                       <td class="num">
-                        <input type="number" min="0" max="300" class="score-input" value="${b.g3 !== null ? b.g3 : ""}"
+                        <input type="number" min="0" max="300" class="score-input" value="${b.g3 ?? ""}"
                           oninput="updateBowlerScore('${divKey}', ${tIdx}, ${bIdx}, 'g3', this.value)" />
                       </td>
                       <td class="num" id="ser-${divKey}-${tIdx}-${bIdx}"><strong>${hasAny ? ser : "—"}</strong></td>
@@ -523,11 +581,11 @@
               <strong>Baker Games (G4 &amp; G5):</strong>
               <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
                 <label>Baker 1:
-                  <input type="number" min="0" max="300" class="score-input" value="${team.baker?.g1 !== null ? team.baker.g1 : ""}"
+                  <input type="number" min="0" max="300" class="score-input" value="${team.baker?.g1 ?? ""}"
                     oninput="updateBakerScore('${divKey}', ${tIdx}, 'g1', this.value)" />
                 </label>
                 <label>Baker 2:
-                  <input type="number" min="0" max="300" class="score-input" value="${team.baker?.g2 !== null ? team.baker.g2 : ""}"
+                  <input type="number" min="0" max="300" class="score-input" value="${team.baker?.g2 ?? ""}"
                     oninput="updateBakerScore('${divKey}', ${tIdx}, 'g2', this.value)" />
                 </label>
                 <span id="tbkr-${divKey}-${tIdx}" style="font-weight:800; color:var(--kelly-dark);">Baker Total: ${tot.baker}</span>
@@ -540,6 +598,16 @@
 
     function updateTeamName(divKey, tIdx, val) {
       state[divKey].teams[tIdx].name = val;
+      const logoEl = document.getElementById(`logo-${divKey}-${tIdx}`);
+      if (logoEl) {
+        const url = getSchoolLogoUrl(val);
+        if (url) {
+          logoEl.src = url;
+          logoEl.style.display = "inline-block";
+        } else {
+          logoEl.style.display = "none";
+        }
+      }
       saveDraft();
       renderBracketsAdmin();
     }
@@ -633,17 +701,17 @@
                 <tbody>
                   <tr>
                     <td><strong>${escapeHtml(teamALabel)}</strong></td>
-                    <td class="num"><input type="number" class="score-input" value="${m.g1_a !== null ? m.g1_a : ""}" oninput="updateBracket('${divKey}','${matchKey}','g1_a',this.value)" /></td>
-                    <td class="num"><input type="number" class="score-input" value="${m.g2_a !== null ? m.g2_a : ""}" oninput="updateBracket('${divKey}','${matchKey}','g2_a',this.value)" /></td>
+                    <td class="num"><input type="number" class="score-input" value="${m.g1_a ?? ""}" oninput="updateBracket('${divKey}','${matchKey}','g1_a',this.value)" /></td>
+                    <td class="num"><input type="number" class="score-input" value="${m.g2_a ?? ""}" oninput="updateBracket('${divKey}','${matchKey}','g2_a',this.value)" /></td>
                     <td class="num"><strong>${totA}</strong></td>
-                    <td class="num"><input type="number" class="score-input" value="${m.tb_a !== null ? m.tb_a : ""}" oninput="updateBracket('${divKey}','${matchKey}','tb_a',this.value)" /></td>
+                    <td class="num"><input type="number" class="score-input" value="${m.tb_a ?? ""}" oninput="updateBracket('${divKey}','${matchKey}','tb_a',this.value)" /></td>
                   </tr>
                   <tr>
                     <td><strong>${escapeHtml(teamBLabel)}</strong></td>
-                    <td class="num"><input type="number" class="score-input" value="${m.g1_b !== null ? m.g1_b : ""}" oninput="updateBracket('${divKey}','${matchKey}','g1_b',this.value)" /></td>
-                    <td class="num"><input type="number" class="score-input" value="${m.g2_b !== null ? m.g2_b : ""}" oninput="updateBracket('${divKey}','${matchKey}','g2_b',this.value)" /></td>
+                    <td class="num"><input type="number" class="score-input" value="${m.g1_b ?? ""}" oninput="updateBracket('${divKey}','${matchKey}','g1_b',this.value)" /></td>
+                    <td class="num"><input type="number" class="score-input" value="${m.g2_b ?? ""}" oninput="updateBracket('${divKey}','${matchKey}','g2_b',this.value)" /></td>
                     <td class="num"><strong>${totB}</strong></td>
-                    <td class="num"><input type="number" class="score-input" value="${m.tb_b !== null ? m.tb_b : ""}" oninput="updateBracket('${divKey}','${matchKey}','tb_b',this.value)" /></td>
+                    <td class="num"><input type="number" class="score-input" value="${m.tb_b ?? ""}" oninput="updateBracket('${divKey}','${matchKey}','tb_b',this.value)" /></td>
                   </tr>
                 </tbody>
               </table>
@@ -674,7 +742,7 @@
         minute: "2-digit"
       });
       saveDraft();
-      return `// Bobcat Holiday Classic — Tournament Data File\n// Generated via admin.html on ${state.lastUpdated}\n\nwindow.TOURNAMENT_DATA = ${JSON.stringify(state, null, 2)};\n`;
+      return `// Bobcat Holiday Classic — Tournament Data File\n// Generated via Admin.html on ${state.lastUpdated}\n\nwindow.TOURNAMENT_DATA = ${JSON.stringify(state, null, 2)};\n`;
     }
 
     document.getElementById("downloadBtn").addEventListener("click", () => {
@@ -721,6 +789,7 @@
         }
       };
       reader.readAsText(file);
+      e.target.value = "";
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
