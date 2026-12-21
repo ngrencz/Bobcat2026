@@ -1507,7 +1507,7 @@
           </div>
 
           <div>
-            <h3 style="margin-bottom:10px; color:var(--holiday-red);">Girls Division — Master Rotation (Lanes 13–16)</h3>
+            <h3 style="margin-bottom:10px; color:var(--holiday-red);">Girls Division — Master Rotation (Lanes 11–16, 1 Open/Bye)</h3>
             <div class="table-wrap">
               <table id="table-girls-rot">
                 <thead>
@@ -1801,10 +1801,11 @@
       },
       girls: {
         teams: [
-          { id: "girls-standish-sterling", name: "Standish-Sterling", lanes: { g1: 13, g2: 15, g3: 14, baker: 16 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-          { id: "girls-houghton-lake", name: "Houghton Lake", lanes: { g1: 14, g2: 16, g3: 13, baker: 15 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-          { id: "girls-tawas", name: "Tawas", lanes: { g1: 15, g2: 13, g3: 16, baker: 14 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-          { id: "girls-ogemaw-heights", name: "Ogemaw Heights", lanes: { g1: 16, g2: 14, g3: 15, baker: 13 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } }
+          { id: "girls-whittemore-prescott", name: "Whittemore-Prescott", lanes: { g1: 12, g2: 16, g3: 14, baker: 12 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+          { id: "girls-standish-sterling", name: "Standish-Sterling", lanes: { g1: 13, g2: 15, g3: 11, baker: 14 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+          { id: "girls-houghton-lake", name: "Houghton Lake", lanes: { g1: 14, g2: 12, g3: 16, baker: 11 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+          { id: "girls-tawas", name: "Tawas", lanes: { g1: 15, g2: 11, g3: 13, baker: 16 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+          { id: "girls-ogemaw-heights", name: "Ogemaw Heights", lanes: { g1: 16, g2: 14, g3: 12, baker: 15 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } }
         ],
         bracket: {
           sf1: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null },
@@ -1828,6 +1829,7 @@
       if (normalized.includes("ogemaw")) return "Ogemaw.png";
       if (normalized.includes("houghton lake") || normalized.includes("houghtonlake")) return "HoughtonLake.png";
       if (normalized.includes("standish")) return "Standish-Sterling.png";
+      if (normalized.includes("whittemore")) return "Whittemore-Prescott.png";
       return null;
     }
 
