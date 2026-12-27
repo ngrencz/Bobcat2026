@@ -451,6 +451,31 @@
       border: 1px solid var(--border);
     }
 
+    .cross-div-note {
+      display: none;
+      background: var(--holiday-red-light);
+      border-left: 4px solid var(--holiday-red);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--charcoal);
+    }
+
+    .girls-ind-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--holiday-red-light);
+      color: var(--holiday-red-dark);
+      border: 1px solid rgba(200, 30, 50, 0.38);
+      margin-left: 6px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
     /* Cards & Grids */
     .grid-2 {
       display: grid;
@@ -1601,6 +1626,7 @@
           <span class="sort-hint">Click any column header to sort</span>
         </div>
         <div class="award-summary-grid" id="boysIndCards"></div>
+        <div class="cross-div-note" id="boysMovedNote"></div>
 
         <div class="sub-section-title">
           <span>Individual Regular Games &amp; 3-Game Series Championship</span>
@@ -1709,6 +1735,7 @@
           <span class="sort-hint">Click any column header to sort</span>
         </div>
         <div class="award-summary-grid" id="girlsIndCards"></div>
+        <div class="cross-div-note" id="girlsCrossNote"></div>
 
         <div class="sub-section-title">
           <span>Individual Regular Games &amp; 3-Game Series Championship</span>
@@ -1786,12 +1813,12 @@
       lastUpdated: "Pre-Tournament Schedule & Rosters",
       boys: {
         teams: [
-          { id: "boys-frankenmuth", name: "Frankenmuth", lanes: { g1: 1, g2: 3, g3: 5, baker: 2 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-          { id: "boys-tawas", name: "Tawas", lanes: { g1: 2, g2: 6, g3: 4, baker: 1 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-          { id: "boys-ogemaw-heights", name: "Ogemaw Heights", lanes: { g1: 3, g2: 5, g3: 1, baker: 4 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-          { id: "boys-houghton-lake", name: "Houghton Lake", lanes: { g1: 4, g2: 2, g3: 6, baker: 3 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-          { id: "boys-ogemaw-heights-2", name: "Ogemaw Heights 2", lanes: { g1: 5, g2: 1, g3: 3, baker: 6 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-          { id: "boys-standish-sterling", name: "Standish-Sterling", lanes: { g1: 6, g2: 4, g3: 2, baker: 5 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } }
+          { id: "boys-frankenmuth", name: "Frankenmuth", lanes: { g1: 1, g2: 3, g3: 5, baker: 2 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null, scoreWithGirls: false })), baker: { g1: null, g2: null } },
+          { id: "boys-tawas", name: "Tawas", lanes: { g1: 2, g2: 6, g3: 4, baker: 1 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null, scoreWithGirls: false })), baker: { g1: null, g2: null } },
+          { id: "boys-ogemaw-heights", name: "Ogemaw Heights", lanes: { g1: 3, g2: 5, g3: 1, baker: 4 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null, scoreWithGirls: false })), baker: { g1: null, g2: null } },
+          { id: "boys-houghton-lake", name: "Houghton Lake", lanes: { g1: 4, g2: 2, g3: 6, baker: 3 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null, scoreWithGirls: false })), baker: { g1: null, g2: null } },
+          { id: "boys-ogemaw-heights-2", name: "Ogemaw Heights 2", lanes: { g1: 5, g2: 1, g3: 3, baker: 6 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null, scoreWithGirls: false })), baker: { g1: null, g2: null } },
+          { id: "boys-standish-sterling", name: "Standish-Sterling", lanes: { g1: 6, g2: 4, g3: 2, baker: 5 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null, scoreWithGirls: false })), baker: { g1: null, g2: null } }
         ],
         bracket: {
           sf1: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null },
@@ -1843,9 +1870,10 @@
       return `<span class="team-with-logo"><img src="${logoUrl}" alt="${safeName} logo" class="school-logo" onerror="this.style.display='none'" /><span>${labelHtml}${suffixHtml}</span></span>`;
     }
 
-    function renderBowlerWithSchoolLogo(bowlerName, teamName) {
+    function renderBowlerWithSchoolLogo(bowlerName, teamName, fromBoysTeam = false) {
       const logoUrl = getSchoolLogoUrl(teamName);
-      const safeLabel = `${escapeHtml(bowlerName)} (${escapeHtml(teamName)})`;
+      const crossNote = fromBoysTeam ? " &bull; Boys Team" : "";
+      const safeLabel = `${escapeHtml(bowlerName)} (${escapeHtml(teamName)}${crossNote})`;
       if (!logoUrl) return safeLabel;
       return `<span class="team-with-logo"><img src="${logoUrl}" alt="${escapeHtml(teamName)} logo" class="school-logo" onerror="this.style.display='none'" /><span>${safeLabel}</span></span>`;
     }
@@ -1952,15 +1980,22 @@
       });
     }
 
-    // Compute Division Statistics
+    // Compute Division Statistics (routes scoreWithGirls boys-roster bowlers to Girls individual awards only)
     function computeDivisionStats(divKey) {
       const div = DATA[divKey];
+      const isBoys = divKey === "boys";
       let highBakerScore = 0;
       let highBakerEntries = [];
 
       const teamStats = div.teams.map((team, idx) => {
         const bowlers = (team.bowlers || []).slice(0, 8);
-        while (bowlers.length < 8) bowlers.push({ name: "", g1: null, g2: null, g3: null });
+        while (bowlers.length < 8) {
+          bowlers.push(
+            isBoys
+              ? { name: "", g1: null, g2: null, g3: null, scoreWithGirls: false }
+              : { name: "", g1: null, g2: null, g3: null }
+          );
+        }
 
         let hasG1 = false, hasG2 = false, hasG3 = false;
         let sumG1 = 0, sumG2 = 0, sumG3 = 0;
@@ -1996,6 +2031,7 @@
 
         return {
           ...team,
+          divKey,
           drawIndex: idx,
           bowlers,
           hasG1, hasG2, hasG3, hasReg,
@@ -2035,44 +2071,77 @@
         .map((t, i) => ({ ...t, bakerRank: i + 1 }));
 
       const individuals = [];
+      const movedToGirls = [];
+      const fromBoysBowlers = [];
       const allGameScoresSet = new Set();
       const completeThreeGameSeriesSet = new Set();
 
+      function addIndividualEntry(b, slotIdx, teamName, fromBoysTeam = false) {
+        const cleanName = (b.name || "").trim();
+        const hasScore = isNum(b.g1) || isNum(b.g2) || isNum(b.g3);
+        if (!cleanName && !hasScore) return;
+
+        const g1 = isNum(b.g1) ? Number(b.g1) : null;
+        const g2 = isNum(b.g2) ? Number(b.g2) : null;
+        const g3 = isNum(b.g3) ? Number(b.g3) : null;
+
+        [g1, g2, g3].forEach(sc => {
+          if (sc !== null && sc > 0) allGameScoresSet.add(sc);
+        });
+
+        const hasAllThree = g1 !== null && g2 !== null && g3 !== null;
+        const seriesVal = (g1 || 0) + (g2 || 0) + (g3 || 0);
+        const highGameVal = Math.max(g1 || 0, g2 || 0, g3 || 0);
+
+        if (hasAllThree) {
+          completeThreeGameSeriesSet.add(seriesVal);
+        }
+
+        const entry = {
+          name: cleanName || `Bowler #${slotIdx + 1}`,
+          teamName,
+          fromBoysTeam,
+          g1, g2, g3,
+          hasScore,
+          hasAllThree,
+          series: hasScore ? seriesVal : null,
+          highGame: hasScore ? highGameVal : null,
+          rawSeries: seriesVal,
+          rawHigh: highGameVal
+        };
+        individuals.push(entry);
+        if (fromBoysTeam) {
+          fromBoysBowlers.push(entry);
+        }
+      }
+
       teamStats.forEach(team => {
         team.bowlers.forEach((b, slotIdx) => {
-          const cleanName = (b.name || "").trim();
-          const hasScore = isNum(b.g1) || isNum(b.g2) || isNum(b.g3);
-          if (cleanName || hasScore) {
-            const g1 = isNum(b.g1) ? Number(b.g1) : null;
-            const g2 = isNum(b.g2) ? Number(b.g2) : null;
-            const g3 = isNum(b.g3) ? Number(b.g3) : null;
-
-            [g1, g2, g3].forEach(sc => {
-              if (sc !== null && sc > 0) allGameScoresSet.add(sc);
-            });
-
-            const hasAllThree = g1 !== null && g2 !== null && g3 !== null;
-            const seriesVal = (g1 || 0) + (g2 || 0) + (g3 || 0);
-            const highGameVal = Math.max(g1 || 0, g2 || 0, g3 || 0);
-
-            if (hasAllThree) {
-              completeThreeGameSeriesSet.add(seriesVal);
+          if (isBoys && Boolean(b.scoreWithGirls)) {
+            const cleanName = (b.name || "").trim();
+            const hasScore = isNum(b.g1) || isNum(b.g2) || isNum(b.g3);
+            if (cleanName || hasScore) {
+              movedToGirls.push({
+                name: cleanName || `Bowler #${slotIdx + 1}`,
+                teamName: team.name
+              });
             }
-
-            individuals.push({
-              name: cleanName || `Bowler #${slotIdx + 1}`,
-              teamName: team.name,
-              g1, g2, g3,
-              hasScore,
-              hasAllThree,
-              series: hasScore ? seriesVal : null,
-              highGame: hasScore ? highGameVal : null,
-              rawSeries: seriesVal,
-              rawHigh: highGameVal
-            });
+            return;
           }
+          addIndividualEntry(b, slotIdx, team.name, false);
         });
       });
+
+      // Pull Boys-roster bowlers flagged with scoreWithGirls into Girls individual awards only
+      if (divKey === "girls" && DATA.boys && Array.isArray(DATA.boys.teams)) {
+        DATA.boys.teams.forEach(boysTeam => {
+          (boysTeam.bowlers || []).slice(0, 8).forEach((b, slotIdx) => {
+            if (Boolean(b.scoreWithGirls)) {
+              addIndividualEntry(b, slotIdx, boysTeam.name, true);
+            }
+          });
+        });
+      }
 
       const distinctGames = Array.from(allGameScoresSet).sort((a, b) => b - a);
       const firstHighGame = distinctGames.length > 0 ? distinctGames[0] : null;
@@ -2094,12 +2163,15 @@
       const rankedIndividuals = individuals.map((ind, i) => ({ ...ind, rank: i + 1 }));
 
       return {
+        divKey,
         teamStats,
         rankedTeams,
         bakerRankedTeams,
         highBakerScore,
         highBakerEntries,
         individuals: rankedIndividuals,
+        movedToGirls,
+        fromBoysBowlers,
         firstHighGame,
         secondHighGame,
         firstHighSeries,
@@ -2148,11 +2220,18 @@
 
     function renderRosters(divKey, rosterGridId) {
       const div = DATA[divKey];
+      const isBoys = divKey === "boys";
       const rosterGrid = document.getElementById(rosterGridId);
 
       rosterGrid.innerHTML = div.teams.map(t => {
         const slots = (t.bowlers || []).slice(0, 8);
-        while (slots.length < 8) slots.push({ name: "", g1: null, g2: null, g3: null });
+        while (slots.length < 8) {
+          slots.push(
+            isBoys
+              ? { name: "", g1: null, g2: null, g3: null, scoreWithGirls: false }
+              : { name: "", g1: null, g2: null, g3: null }
+          );
+        }
         const filledCount = slots.filter(s => (s.name || "").trim() !== "").length;
         const laneBadge = t.lanes
           ? `Lanes ${t.lanes.g1}/${t.lanes.g2}/${t.lanes.g3} &bull; Bkr ${t.lanes.baker}`
@@ -2167,10 +2246,13 @@
             <ul class="roster-slots">
               ${slots.map((b, i) => {
                 const nm = (b.name || "").trim();
+                const indBadge = isBoys && Boolean(b.scoreWithGirls)
+                  ? ` <span class="girls-ind-badge" title="Scored with Girls Division for individual awards only">Girls Ind.</span>`
+                  : "";
                 return `
                   <li>
                     <span class="slot-num">${i + 1}</span>
-                    ${nm ? `<span>${escapeHtml(nm)}</span>` : `<span class="slot-empty">Open Roster Slot</span>`}
+                    ${nm ? `<span>${escapeHtml(nm)}${indBadge}</span>` : `<span class="slot-empty">Open Roster Slot</span>${indBadge}`}
                   </li>
                 `;
               }).join("")}
@@ -2242,6 +2324,7 @@
 
     function renderSingleBoxCard(team) {
       const boxKey = team.id;
+      const isBoys = team.divKey === "boys";
       if (!SORT_STATES.boxScores[boxKey]) {
         SORT_STATES.boxScores[boxKey] = { key: "slot", dir: "asc" };
       }
@@ -2254,6 +2337,7 @@
         return {
           slot: i + 1,
           name: nm,
+          scoreWithGirls: isBoys && Boolean(b.scoreWithGirls),
           g1: isNum(b.g1) ? Number(b.g1) : null,
           g2: isNum(b.g2) ? Number(b.g2) : null,
           g3: isNum(b.g3) ? Number(b.g3) : null,
@@ -2291,16 +2375,21 @@
                 </tr>
               </thead>
               <tbody>
-                ${sortedRows.map(r => `
-                  <tr>
-                    <td class="num">${r.slot}</td>
-                    <td>${r.name ? escapeHtml(r.name) : `<span class="slot-empty">Slot ${r.slot}</span>`}</td>
-                    <td class="num">${fmtScore(r.g1)}</td>
-                    <td class="num">${fmtScore(r.g2)}</td>
-                    <td class="num">${fmtScore(r.g3)}</td>
-                    <td class="num"><strong>${fmtScore(r.series)}</strong></td>
-                  </tr>
-                `).join("")}
+                ${sortedRows.map(r => {
+                  const indBadge = r.scoreWithGirls
+                    ? ` <span class="girls-ind-badge" title="Scored with Girls Division for individual awards only">Girls Ind.</span>`
+                    : "";
+                  return `
+                    <tr>
+                      <td class="num">${r.slot}</td>
+                      <td>${r.name ? `${escapeHtml(r.name)}${indBadge}` : `<span class="slot-empty">Slot ${r.slot}</span>${indBadge}`}</td>
+                      <td class="num">${fmtScore(r.g1)}</td>
+                      <td class="num">${fmtScore(r.g2)}</td>
+                      <td class="num">${fmtScore(r.g3)}</td>
+                      <td class="num"><strong>${fmtScore(r.series)}</strong></td>
+                    </tr>
+                  `;
+                }).join("")}
               </tbody>
               <tfoot>
                 <tr>
@@ -2347,7 +2436,7 @@
       }
     };
 
-    function renderIndividualLeaderboard(stats, stateKey, tableId, cardsId, bodyId) {
+    function renderIndividualLeaderboard(stats, stateKey, tableId, cardsId, bodyId, noteId = null) {
       const cardsEl = document.getElementById(cardsId);
       const bodyEl = document.getElementById(bodyId);
 
@@ -2356,10 +2445,10 @@
       const runnerUpBowlers = [];
       stats.individuals.forEach(ind => {
         if (ind.hasAllThree && stats.firstHighSeries !== null && ind.series === stats.firstHighSeries) {
-          champBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName));
+          champBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName, ind.fromBoysTeam));
         }
         if (ind.hasAllThree && stats.secondHighSeries !== null && ind.series === stats.secondHighSeries) {
-          runnerUpBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName));
+          runnerUpBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName, ind.fromBoysTeam));
         }
       });
 
@@ -2368,10 +2457,10 @@
       const secondGameBowlers = [];
       stats.individuals.forEach(ind => {
         if (stats.firstHighGame && [ind.g1, ind.g2, ind.g3].includes(stats.firstHighGame)) {
-          firstGameBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName));
+          firstGameBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName, ind.fromBoysTeam));
         }
         if (stats.secondHighGame && [ind.g1, ind.g2, ind.g3].includes(stats.secondHighGame)) {
-          secondGameBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName));
+          secondGameBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName, ind.fromBoysTeam));
         }
       });
 
@@ -2416,6 +2505,29 @@
           </div>
         </div>
       `;
+
+      // Dynamic note when any Boys-roster bowler is routed to Girls individual awards
+      if (noteId) {
+        const noteEl = document.getElementById(noteId);
+        if (noteEl) {
+          if (stats.divKey === "boys" && stats.movedToGirls.length > 0) {
+            const namesHtml = stats.movedToGirls
+              .map(e => `<strong>${escapeHtml(e.name)}</strong> (${escapeHtml(e.teamName)})`)
+              .join(", ");
+            noteEl.style.display = "block";
+            noteEl.innerHTML = `<strong>Scored with Girls Individual Awards:</strong> ${namesHtml} &mdash; scores still count toward their Boys team totals and box scores, while their individual games and series compete in the Girls Division.`;
+          } else if (stats.divKey === "girls" && stats.fromBoysBowlers.length > 0) {
+            const namesHtml = stats.fromBoysBowlers
+              .map(e => `<strong>${escapeHtml(e.name)}</strong> (${escapeHtml(e.teamName)})`)
+              .join(", ");
+            noteEl.style.display = "block";
+            noteEl.innerHTML = `<strong>Includes Boys Roster Bowlers (Individual Awards Only):</strong> ${namesHtml} &mdash; these scores remain on their Boys team totals and box scores, and are counted here strictly for Girls individual awards.`;
+          } else {
+            noteEl.style.display = "none";
+            noteEl.innerHTML = "";
+          }
+        }
+      }
 
       const sortState = SORT_STATES[stateKey];
       updateSortHeaderUI(document.getElementById(tableId), sortState);
@@ -2485,6 +2597,10 @@
           nameBadgesHtml += `<span class="medal-badge">All-Tournament #${ind.rank}</span>`;
         }
 
+        const crossBadge = ind.fromBoysTeam
+          ? ` <span class="girls-ind-badge" title="Member of Boys team; scored here for individual awards only">Boys Team</span>`
+          : "";
+
         return `
           <tr class="${rowClass}">
             <td class="num">
@@ -2494,7 +2610,7 @@
               <strong>${escapeHtml(ind.name)}</strong>
               ${nameBadgesHtml}
             </td>
-            <td>${renderTeamWithLogo(ind.teamName, false)}</td>
+            <td>${renderTeamWithLogo(ind.teamName, false, crossBadge)}</td>
             ${renderGameCell(ind.g1)}
             ${renderGameCell(ind.g2)}
             ${renderGameCell(ind.g3)}
@@ -2768,12 +2884,12 @@
 
       renderStandings(cachedBoysStats, "boysStandings", "table-boys-standings", "boysStandingsCards", "boysStandingsBody");
       renderBoxScores(cachedBoysStats, "boysBoxGrid");
-      renderIndividualLeaderboard(cachedBoysStats, "boysInd", "table-boys-ind", "boysIndCards", "boysIndBody");
+      renderIndividualLeaderboard(cachedBoysStats, "boysInd", "table-boys-ind", "boysIndCards", "boysIndBody", "boysMovedNote");
       renderBakerHighTable(cachedBoysStats, "boysBakerHigh", "table-boys-baker-high", "boysBakerHighBody");
 
       renderStandings(cachedGirlsStats, "girlsStandings", "table-girls-standings", "girlsStandingsCards", "girlsStandingsBody");
       renderBoxScores(cachedGirlsStats, "girlsBoxGrid");
-      renderIndividualLeaderboard(cachedGirlsStats, "girlsInd", "table-girls-ind", "girlsIndCards", "girlsIndBody");
+      renderIndividualLeaderboard(cachedGirlsStats, "girlsInd", "table-girls-ind", "girlsIndCards", "girlsIndBody", "girlsCrossNote");
       renderBakerHighTable(cachedGirlsStats, "girlsBakerHigh", "table-girls-baker-high", "girlsBakerHighBody");
 
       renderBracket("boys", cachedBoysStats, "boysBracketContainer");
@@ -2849,10 +2965,10 @@
         renderStandings(cachedGirlsStats, "girlsStandings", "table-girls-standings", "girlsStandingsCards", "girlsStandingsBody")
       );
       bindSortableTable("table-boys-ind", "boysInd", ["name", "teamName"], () =>
-        renderIndividualLeaderboard(cachedBoysStats, "boysInd", "table-boys-ind", "boysIndCards", "boysIndBody")
+        renderIndividualLeaderboard(cachedBoysStats, "boysInd", "table-boys-ind", "boysIndCards", "boysIndBody", "boysMovedNote")
       );
       bindSortableTable("table-girls-ind", "girlsInd", ["name", "teamName"], () =>
-        renderIndividualLeaderboard(cachedGirlsStats, "girlsInd", "table-girls-ind", "girlsIndCards", "girlsIndBody")
+        renderIndividualLeaderboard(cachedGirlsStats, "girlsInd", "table-girls-ind", "girlsIndCards", "girlsIndBody", "girlsCrossNote")
       );
       bindSortableTable("table-boys-baker-high", "boysBakerHigh", ["name"], () =>
         renderBakerHighTable(cachedBoysStats, "boysBakerHigh", "table-boys-baker-high", "boysBakerHighBody")
