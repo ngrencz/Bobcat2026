@@ -17,6 +17,7 @@
       --bg: #F0F5F2;
       --white: #FFFFFF;
       --red: #C81E32;
+      --red-light: #FDF0F2;
       --gold: #D4AF37;
     }
 
@@ -113,6 +114,16 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
 
+    .girls-ind-note {
+      background: var(--red-light);
+      border-left: 4px solid var(--red);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: var(--charcoal);
+    }
+
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -141,11 +152,11 @@
 
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
       gap: 18px;
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 600px) {
       .team-grid { grid-template-columns: 1fr; }
     }
 
@@ -193,7 +204,7 @@
       font-size: 1rem;
       padding: 5px 9px;
       border-radius: 6px;
-      width: 210px;
+      width: 205px;
     }
 
     .lane-mini-tag {
@@ -203,6 +214,16 @@
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .girls-count-tag {
+      background: var(--red);
+      color: var(--white);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
       white-space: nowrap;
     }
 
@@ -216,6 +237,10 @@
       white-space: nowrap;
     }
 
+    .table-scroll {
+      overflow-x: auto;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -224,20 +249,46 @@
 
     th {
       background: #EEF4F1;
-      padding: 8px;
+      padding: 8px 6px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
 
     th.num, td.num { text-align: center; }
 
+    th.girls-ind-th {
+      text-align: center;
+      white-space: nowrap;
+      font-size: 0.76rem;
+      color: #991323;
+      line-height: 1.15;
+    }
+
     td {
-      padding: 6px 8px;
+      padding: 6px;
       border-bottom: 1px solid #EDF2EF;
+    }
+
+    td.girls-award-cell {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .girls-award-checkbox {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--red);
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    tr.scored-with-girls {
+      background: var(--red-light);
     }
 
     input[type="text"].bowler-input {
       width: 100%;
+      min-width: 130px;
       padding: 6px 8px;
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -245,7 +296,7 @@
     }
 
     input[type="number"].score-input {
-      width: 68px;
+      width: 62px;
       padding: 6px 4px;
       text-align: center;
       border: 1px solid var(--border);
@@ -258,6 +309,11 @@
       outline: 2px solid var(--kelly);
       border-color: var(--kelly);
       background: var(--kelly-light);
+    }
+
+    input[type="checkbox"].girls-award-checkbox:focus {
+      outline: 2px solid var(--red);
+      outline-offset: 2px;
     }
 
     .totals-row td {
@@ -349,6 +405,9 @@
 
     <!-- BOYS PANEL -->
     <section id="panel-boys" class="panel active">
+      <div class="girls-ind-note">
+        <strong>Girls Individual Awards Toggle:</strong> Check <strong>Girls Ind.</strong> next to any bowler on a boys team to move <em>only their individual medal awards</em> (All-Tournament Team, High Series, and High Single Games) into the Girls Division. Their scores still count toward this boys team's regular and grand totals.
+      </div>
       <div class="team-grid" id="boysAdminGrid"></div>
       <div style="margin-top:16px;">
         <button class="btn btn-secondary" onclick="addTeam('boys')">+ Add Another Boys Team</button>
@@ -386,12 +445,12 @@
         lastUpdated: "",
         boys: {
           teams: [
-            { id: "boys-frankenmuth", name: "Frankenmuth", lanes: { g1: 1, g2: 3, g3: 5, baker: 2 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-            { id: "boys-tawas", name: "Tawas", lanes: { g1: 2, g2: 6, g3: 4, baker: 1 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-            { id: "boys-ogemaw-heights", name: "Ogemaw Heights", lanes: { g1: 3, g2: 5, g3: 1, baker: 4 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-            { id: "boys-houghton-lake", name: "Houghton Lake", lanes: { g1: 4, g2: 2, g3: 6, baker: 3 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-            { id: "boys-ogemaw-heights-2", name: "Ogemaw Heights 2", lanes: { g1: 5, g2: 1, g3: 3, baker: 6 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-            { id: "boys-standish-sterling", name: "Standish-Sterling", lanes: { g1: 6, g2: 4, g3: 2, baker: 5 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } }
+            { id: "boys-frankenmuth", name: "Frankenmuth", lanes: { g1: 1, g2: 3, g3: 5, baker: 2 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null, scoreWithGirls: false })), baker: { g1: null, g2: null } },
+            { id: "boys-tawas", name: "Tawas", lanes: { g1: 2, g2: 6, g3: 4, baker: 1 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null, scoreWithGirls: false })), baker: { g1: null, g2: null } },
+            { id: "boys-ogemaw-heights", name: "Ogemaw Heights", lanes: { g1: 3, g2: 5, g3: 1, baker: 4 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null, scoreWithGirls: false })), baker: { g1: null, g2: null } },
+            { id: "boys-houghton-lake", name: "Houghton Lake", lanes: { g1: 4, g2: 2, g3: 6, baker: 3 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null, scoreWithGirls: false })), baker: { g1: null, g2: null } },
+            { id: "boys-ogemaw-heights-2", name: "Ogemaw Heights 2", lanes: { g1: 5, g2: 1, g3: 3, baker: 6 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null, scoreWithGirls: false })), baker: { g1: null, g2: null } },
+            { id: "boys-standish-sterling", name: "Standish-Sterling", lanes: { g1: 6, g2: 4, g3: 2, baker: 5 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null, scoreWithGirls: false })), baker: { g1: null, g2: null } }
           ],
           bracket: {
             sf1: { g1_a: null, g2_a: null, tb_a: null, g1_b: null, g2_b: null, tb_b: null },
@@ -416,6 +475,26 @@
       };
     }
 
+    function normalizeState(data) {
+      if (!data || !data.boys || !data.girls) return createBlankState();
+      (data.boys.teams || []).forEach(team => {
+        if (!Array.isArray(team.bowlers)) team.bowlers = [];
+        while (team.bowlers.length < 8) {
+          team.bowlers.push({ name: "", g1: null, g2: null, g3: null, scoreWithGirls: false });
+        }
+        team.bowlers.forEach(b => {
+          b.scoreWithGirls = Boolean(b.scoreWithGirls);
+        });
+      });
+      (data.girls.teams || []).forEach(team => {
+        if (!Array.isArray(team.bowlers)) team.bowlers = [];
+        while (team.bowlers.length < 8) {
+          team.bowlers.push({ name: "", g1: null, g2: null, g3: null });
+        }
+      });
+      return data;
+    }
+
     // School PNG Logo Resolver (matches index.html)
     function getSchoolLogoUrl(teamName) {
       const normalized = String(teamName || "").toLowerCase().trim();
@@ -432,10 +511,10 @@
     function loadInitialState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return JSON.parse(saved);
+        if (saved) return normalizeState(JSON.parse(saved));
       } catch (e) {}
       if (window.TOURNAMENT_DATA) {
-        return JSON.parse(JSON.stringify(window.TOURNAMENT_DATA));
+        return normalizeState(JSON.parse(JSON.stringify(window.TOURNAMENT_DATA)));
       }
       return createBlankState();
     }
@@ -491,16 +570,22 @@
     function renderDivisionAdmin(divKey, containerId) {
       const container = document.getElementById(containerId);
       const teams = state[divKey].teams;
+      const isBoys = divKey === "boys";
 
       container.innerHTML = teams.map((team, tIdx) => {
         while (team.bowlers.length < 8) {
-          team.bowlers.push({ name: "", g1: null, g2: null, g3: null });
+          team.bowlers.push(
+            isBoys
+              ? { name: "", g1: null, g2: null, g3: null, scoreWithGirls: false }
+              : { name: "", g1: null, g2: null, g3: null }
+          );
         }
         const tot = calcTeamTotals(team);
         const logoUrl = getSchoolLogoUrl(team.name);
         const lanesText = (team.lanes && team.lanes.g1)
           ? `G1 #${team.lanes.g1} &bull; G2 #${team.lanes.g2} &bull; G3 #${team.lanes.g3} &bull; Bkr #${team.lanes.baker}`
           : "Lanes TBD";
+        const girlsIndCount = isBoys ? team.bowlers.filter(b => b.scoreWithGirls).length : 0;
 
         return `
           <div class="team-card" id="card-${divKey}-${tIdx}">
@@ -522,61 +607,79 @@
                   aria-label="Team Name"
                 />
                 <span class="lane-mini-tag">${lanesText}</span>
+                ${isBoys ? `<span class="girls-count-tag" id="girls-count-${divKey}-${tIdx}" style="${girlsIndCount > 0 ? "" : "display:none;"}">${girlsIndCount} &rarr; Girls Ind.</span>` : ""}
               </div>
               <span class="team-grand-pill" id="grand-${divKey}-${tIdx}">Grand Total: ${tot.grand}</span>
             </div>
-            <table>
-              <thead>
-                <tr>
-                  <th class="num">#</th>
-                  <th>Bowler Name (8-Slot Roster)</th>
-                  <th class="num">Game 1</th>
-                  <th class="num">Game 2</th>
-                  <th class="num">Game 3</th>
-                  <th class="num">Series</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${team.bowlers.map((b, bIdx) => {
-                  const ser = (isNum(b.g1) ? Number(b.g1) : 0) + (isNum(b.g2) ? Number(b.g2) : 0) + (isNum(b.g3) ? Number(b.g3) : 0);
-                  const hasAny = isNum(b.g1) || isNum(b.g2) || isNum(b.g3);
-                  return `
-                    <tr>
-                      <td class="num"><strong>${bIdx + 1}</strong></td>
-                      <td>
-                        <input
-                          type="text"
-                          class="bowler-input"
-                          placeholder="Bowler ${bIdx + 1} Name"
-                          value="${escapeHtml(b.name)}"
-                          oninput="updateBowlerName('${divKey}', ${tIdx}, ${bIdx}, this.value)"
-                        />
-                      </td>
-                      <td class="num">
-                        <input type="number" min="0" max="300" class="score-input" value="${b.g1 ?? ""}"
-                          oninput="updateBowlerScore('${divKey}', ${tIdx}, ${bIdx}, 'g1', this.value)" />
-                      </td>
-                      <td class="num">
-                        <input type="number" min="0" max="300" class="score-input" value="${b.g2 ?? ""}"
-                          oninput="updateBowlerScore('${divKey}', ${tIdx}, ${bIdx}, 'g2', this.value)" />
-                      </td>
-                      <td class="num">
-                        <input type="number" min="0" max="300" class="score-input" value="${b.g3 ?? ""}"
-                          oninput="updateBowlerScore('${divKey}', ${tIdx}, ${bIdx}, 'g3', this.value)" />
-                      </td>
-                      <td class="num" id="ser-${divKey}-${tIdx}-${bIdx}"><strong>${hasAny ? ser : "—"}</strong></td>
-                    </tr>
-                  `;
-                }).join("")}
-                <tr class="totals-row">
-                  <td colspan="2">Team Regular Game Totals</td>
-                  <td class="num" id="tg1-${divKey}-${tIdx}">${tot.g1}</td>
-                  <td class="num" id="tg2-${divKey}-${tIdx}">${tot.g2}</td>
-                  <td class="num" id="tg3-${divKey}-${tIdx}">${tot.g3}</td>
-                  <td class="num" id="treg-${divKey}-${tIdx}">${tot.reg}</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="num">#</th>
+                    <th>Bowler Name (8-Slot Roster)</th>
+                    ${isBoys ? `<th class="girls-ind-th" title="Score with Girls Division for individual medal awards only (scores still count for this boys team)">Girls<br />Ind.</th>` : ""}
+                    <th class="num">Game 1</th>
+                    <th class="num">Game 2</th>
+                    <th class="num">Game 3</th>
+                    <th class="num">Series</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${team.bowlers.map((b, bIdx) => {
+                    const ser = (isNum(b.g1) ? Number(b.g1) : 0) + (isNum(b.g2) ? Number(b.g2) : 0) + (isNum(b.g3) ? Number(b.g3) : 0);
+                    const hasAny = isNum(b.g1) || isNum(b.g2) || isNum(b.g3);
+                    const checked = isBoys && Boolean(b.scoreWithGirls);
+                    const bowlerLabel = (b.name || "").trim() || ("Bowler " + (bIdx + 1));
+                    return `
+                      <tr id="row-${divKey}-${tIdx}-${bIdx}" class="${checked ? "scored-with-girls" : ""}">
+                        <td class="num"><strong>${bIdx + 1}</strong></td>
+                        <td>
+                          <input
+                            type="text"
+                            class="bowler-input"
+                            placeholder="Bowler ${bIdx + 1} Name"
+                            value="${escapeHtml(b.name)}"
+                            oninput="updateBowlerName('${divKey}', ${tIdx}, ${bIdx}, this.value)"
+                          />
+                        </td>
+                        ${isBoys ? `
+                        <td class="girls-award-cell">
+                          <input
+                            type="checkbox"
+                            class="girls-award-checkbox"
+                            ${checked ? "checked" : ""}
+                            onchange="updateBowlerGirlsAward('${divKey}', ${tIdx}, ${bIdx}, this.checked)"
+                            title="Score with Girls Division for individual medal awards only"
+                            aria-label="Score ${escapeHtml(bowlerLabel)} with Girls Division for individual awards"
+                          />
+                        </td>
+                        ` : ""}
+                        <td class="num">
+                          <input type="number" min="0" max="300" class="score-input" value="${b.g1 ?? ""}"
+                            oninput="updateBowlerScore('${divKey}', ${tIdx}, ${bIdx}, 'g1', this.value)" />
+                        </td>
+                        <td class="num">
+                          <input type="number" min="0" max="300" class="score-input" value="${b.g2 ?? ""}"
+                            oninput="updateBowlerScore('${divKey}', ${tIdx}, ${bIdx}, 'g2', this.value)" />
+                        </td>
+                        <td class="num">
+                          <input type="number" min="0" max="300" class="score-input" value="${b.g3 ?? ""}"
+                            oninput="updateBowlerScore('${divKey}', ${tIdx}, ${bIdx}, 'g3', this.value)" />
+                        </td>
+                        <td class="num" id="ser-${divKey}-${tIdx}-${bIdx}"><strong>${hasAny ? ser : "—"}</strong></td>
+                      </tr>
+                    `;
+                  }).join("")}
+                  <tr class="totals-row">
+                    <td colspan="${isBoys ? 3 : 2}">Team Regular Game Totals</td>
+                    <td class="num" id="tg1-${divKey}-${tIdx}">${tot.g1}</td>
+                    <td class="num" id="tg2-${divKey}-${tIdx}">${tot.g2}</td>
+                    <td class="num" id="tg3-${divKey}-${tIdx}">${tot.g3}</td>
+                    <td class="num" id="treg-${divKey}-${tIdx}">${tot.reg}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <div class="baker-box">
               <strong>Baker Games (G4 &amp; G5):</strong>
               <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
@@ -615,6 +718,25 @@
     function updateBowlerName(divKey, tIdx, bIdx, val) {
       state[divKey].teams[tIdx].bowlers[bIdx].name = val;
       saveDraft();
+    }
+
+    function updateBowlerGirlsAward(divKey, tIdx, bIdx, isChecked) {
+      state[divKey].teams[tIdx].bowlers[bIdx].scoreWithGirls = Boolean(isChecked);
+
+      const rowEl = document.getElementById(`row-${divKey}-${tIdx}-${bIdx}`);
+      if (rowEl) {
+        rowEl.classList.toggle("scored-with-girls", Boolean(isChecked));
+      }
+
+      const countEl = document.getElementById(`girls-count-${divKey}-${tIdx}`);
+      if (countEl) {
+        const cnt = state[divKey].teams[tIdx].bowlers.filter(b => b.scoreWithGirls).length;
+        countEl.style.display = cnt > 0 ? "inline-flex" : "none";
+        countEl.innerHTML = `${cnt} &rarr; Girls Ind.`;
+      }
+
+      saveDraft();
+      showToast(isChecked ? "Marked for Girls individual awards only." : "Returned to Boys individual awards.");
     }
 
     function updateBowlerScore(divKey, tIdx, bIdx, gameKey, rawVal) {
@@ -656,7 +778,11 @@
         id: `${divKey}-team-${Date.now()}`,
         name: `Team ${num}`,
         lanes: { g1: "", g2: "", g3: "", baker: "" },
-        bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })),
+        bowlers: Array.from({ length: 8 }, () =>
+          divKey === "boys"
+            ? { name: "", g1: null, g2: null, g3: null, scoreWithGirls: false }
+            : { name: "", g1: null, g2: null, g3: null }
+        ),
         baker: { g1: null, g2: null }
       });
       saveDraft();
@@ -779,7 +905,7 @@
           }
           const parsed = JSON.parse(text);
           if (parsed.boys && parsed.girls) {
-            state = parsed;
+            state = normalizeState(parsed);
             saveDraft();
             renderAll();
             showToast("Loaded scores.js successfully!");
