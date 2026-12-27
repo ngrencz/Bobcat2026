@@ -1,8 +1,8 @@
 // Bobcat Holiday Classic — Tournament Data File
-// Generated via Admin.html on Dec 26, 2026, 1:11 PM
+// Generated via Admin.html on Dec 27, 2026, 9:34 AM
 
 window.TOURNAMENT_DATA = {
-  "lastUpdated": "Dec 26, 2026, 1:11 PM",
+  "lastUpdated": "Dec 27, 2026, 9:34 AM",
   "boys": {
     "teams": [
       {
@@ -65,8 +65,8 @@ window.TOURNAMENT_DATA = {
           }
         ],
         "baker": {
-          "g1": null,
-          "g2": null
+          "g1": 191,
+          "g2": 162
         }
       },
       {
@@ -129,8 +129,8 @@ window.TOURNAMENT_DATA = {
           }
         ],
         "baker": {
-          "g1": null,
-          "g2": null
+          "g1": 98,
+          "g2": 91
         }
       },
       {
@@ -193,8 +193,8 @@ window.TOURNAMENT_DATA = {
           }
         ],
         "baker": {
-          "g1": null,
-          "g2": null
+          "g1": 208,
+          "g2": 144
         }
       },
       {
@@ -257,8 +257,8 @@ window.TOURNAMENT_DATA = {
           }
         ],
         "baker": {
-          "g1": null,
-          "g2": null
+          "g1": 136,
+          "g2": 120
         }
       },
       {
@@ -321,8 +321,8 @@ window.TOURNAMENT_DATA = {
           }
         ],
         "baker": {
-          "g1": null,
-          "g2": null
+          "g1": 149,
+          "g2": 164
         }
       },
       {
@@ -385,8 +385,8 @@ window.TOURNAMENT_DATA = {
           }
         ],
         "baker": {
-          "g1": null,
-          "g2": null
+          "g1": 180,
+          "g2": 182
         }
       }
     ],
@@ -479,8 +479,8 @@ window.TOURNAMENT_DATA = {
           }
         ],
         "baker": {
-          "g1": null,
-          "g2": null
+          "g1": 206,
+          "g2": 150
         }
       },
       {
@@ -543,8 +543,8 @@ window.TOURNAMENT_DATA = {
           }
         ],
         "baker": {
-          "g1": null,
-          "g2": null
+          "g1": 123,
+          "g2": 123
         }
       },
       {
@@ -607,8 +607,8 @@ window.TOURNAMENT_DATA = {
           }
         ],
         "baker": {
-          "g1": null,
-          "g2": null
+          "g1": 0,
+          "g2": 0
         }
       },
       {
@@ -671,8 +671,8 @@ window.TOURNAMENT_DATA = {
           }
         ],
         "baker": {
-          "g1": null,
-          "g2": null
+          "g1": 83,
+          "g2": 126
         }
       },
       {
@@ -735,8 +735,8 @@ window.TOURNAMENT_DATA = {
           }
         ],
         "baker": {
-          "g1": null,
-          "g2": null
+          "g1": 88,
+          "g2": 132
         }
       }
     ],
