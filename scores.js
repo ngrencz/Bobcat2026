@@ -1,8 +1,8 @@
 // Bobcat Holiday Classic — Tournament Data File
-// Generated via Admin.html on Dec 27, 2026, 11:02 AM
+// Generated via Admin.html on Dec 27, 2026, 11:03 AM
 
 window.TOURNAMENT_DATA = {
-  "lastUpdated": "Dec 27, 2026, 11:02 AM",
+  "lastUpdated": "Dec 27, 2026, 11:03 AM",
   "boys": {
     "teams": [
       {
@@ -610,21 +610,21 @@ window.TOURNAMENT_DATA = {
             "name": "Ava Ferrill",
             "school": "Houghton Lake",
             "g1": 106,
-            "g2": null,
+            "g2": 98,
             "g3": null
           },
           {
             "name": "Summer Reminder",
             "school": "Whittemore-Prescott",
             "g1": 73,
-            "g2": null,
+            "g2": 76,
             "g3": null
           },
           {
             "name": "Josie Smith",
             "school": "Whittemore-Prescott",
             "g1": 136,
-            "g2": null,
+            "g2": 132,
             "g3": null
           },
           {
