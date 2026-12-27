@@ -1,8 +1,8 @@
 // Bobcat Holiday Classic — Tournament Data File
-// Generated via Admin.html on Dec 27, 2026, 12:30 PM
+// Generated via Admin.html on Dec 27, 2026, 1:27 PM
 
 window.TOURNAMENT_DATA = {
-  "lastUpdated": "Dec 27, 2026, 12:30 PM",
+  "lastUpdated": "Dec 27, 2026, 1:27 PM",
   "boys": {
     "teams": [
       {
@@ -440,18 +440,18 @@ window.TOURNAMENT_DATA = {
     ],
     "bracket": {
       "sf1": {
-        "g1_a": null,
-        "g2_a": null,
+        "g1_a": 194,
+        "g2_a": 158,
         "tb_a": null,
-        "g1_b": null,
-        "g2_b": null,
+        "g1_b": 167,
+        "g2_b": 166,
         "tb_b": null
       },
       "sf2": {
-        "g1_a": null,
+        "g1_a": 137,
         "g2_a": null,
         "tb_a": null,
-        "g1_b": null,
+        "g1_b": 180,
         "g2_b": null,
         "tb_b": null
       },
@@ -799,19 +799,19 @@ window.TOURNAMENT_DATA = {
     ],
     "bracket": {
       "sf1": {
-        "g1_a": null,
-        "g2_a": null,
+        "g1_a": 154,
+        "g2_a": 168,
         "tb_a": null,
-        "g1_b": null,
-        "g2_b": null,
+        "g1_b": 130,
+        "g2_b": 104,
         "tb_b": null
       },
       "sf2": {
-        "g1_a": null,
-        "g2_a": null,
+        "g1_a": 162,
+        "g2_a": 117,
         "tb_a": null,
-        "g1_b": null,
-        "g2_b": null,
+        "g1_b": 144,
+        "g2_b": 116,
         "tb_b": null
       },
       "final": {
