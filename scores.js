@@ -1,8 +1,8 @@
 // Bobcat Holiday Classic — Tournament Data File
-// Generated via Admin.html on Dec 27, 2026, 11:35 AM
+// Generated via Admin.html on Dec 27, 2026, 12:27 PM
 
 window.TOURNAMENT_DATA = {
-  "lastUpdated": "Dec 27, 2026, 11:35 AM",
+  "lastUpdated": "Dec 27, 2026, 12:27 PM",
   "boys": {
     "teams": [
       {
@@ -26,35 +26,35 @@ window.TOURNAMENT_DATA = {
             "name": "Wyatt Mitin",
             "g1": 138,
             "g2": 186,
-            "g3": null,
+            "g3": 127,
             "scoreWithGirls": false
           },
           {
             "name": "Josh Maurer",
             "g1": 114,
-            "g2": 140,
-            "g3": null,
+            "g2": null,
+            "g3": 131,
             "scoreWithGirls": false
           },
           {
             "name": "Cayden Severs",
             "g1": 167,
             "g2": 233,
-            "g3": null,
+            "g3": 182,
             "scoreWithGirls": false
           },
           {
             "name": "Jack Varney",
             "g1": 204,
             "g2": 182,
-            "g3": null,
+            "g3": 200,
             "scoreWithGirls": false
           },
           {
-            "name": "",
+            "name": "Dylan ",
             "g1": null,
-            "g2": null,
-            "g3": null,
+            "g2": 140,
+            "g3": 154,
             "scoreWithGirls": false
           },
           {
@@ -91,35 +91,35 @@ window.TOURNAMENT_DATA = {
             "name": "Levi Lossing",
             "g1": 120,
             "g2": 89,
-            "g3": null,
+            "g3": 163,
             "scoreWithGirls": false
           },
           {
             "name": "Seth Brinkman",
             "g1": 104,
             "g2": 125,
-            "g3": null,
+            "g3": 105,
             "scoreWithGirls": false
           },
           {
             "name": "Luke Karr",
             "g1": 98,
             "g2": 120,
-            "g3": null,
+            "g3": 141,
             "scoreWithGirls": false
           },
           {
             "name": "Jacob Schondallar",
             "g1": 145,
             "g2": 199,
-            "g3": null,
+            "g3": 139,
             "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": 0,
             "g2": 0,
-            "g3": null,
+            "g3": 0,
             "scoreWithGirls": false
           },
           {
@@ -163,28 +163,28 @@ window.TOURNAMENT_DATA = {
             "name": "Ryan Rossman",
             "g1": 178,
             "g2": 224,
-            "g3": null,
+            "g3": 162,
             "scoreWithGirls": false
           },
           {
             "name": "Keaton S",
             "g1": 157,
             "g2": 144,
-            "g3": null,
+            "g3": 162,
             "scoreWithGirls": false
           },
           {
             "name": "Brayden C",
             "g1": 177,
             "g2": 210,
-            "g3": null,
+            "g3": 175,
             "scoreWithGirls": false
           },
           {
             "name": "Ty M",
             "g1": 230,
             "g2": 168,
-            "g3": null,
+            "g3": 170,
             "scoreWithGirls": false
           },
           {
@@ -198,7 +198,7 @@ window.TOURNAMENT_DATA = {
             "name": "Tyler W",
             "g1": 160,
             "g2": null,
-            "g3": null,
+            "g3": 145,
             "scoreWithGirls": false
           },
           {
@@ -235,35 +235,35 @@ window.TOURNAMENT_DATA = {
             "name": "Ti Warren",
             "g1": 142,
             "g2": 195,
-            "g3": null,
+            "g3": 140,
             "scoreWithGirls": false
           },
           {
             "name": "Trenten Powell",
             "g1": 123,
             "g2": 142,
-            "g3": null,
+            "g3": 179,
             "scoreWithGirls": false
           },
           {
             "name": "Jacob Niecamp",
             "g1": 167,
             "g2": 141,
-            "g3": null,
+            "g3": 129,
             "scoreWithGirls": false
           },
           {
             "name": "Lizzy Bourland",
             "g1": 117,
             "g2": 133,
-            "g3": null,
+            "g3": 101,
             "scoreWithGirls": true
           },
           {
             "name": "Saidie Kushmaul",
             "g1": 109,
             "g2": 114,
-            "g3": null,
+            "g3": 149,
             "scoreWithGirls": true
           },
           {
@@ -307,21 +307,21 @@ window.TOURNAMENT_DATA = {
             "name": "Connor ",
             "g1": 148,
             "g2": 137,
-            "g3": null,
+            "g3": 197,
             "scoreWithGirls": false
           },
           {
             "name": "Ben",
             "g1": 157,
             "g2": 122,
-            "g3": null,
+            "g3": 169,
             "scoreWithGirls": false
           },
           {
             "name": "Ryan C",
             "g1": 162,
             "g2": 158,
-            "g3": null,
+            "g3": 242,
             "scoreWithGirls": false
           },
           {
@@ -335,7 +335,7 @@ window.TOURNAMENT_DATA = {
             "name": "Liam",
             "g1": 115,
             "g2": null,
-            "g3": null,
+            "g3": 103,
             "scoreWithGirls": false
           },
           {
@@ -349,7 +349,7 @@ window.TOURNAMENT_DATA = {
             "name": "Trent",
             "g1": null,
             "g2": 117,
-            "g3": null,
+            "g3": 149,
             "scoreWithGirls": false
           },
           {
@@ -379,21 +379,21 @@ window.TOURNAMENT_DATA = {
             "name": "Landon Nixon",
             "g1": 172,
             "g2": 176,
-            "g3": null,
+            "g3": 205,
             "scoreWithGirls": false
           },
           {
             "name": "Cody Johnson",
             "g1": 207,
             "g2": 156,
-            "g3": null,
+            "g3": 138,
             "scoreWithGirls": false
           },
           {
             "name": "Cayden Johnson",
             "g1": 224,
             "g2": 214,
-            "g3": null,
+            "g3": 213,
             "scoreWithGirls": false
           },
           {
@@ -407,21 +407,21 @@ window.TOURNAMENT_DATA = {
             "name": "Brody Leamon",
             "g1": 163,
             "g2": 182,
-            "g3": null,
+            "g3": 180,
             "scoreWithGirls": false
           },
           {
-            "name": "",
+            "name": "Landon Stein",
             "g1": null,
             "g2": null,
-            "g3": null,
+            "g3": 138,
             "scoreWithGirls": false
           },
           {
-            "name": "",
+            "name": "Cayden Clark",
             "g1": null,
             "g2": null,
-            "g3": null,
+            "g3": 157,
             "scoreWithGirls": false
           },
           {
@@ -481,31 +481,31 @@ window.TOURNAMENT_DATA = {
             "name": "Mollee Lomason",
             "g1": 122,
             "g2": 163,
-            "g3": null
+            "g3": 128
           },
           {
             "name": "Isla Smith",
             "g1": 124,
             "g2": 149,
-            "g3": null
+            "g3": 159
           },
           {
             "name": "Reese Lomason",
             "g1": 128,
             "g2": 136,
-            "g3": null
+            "g3": 145
           },
           {
             "name": "Jorja Garno",
             "g1": 143,
             "g2": 148,
-            "g3": null
+            "g3": 226
           },
           {
-            "name": "Marci Smith",
+            "name": "Maci Smith",
             "g1": 161,
             "g2": 142,
-            "g3": null
+            "g3": 130
           },
           {
             "name": "Josie Smith",
@@ -545,31 +545,31 @@ window.TOURNAMENT_DATA = {
             "name": "Khloe",
             "g1": 125,
             "g2": 127,
-            "g3": null
+            "g3": 127
           },
           {
             "name": "Charlotte",
             "g1": 123,
             "g2": 112,
-            "g3": null
+            "g3": 187
           },
           {
             "name": "Kayanne",
             "g1": 178,
             "g2": 156,
-            "g3": null
+            "g3": 119
           },
           {
             "name": "Emma",
             "g1": 135,
             "g2": 176,
-            "g3": null
+            "g3": 180
           },
           {
             "name": "Lainey",
             "g1": 171,
             "g2": 174,
-            "g3": null
+            "g3": 118
           },
           {
             "name": "",
@@ -611,21 +611,21 @@ window.TOURNAMENT_DATA = {
             "school": "Houghton Lake",
             "g1": 106,
             "g2": 98,
-            "g3": null
+            "g3": 121
           },
           {
             "name": "Summer Reminder",
             "school": "Whittemore-Prescott",
             "g1": 73,
             "g2": 76,
-            "g3": null
+            "g3": 102
           },
           {
             "name": "Josie Smith",
             "school": "Whittemore-Prescott",
             "g1": 136,
             "g2": 132,
-            "g3": null
+            "g3": 141
           },
           {
             "name": "",
