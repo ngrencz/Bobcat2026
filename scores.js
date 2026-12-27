@@ -1,8 +1,8 @@
 // Bobcat Holiday Classic — Tournament Data File
-// Generated via Admin.html on Dec 27, 2026, 10:33 AM
+// Generated via Admin.html on Dec 27, 2026, 10:37 AM
 
 window.TOURNAMENT_DATA = {
-  "lastUpdated": "Dec 27, 2026, 10:33 AM",
+  "lastUpdated": "Dec 27, 2026, 10:37 AM",
   "boys": {
     "teams": [
       {
@@ -596,8 +596,9 @@ window.TOURNAMENT_DATA = {
         }
       },
       {
-        "id": "girls-houghton-lake",
-        "name": "Houghton Lake",
+        "id": "girls-individuals",
+        "name": "Individual Bowlers",
+        "individualOnly": true,
         "lanes": {
           "g1": 14,
           "g2": 12,
@@ -607,56 +608,64 @@ window.TOURNAMENT_DATA = {
         "bowlers": [
           {
             "name": "Ava Ferrill",
+            "school": "Houghton Lake",
             "g1": 106,
             "g2": null,
             "g3": null
           },
           {
             "name": "Summer Reminder",
+            "school": "",
             "g1": 73,
             "g2": null,
             "g3": null
           },
           {
             "name": "Josie Smith",
+            "school": "Whittemore-Prescott",
             "g1": 136,
             "g2": null,
             "g3": null
           },
           {
             "name": "",
+            "school": "",
             "g1": null,
             "g2": null,
             "g3": null
           },
           {
             "name": "",
+            "school": "",
             "g1": null,
             "g2": null,
             "g3": null
           },
           {
             "name": "",
+            "school": "",
             "g1": null,
             "g2": null,
             "g3": null
           },
           {
             "name": "",
+            "school": "",
             "g1": null,
             "g2": null,
             "g3": null
           },
           {
             "name": "",
+            "school": "",
             "g1": null,
             "g2": null,
             "g3": null
           }
         ],
         "baker": {
-          "g1": 0,
-          "g2": 0
+          "g1": null,
+          "g2": null
         }
       },
       {
