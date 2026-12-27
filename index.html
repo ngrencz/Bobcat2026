@@ -282,6 +282,11 @@
       gap: 5px;
     }
 
+    .roster-slots .school-logo {
+      width: 18px;
+      height: 18px;
+    }
+
     /* TWO-TIER NAVIGATION */
     .nav-shell {
       background: linear-gradient(180deg, #16211B 0%, #1E2C24 100%);
@@ -460,6 +465,7 @@
       margin-bottom: 16px;
       font-size: 0.85rem;
       color: var(--charcoal);
+      line-height: 1.5;
     }
 
     .girls-ind-badge {
@@ -471,6 +477,20 @@
       background: var(--holiday-red-light);
       color: var(--holiday-red-dark);
       border: 1px solid rgba(200, 30, 50, 0.38);
+      margin-left: 6px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .ind-only-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #EEF2FF;
+      color: #3730A3;
+      border: 1px solid #C7D2FE;
       margin-left: 6px;
       white-space: nowrap;
       vertical-align: middle;
@@ -711,6 +731,12 @@
       border-radius: 8px;
       margin-bottom: 14px;
       border: 1px solid rgba(200, 30, 50, 0.25);
+    }
+
+    .cut-note.all-advance {
+      color: var(--kelly-dark);
+      background: var(--kelly-light);
+      border-color: rgba(0, 132, 61, 0.3);
     }
 
     /* Rank & Award Badges */
@@ -1180,6 +1206,11 @@
       background: var(--white);
     }
 
+    .roster-card.ind-only-roster {
+      border-top-color: var(--holiday-red);
+      background: #FFFDFE;
+    }
+
     .roster-card h4 {
       font-size: 1rem;
       margin-bottom: 8px;
@@ -1203,6 +1234,15 @@
 
     .roster-slots li:last-child { border-bottom: none; }
 
+    .roster-school-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--slate);
+      margin-left: 4px;
+    }
+
     .slot-num {
       width: 22px;
       height: 22px;
@@ -1215,6 +1255,10 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    .ind-only-roster .slot-num {
+      background: var(--holiday-red-dark);
     }
 
     .slot-empty {
@@ -1532,12 +1576,12 @@
           </div>
 
           <div>
-            <h3 style="margin-bottom:10px; color:var(--holiday-red);">Girls Division — Master Rotation (Lanes 11–16, 1 Open/Bye)</h3>
+            <h3 style="margin-bottom:10px; color:var(--holiday-red);">Girls Division — Master Rotation (Lanes 11–16)</h3>
             <div class="table-wrap">
               <table id="table-girls-rot">
                 <thead>
                   <tr>
-                    <th class="sortable" data-sort="name">Girls Team (Draw Order)<span class="sort-icon">&#8645;</span></th>
+                    <th class="sortable" data-sort="name">Girls Team / Group (Draw Order)<span class="sort-icon">&#8645;</span></th>
                     <th class="num sortable" data-sort="g1">Game 1 (Reg)<span class="sort-icon">&#8645;</span></th>
                     <th class="num sortable" data-sort="g2">Game 2 (Reg)<span class="sort-icon">&#8645;</span></th>
                     <th class="num sortable" data-sort="g3">Game 3 (Reg)<span class="sort-icon">&#8645;</span></th>
@@ -1590,7 +1634,7 @@
           <span class="sort-hint">Click any column header to sort</span>
         </div>
         <div class="award-summary-grid" id="boysStandingsCards"></div>
-        <div class="cut-note">Dashed red line indicates the Top 4 Match Play Cut Line (Head-to-Head Baker Finals)</div>
+        <div class="cut-note" id="boysCutNote">Dashed red line indicates the Top 4 Match Play Cut Line (Head-to-Head Baker Finals)</div>
         <div class="table-wrap">
           <table id="table-boys-standings">
             <thead>
@@ -1699,7 +1743,7 @@
           <span class="sort-hint">Click any column header to sort</span>
         </div>
         <div class="award-summary-grid" id="girlsStandingsCards"></div>
-        <div class="cut-note">Dashed red line indicates the Top 4 Match Play Cut Line (Head-to-Head Baker Finals)</div>
+        <div class="cut-note" id="girlsCutNote">Dashed red line indicates the Top 4 Match Play Cut Line (Head-to-Head Baker Finals)</div>
         <div class="table-wrap">
           <table id="table-girls-standings">
             <thead>
@@ -1747,7 +1791,7 @@
               <tr>
                 <th class="num sortable sort-active" data-sort="rank">Rank<span class="sort-icon">&#9650;</span></th>
                 <th class="sortable" data-sort="name">Bowler<span class="sort-icon">&#8645;</span></th>
-                <th class="sortable" data-sort="teamName">Team<span class="sort-icon">&#8645;</span></th>
+                <th class="sortable" data-sort="teamName">School<span class="sort-icon">&#8645;</span></th>
                 <th class="num sortable" data-sort="g1">Game 1<span class="sort-icon">&#8645;</span></th>
                 <th class="num sortable" data-sort="g2">Game 2<span class="sort-icon">&#8645;</span></th>
                 <th class="num sortable" data-sort="g3">Game 3<span class="sort-icon">&#8645;</span></th>
@@ -1830,7 +1874,7 @@
         teams: [
           { id: "girls-whittemore-prescott", name: "Whittemore-Prescott", lanes: { g1: 12, g2: 16, g3: 14, baker: 12 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
           { id: "girls-standish-sterling", name: "Standish-Sterling", lanes: { g1: 13, g2: 15, g3: 11, baker: 14 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-          { id: "girls-houghton-lake", name: "Houghton Lake", lanes: { g1: 14, g2: 12, g3: 16, baker: 11 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+          { id: "girls-individuals", name: "Individual Bowlers", individualOnly: true, lanes: { g1: 14, g2: 12, g3: 16, baker: 11 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", school: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
           { id: "girls-tawas", name: "Tawas", lanes: { g1: 15, g2: 11, g3: 13, baker: 16 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
           { id: "girls-ogemaw-heights", name: "Ogemaw Heights", lanes: { g1: 16, g2: 14, g3: 12, baker: 15 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } }
         ],
@@ -1846,6 +1890,10 @@
     let lastDataSnapshot = "";
     let cachedBoysStats = null;
     let cachedGirlsStats = null;
+
+    function isIndividualOnlyTeam(team) {
+      return Boolean(team && (team.individualOnly || team.id === "girls-individuals"));
+    }
 
     // School PNG Logo Resolver
     function getSchoolLogoUrl(teamName) {
@@ -1870,10 +1918,12 @@
       return `<span class="team-with-logo"><img src="${logoUrl}" alt="${safeName} logo" class="school-logo" onerror="this.style.display='none'" /><span>${labelHtml}${suffixHtml}</span></span>`;
     }
 
-    function renderBowlerWithSchoolLogo(bowlerName, teamName, fromBoysTeam = false) {
+    function renderBowlerWithSchoolLogo(bowlerName, teamName, fromBoysTeam = false, isIndividualOnly = false) {
       const logoUrl = getSchoolLogoUrl(teamName);
-      const crossNote = fromBoysTeam ? " &bull; Boys Team" : "";
-      const safeLabel = `${escapeHtml(bowlerName)} (${escapeHtml(teamName)}${crossNote})`;
+      let extraTag = "";
+      if (fromBoysTeam) extraTag = " &bull; Boys Team";
+      else if (isIndividualOnly) extraTag = " &bull; Ind. Only";
+      const safeLabel = `${escapeHtml(bowlerName)} (${escapeHtml(teamName)}${extraTag})`;
       if (!logoUrl) return safeLabel;
       return `<span class="team-with-logo"><img src="${logoUrl}" alt="${escapeHtml(teamName)} logo" class="school-logo" onerror="this.style.display='none'" /><span>${safeLabel}</span></span>`;
     }
@@ -1980,14 +2030,28 @@
       });
     }
 
-    // Compute Division Statistics (routes scoreWithGirls boys-roster bowlers to Girls individual awards only)
+    // Compute Division Statistics:
+    // - Excludes individualOnly groups from team standings, box scores, Baker awards, and brackets
+    // - Routes individualOnly bowlers strictly to their division's individual leaderboard under their chosen school
+    // - Routes Boys bowlers with scoreWithGirls=true to Girls individual awards only
     function computeDivisionStats(divKey) {
       const div = DATA[divKey];
       const isBoys = divKey === "boys";
       let highBakerScore = 0;
       let highBakerEntries = [];
 
-      const teamStats = div.teams.map((team, idx) => {
+      const competingRaw = [];
+      const indOnlyTeams = [];
+
+      (div.teams || []).forEach((team, idx) => {
+        if (isIndividualOnlyTeam(team)) {
+          indOnlyTeams.push({ ...team, drawIndex: idx });
+        } else {
+          competingRaw.push({ ...team, drawIndex: idx });
+        }
+      });
+
+      const teamStats = competingRaw.map(team => {
         const bowlers = (team.bowlers || []).slice(0, 8);
         while (bowlers.length < 8) {
           bowlers.push(
@@ -2032,7 +2096,6 @@
         return {
           ...team,
           divKey,
-          drawIndex: idx,
           bowlers,
           hasG1, hasG2, hasG3, hasReg,
           sumG1: hasG1 ? sumG1 : null,
@@ -2073,10 +2136,11 @@
       const individuals = [];
       const movedToGirls = [];
       const fromBoysBowlers = [];
+      const indOnlyBowlers = [];
       const allGameScoresSet = new Set();
       const completeThreeGameSeriesSet = new Set();
 
-      function addIndividualEntry(b, slotIdx, teamName, fromBoysTeam = false) {
+      function addIndividualEntry(b, slotIdx, teamName, { fromBoysTeam = false, isIndividualOnly = false } = {}) {
         const cleanName = (b.name || "").trim();
         const hasScore = isNum(b.g1) || isNum(b.g2) || isNum(b.g3);
         if (!cleanName && !hasScore) return;
@@ -2101,6 +2165,7 @@
           name: cleanName || `Bowler #${slotIdx + 1}`,
           teamName,
           fromBoysTeam,
+          isIndividualOnly,
           g1, g2, g3,
           hasScore,
           hasAllThree,
@@ -2110,11 +2175,11 @@
           rawHigh: highGameVal
         };
         individuals.push(entry);
-        if (fromBoysTeam) {
-          fromBoysBowlers.push(entry);
-        }
+        if (fromBoysTeam) fromBoysBowlers.push(entry);
+        if (isIndividualOnly) indOnlyBowlers.push(entry);
       }
 
+      // 1) Competing teams in this division
       teamStats.forEach(team => {
         team.bowlers.forEach((b, slotIdx) => {
           if (isBoys && Boolean(b.scoreWithGirls)) {
@@ -2128,16 +2193,25 @@
             }
             return;
           }
-          addIndividualEntry(b, slotIdx, team.name, false);
+          addIndividualEntry(b, slotIdx, team.name);
         });
       });
 
-      // Pull Boys-roster bowlers flagged with scoreWithGirls into Girls individual awards only
+      // 2) Individual-only bowler groups in this division (uses each bowler's chosen school)
+      indOnlyTeams.forEach(group => {
+        (group.bowlers || []).slice(0, 8).forEach((b, slotIdx) => {
+          const schoolName = String(b.school || "").trim() || "Individual";
+          addIndividualEntry(b, slotIdx, schoolName, { isIndividualOnly: true });
+        });
+      });
+
+      // 3) Pull Boys-roster bowlers flagged with scoreWithGirls into Girls individual awards only
       if (divKey === "girls" && DATA.boys && Array.isArray(DATA.boys.teams)) {
         DATA.boys.teams.forEach(boysTeam => {
+          if (isIndividualOnlyTeam(boysTeam)) return;
           (boysTeam.bowlers || []).slice(0, 8).forEach((b, slotIdx) => {
             if (Boolean(b.scoreWithGirls)) {
-              addIndividualEntry(b, slotIdx, boysTeam.name, true);
+              addIndividualEntry(b, slotIdx, boysTeam.name, { fromBoysTeam: true });
             }
           });
         });
@@ -2165,6 +2239,7 @@
       return {
         divKey,
         teamStats,
+        indOnlyTeams,
         rankedTeams,
         bakerRankedTeams,
         highBakerScore,
@@ -2172,6 +2247,7 @@
         individuals: rankedIndividuals,
         movedToGirls,
         fromBoysBowlers,
+        indOnlyBowlers,
         firstHighGame,
         secondHighGame,
         firstHighSeries,
@@ -2194,26 +2270,33 @@
 
     function renderRotationTable(divKey, stateKey, tableId, bodyId) {
       const div = DATA[divKey];
-      const rows = div.teams.map((t, idx) => ({
-        drawIndex: idx,
-        name: t.name,
-        g1: t.lanes?.g1 ?? null,
-        g2: t.lanes?.g2 ?? null,
-        g3: t.lanes?.g3 ?? null,
-        baker: t.lanes?.baker ?? null
-      }));
+      const rows = (div.teams || []).map((t, idx) => {
+        const isIndOnly = isIndividualOnlyTeam(t);
+        return {
+          drawIndex: idx,
+          name: t.name,
+          isIndOnly,
+          g1: t.lanes?.g1 ?? null,
+          g2: t.lanes?.g2 ?? null,
+          g3: t.lanes?.g3 ?? null,
+          baker: isIndOnly ? null : (t.lanes?.baker ?? null)
+        };
+      });
 
       const sorted = sortRows(rows, SORT_STATES[stateKey], ["name"]);
       const body = document.getElementById(bodyId);
-      body.innerHTML = sorted.map(r => `
-        <tr>
-          <td>${renderTeamWithLogo(r.name, true)}</td>
-          <td class="num">${r.g1 ? "Lane " + r.g1 : "&mdash;"}</td>
-          <td class="num">${r.g2 ? "Lane " + r.g2 : "&mdash;"}</td>
-          <td class="num">${r.g3 ? "Lane " + r.g3 : "&mdash;"}</td>
-          <td class="num">${r.baker ? "Lane " + r.baker : "&mdash;"}</td>
-        </tr>
-      `).join("");
+      body.innerHTML = sorted.map(r => {
+        const indTag = r.isIndOnly ? `<span class="ind-only-badge">Ind. Only</span>` : "";
+        return `
+          <tr>
+            <td>${r.isIndOnly ? `<strong>${escapeHtml(r.name)}</strong>${indTag}` : renderTeamWithLogo(r.name, true)}</td>
+            <td class="num">${r.g1 ? "Lane " + r.g1 : "&mdash;"}</td>
+            <td class="num">${r.g2 ? "Lane " + r.g2 : "&mdash;"}</td>
+            <td class="num">${r.g3 ? "Lane " + r.g3 : "&mdash;"}</td>
+            <td class="num">${r.baker ? "Lane " + r.baker : "&mdash;"}</td>
+          </tr>
+        `;
+      }).join("");
 
       updateSortHeaderUI(document.getElementById(tableId), SORT_STATES[stateKey]);
     }
@@ -2223,15 +2306,55 @@
       const isBoys = divKey === "boys";
       const rosterGrid = document.getElementById(rosterGridId);
 
-      rosterGrid.innerHTML = div.teams.map(t => {
+      rosterGrid.innerHTML = (div.teams || []).map(t => {
+        const isIndOnly = isIndividualOnlyTeam(t);
         const slots = (t.bowlers || []).slice(0, 8);
         while (slots.length < 8) {
           slots.push(
             isBoys
               ? { name: "", g1: null, g2: null, g3: null, scoreWithGirls: false }
-              : { name: "", g1: null, g2: null, g3: null }
+              : (isIndOnly
+                  ? { name: "", school: "", g1: null, g2: null, g3: null }
+                  : { name: "", g1: null, g2: null, g3: null })
           );
         }
+
+        if (isIndOnly) {
+          const activeBowlers = slots.filter(s =>
+            (s.name || "").trim() !== "" || isNum(s.g1) || isNum(s.g2) || isNum(s.g3)
+          );
+          const laneBadge = (t.lanes && t.lanes.g1)
+            ? `Lanes ${t.lanes.g1}/${t.lanes.g2}/${t.lanes.g3} (Reg Games Only)`
+            : "Regular Games Only";
+          return `
+            <div class="roster-card ind-only-roster">
+              <h4>
+                <span><strong>${escapeHtml(t.name)}</strong> <span class="ind-only-badge">Ind. Only</span></span>
+                <span style="font-size:0.74rem; color:var(--holiday-red-dark); font-weight:700;">${activeBowlers.length} Bowler${activeBowlers.length === 1 ? "" : "s"}</span>
+              </h4>
+              <div style="font-size:0.78rem; color:var(--slate); margin-bottom:8px; font-weight:600;">${laneBadge}</div>
+              <ul class="roster-slots">
+                ${activeBowlers.length > 0
+                  ? activeBowlers.map((b, i) => {
+                      const nm = (b.name || "").trim() || `Bowler #${i + 1}`;
+                      const school = String(b.school || "").trim() || "Individual";
+                      return `
+                        <li>
+                          <span class="slot-num">${i + 1}</span>
+                          <span>
+                            <strong>${escapeHtml(nm)}</strong>
+                            <span class="roster-school-sub">&mdash; ${renderTeamWithLogo(school, false)}</span>
+                          </span>
+                        </li>
+                      `;
+                    }).join("")
+                  : `<li><span class="slot-empty">No individual-only bowlers assigned yet</span></li>`
+                }
+              </ul>
+            </div>
+          `;
+        }
+
         const filledCount = slots.filter(s => (s.name || "").trim() !== "").length;
         const laneBadge = t.lanes
           ? `Lanes ${t.lanes.g1}/${t.lanes.g2}/${t.lanes.g3} &bull; Bkr ${t.lanes.baker}`
@@ -2262,7 +2385,7 @@
       }).join("");
     }
 
-    function renderStandings(stats, stateKey, tableId, cardsId, bodyId) {
+    function renderStandings(stats, stateKey, tableId, cardsId, bodyId, cutNoteId = null) {
       const cardsEl = document.getElementById(cardsId);
       const bodyEl = document.getElementById(bodyId);
       const leader = stats.rankedTeams[0];
@@ -2287,6 +2410,19 @@
           </div>
         </div>
       `;
+
+      if (cutNoteId) {
+        const cutNoteEl = document.getElementById(cutNoteId);
+        if (cutNoteEl) {
+          if (stats.rankedTeams.length <= 4) {
+            cutNoteEl.classList.add("all-advance");
+            cutNoteEl.textContent = `All ${stats.rankedTeams.length} competing teams advance to Head-to-Head Baker Finals (Seeded #1–#${stats.rankedTeams.length})`;
+          } else {
+            cutNoteEl.classList.remove("all-advance");
+            cutNoteEl.textContent = "Dashed red line indicates the Top 4 Match Play Cut Line (Head-to-Head Baker Finals)";
+          }
+        }
+      }
 
       const sortState = SORT_STATES[stateKey];
       const sortedTeams = sortRows(stats.rankedTeams, sortState, ["name"]);
@@ -2445,10 +2581,10 @@
       const runnerUpBowlers = [];
       stats.individuals.forEach(ind => {
         if (ind.hasAllThree && stats.firstHighSeries !== null && ind.series === stats.firstHighSeries) {
-          champBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName, ind.fromBoysTeam));
+          champBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName, ind.fromBoysTeam, ind.isIndividualOnly));
         }
         if (ind.hasAllThree && stats.secondHighSeries !== null && ind.series === stats.secondHighSeries) {
-          runnerUpBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName, ind.fromBoysTeam));
+          runnerUpBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName, ind.fromBoysTeam, ind.isIndividualOnly));
         }
       });
 
@@ -2457,10 +2593,10 @@
       const secondGameBowlers = [];
       stats.individuals.forEach(ind => {
         if (stats.firstHighGame && [ind.g1, ind.g2, ind.g3].includes(stats.firstHighGame)) {
-          firstGameBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName, ind.fromBoysTeam));
+          firstGameBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName, ind.fromBoysTeam, ind.isIndividualOnly));
         }
         if (stats.secondHighGame && [ind.g1, ind.g2, ind.g3].includes(stats.secondHighGame)) {
-          secondGameBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName, ind.fromBoysTeam));
+          secondGameBowlers.push(renderBowlerWithSchoolLogo(ind.name, ind.teamName, ind.fromBoysTeam, ind.isIndividualOnly));
         }
       });
 
@@ -2506,22 +2642,33 @@
         </div>
       `;
 
-      // Dynamic note when any Boys-roster bowler is routed to Girls individual awards
+      // Dynamic notes for cross-division and individual-only bowlers
       if (noteId) {
         const noteEl = document.getElementById(noteId);
         if (noteEl) {
+          const notes = [];
           if (stats.divKey === "boys" && stats.movedToGirls.length > 0) {
             const namesHtml = stats.movedToGirls
               .map(e => `<strong>${escapeHtml(e.name)}</strong> (${escapeHtml(e.teamName)})`)
               .join(", ");
-            noteEl.style.display = "block";
-            noteEl.innerHTML = `<strong>Scored with Girls Individual Awards:</strong> ${namesHtml} &mdash; scores still count toward their Boys team totals and box scores, while their individual games and series compete in the Girls Division.`;
-          } else if (stats.divKey === "girls" && stats.fromBoysBowlers.length > 0) {
+            notes.push(`<strong>Scored with Girls Individual Awards:</strong> ${namesHtml} &mdash; scores still count toward their Boys team totals and box scores, while their individual games and series compete in the Girls Division.`);
+          }
+          if (stats.divKey === "girls" && stats.fromBoysBowlers.length > 0) {
             const namesHtml = stats.fromBoysBowlers
               .map(e => `<strong>${escapeHtml(e.name)}</strong> (${escapeHtml(e.teamName)})`)
               .join(", ");
+            notes.push(`<strong>Boys Roster Bowlers (Individual Awards Only):</strong> ${namesHtml} &mdash; scores remain on their Boys team totals and box scores, and are ranked here strictly for Girls individual awards.`);
+          }
+          if (stats.indOnlyBowlers.length > 0) {
+            const namesHtml = stats.indOnlyBowlers
+              .map(e => `<strong>${escapeHtml(e.name)}</strong> (${escapeHtml(e.teamName)})`)
+              .join(", ");
+            notes.push(`<strong>Individual-Only Bowlers:</strong> ${namesHtml} &mdash; competing strictly for individual awards (not scored with any team).`);
+          }
+
+          if (notes.length > 0) {
             noteEl.style.display = "block";
-            noteEl.innerHTML = `<strong>Includes Boys Roster Bowlers (Individual Awards Only):</strong> ${namesHtml} &mdash; these scores remain on their Boys team totals and box scores, and are counted here strictly for Girls individual awards.`;
+            noteEl.innerHTML = notes.join("<br />");
           } else {
             noteEl.style.display = "none";
             noteEl.innerHTML = "";
@@ -2597,9 +2744,12 @@
           nameBadgesHtml += `<span class="medal-badge">All-Tournament #${ind.rank}</span>`;
         }
 
-        const crossBadge = ind.fromBoysTeam
-          ? ` <span class="girls-ind-badge" title="Member of Boys team; scored here for individual awards only">Boys Team</span>`
-          : "";
+        let schoolTag = "";
+        if (ind.fromBoysTeam) {
+          schoolTag = ` <span class="girls-ind-badge" title="Member of Boys team; scored here for individual awards only">Boys Team</span>`;
+        } else if (ind.isIndividualOnly) {
+          schoolTag = ` <span class="ind-only-badge" title="Competing for individual awards only (not scored with team)">Ind. Only</span>`;
+        }
 
         return `
           <tr class="${rowClass}">
@@ -2610,7 +2760,7 @@
               <strong>${escapeHtml(ind.name)}</strong>
               ${nameBadgesHtml}
             </td>
-            <td>${renderTeamWithLogo(ind.teamName, false, crossBadge)}</td>
+            <td>${renderTeamWithLogo(ind.teamName, false, schoolTag)}</td>
             ${renderGameCell(ind.g1)}
             ${renderGameCell(ind.g2)}
             ${renderGameCell(ind.g3)}
@@ -2882,12 +3032,12 @@
       renderRosters("boys", "boysRosterGrid");
       renderRosters("girls", "girlsRosterGrid");
 
-      renderStandings(cachedBoysStats, "boysStandings", "table-boys-standings", "boysStandingsCards", "boysStandingsBody");
+      renderStandings(cachedBoysStats, "boysStandings", "table-boys-standings", "boysStandingsCards", "boysStandingsBody", "boysCutNote");
       renderBoxScores(cachedBoysStats, "boysBoxGrid");
       renderIndividualLeaderboard(cachedBoysStats, "boysInd", "table-boys-ind", "boysIndCards", "boysIndBody", "boysMovedNote");
       renderBakerHighTable(cachedBoysStats, "boysBakerHigh", "table-boys-baker-high", "boysBakerHighBody");
 
-      renderStandings(cachedGirlsStats, "girlsStandings", "table-girls-standings", "girlsStandingsCards", "girlsStandingsBody");
+      renderStandings(cachedGirlsStats, "girlsStandings", "table-girls-standings", "girlsStandingsCards", "girlsStandingsBody", "girlsCutNote");
       renderBoxScores(cachedGirlsStats, "girlsBoxGrid");
       renderIndividualLeaderboard(cachedGirlsStats, "girlsInd", "table-girls-ind", "girlsIndCards", "girlsIndBody", "girlsCrossNote");
       renderBakerHighTable(cachedGirlsStats, "girlsBakerHigh", "table-girls-baker-high", "girlsBakerHighBody");
@@ -2959,10 +3109,10 @@
         renderRotationTable("girls", "girlsRot", "table-girls-rot", "girlsRotationBody")
       );
       bindSortableTable("table-boys-standings", "boysStandings", ["name"], () =>
-        renderStandings(cachedBoysStats, "boysStandings", "table-boys-standings", "boysStandingsCards", "boysStandingsBody")
+        renderStandings(cachedBoysStats, "boysStandings", "table-boys-standings", "boysStandingsCards", "boysStandingsBody", "boysCutNote")
       );
       bindSortableTable("table-girls-standings", "girlsStandings", ["name"], () =>
-        renderStandings(cachedGirlsStats, "girlsStandings", "table-girls-standings", "girlsStandingsCards", "girlsStandingsBody")
+        renderStandings(cachedGirlsStats, "girlsStandings", "table-girls-standings", "girlsStandingsCards", "girlsStandingsBody", "girlsCutNote")
       );
       bindSortableTable("table-boys-ind", "boysInd", ["name", "teamName"], () =>
         renderIndividualLeaderboard(cachedBoysStats, "boysInd", "table-boys-ind", "boysIndCards", "boysIndBody", "boysMovedNote")
