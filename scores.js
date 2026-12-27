@@ -1,8 +1,8 @@
 // Bobcat Holiday Classic — Tournament Data File
-// Generated via Admin.html on Dec 27, 2026, 12:27 PM
+// Generated via Admin.html on Dec 27, 2026, 12:30 PM
 
 window.TOURNAMENT_DATA = {
-  "lastUpdated": "Dec 27, 2026, 12:27 PM",
+  "lastUpdated": "Dec 27, 2026, 12:30 PM",
   "boys": {
     "teams": [
       {
@@ -682,31 +682,31 @@ window.TOURNAMENT_DATA = {
             "name": "Olivia Collier",
             "g1": 79,
             "g2": 84,
-            "g3": null
+            "g3": 69
           },
           {
             "name": "Arianna Sena",
             "g1": 67,
             "g2": 136,
-            "g3": null
+            "g3": 95
           },
           {
             "name": "Cali Keegs",
             "g1": 93,
             "g2": 79,
-            "g3": null
+            "g3": 90
           },
           {
             "name": "Asher Wise",
             "g1": 78,
             "g2": 62,
-            "g3": null
+            "g3": 108
           },
           {
             "name": "Addie Abbott",
             "g1": 100,
             "g2": 90,
-            "g3": null
+            "g3": 104
           },
           {
             "name": "",
@@ -746,13 +746,13 @@ window.TOURNAMENT_DATA = {
             "name": "Hailey Laier",
             "g1": 70,
             "g2": 104,
-            "g3": null
+            "g3": 119
           },
           {
             "name": "Akadia Burgher",
             "g1": 112,
             "g2": 112,
-            "g3": null
+            "g3": 130
           },
           {
             "name": "Kaitlyn Medford",
@@ -764,19 +764,19 @@ window.TOURNAMENT_DATA = {
             "name": "Autumn While",
             "g1": 205,
             "g2": null,
-            "g3": null
+            "g3": 148
           },
           {
             "name": "Alexis Frye",
             "g1": 93,
             "g2": 99,
-            "g3": null
+            "g3": 108
           },
           {
             "name": "Marley Wakeman",
             "g1": null,
             "g2": 113,
-            "g3": null
+            "g3": 115
           },
           {
             "name": "",
