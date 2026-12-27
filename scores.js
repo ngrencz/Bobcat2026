@@ -1,8 +1,8 @@
 // Bobcat Holiday Classic — Tournament Data File
-// Generated via Admin.html on Dec 27, 2026, 1:29 PM
+// Generated via Admin.html on Dec 27, 2026, 2:05 PM
 
 window.TOURNAMENT_DATA = {
-  "lastUpdated": "Dec 27, 2026, 1:29 PM",
+  "lastUpdated": "Dec 27, 2026, 2:05 PM",
   "boys": {
     "teams": [
       {
@@ -456,10 +456,10 @@ window.TOURNAMENT_DATA = {
         "tb_b": null
       },
       "final": {
-        "g1_a": null,
+        "g1_a": 137,
         "g2_a": null,
         "tb_a": null,
-        "g1_b": null,
+        "g1_b": 154,
         "g2_b": null,
         "tb_b": null
       }
@@ -815,11 +815,11 @@ window.TOURNAMENT_DATA = {
         "tb_b": null
       },
       "final": {
-        "g1_a": null,
-        "g2_a": null,
+        "g1_a": 130,
+        "g2_a": 116,
         "tb_a": null,
-        "g1_b": null,
-        "g2_b": null,
+        "g1_b": 136,
+        "g2_b": 111,
         "tb_b": null
       }
     }
