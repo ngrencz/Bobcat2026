@@ -19,49 +19,57 @@ window.TOURNAMENT_DATA = {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           }
         ],
         "baker": {
@@ -83,49 +91,57 @@ window.TOURNAMENT_DATA = {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           }
         ],
         "baker": {
@@ -147,49 +163,57 @@ window.TOURNAMENT_DATA = {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           }
         ],
         "baker": {
@@ -211,49 +235,57 @@ window.TOURNAMENT_DATA = {
             "name": "Ti Warren",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "Trenten Powell",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "Jacob Niecamp",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "Matthew Smith",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "Chris Dilts",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           }
         ],
         "baker": {
@@ -275,49 +307,57 @@ window.TOURNAMENT_DATA = {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           }
         ],
         "baker": {
@@ -339,49 +379,57 @@ window.TOURNAMENT_DATA = {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           },
           {
             "name": "",
             "g1": null,
             "g2": null,
-            "g3": null
+            "g3": null,
+            "scoreWithGirls": false
           }
         ],
         "baker": {
