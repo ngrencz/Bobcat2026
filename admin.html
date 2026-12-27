@@ -17,6 +17,7 @@
       --bg: #F0F5F2;
       --white: #FFFFFF;
       --red: #C81E32;
+      --red-dark: #881322;
       --red-light: #FDF0F2;
       --gold: #D4AF37;
     }
@@ -31,7 +32,7 @@
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
@@ -168,6 +169,10 @@
       box-shadow: 0 3px 10px rgba(0,0,0,0.05);
     }
 
+    .team-card.ind-only-card {
+      border-color: var(--red-dark);
+    }
+
     .team-card-head {
       background: var(--kelly-dark);
       color: var(--white);
@@ -177,6 +182,10 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+    }
+
+    .team-card.ind-only-card .team-card-head {
+      background: linear-gradient(90deg, var(--red-dark) 0%, var(--black) 100%);
     }
 
     .team-head-left {
@@ -218,6 +227,8 @@
     }
 
     .girls-count-tag {
+      display: inline-flex;
+      align-items: center;
       background: var(--red);
       color: var(--white);
       padding: 3px 9px;
@@ -235,6 +246,17 @@
       font-size: 0.84rem;
       font-weight: 800;
       white-space: nowrap;
+    }
+
+    .ind-only-pill {
+      background: var(--red);
+      color: var(--white);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     .table-scroll {
@@ -288,15 +310,34 @@
 
     input[type="text"].bowler-input {
       width: 100%;
-      min-width: 130px;
+      min-width: 120px;
       padding: 6px 8px;
       border: 1px solid var(--border);
       border-radius: 6px;
       font-size: 0.88rem;
     }
 
+    select.school-select {
+      width: 100%;
+      min-width: 145px;
+      padding: 6px 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--white);
+      color: var(--black);
+      cursor: pointer;
+    }
+
+    select.school-select.school-unset {
+      border-color: #FCA5A5;
+      background: #FFF5F5;
+      color: #991B1B;
+    }
+
     input[type="number"].score-input {
-      width: 62px;
+      width: 60px;
       padding: 6px 4px;
       text-align: center;
       border: 1px solid var(--border);
@@ -305,7 +346,7 @@
       font-weight: 700;
     }
 
-    input:focus {
+    input:focus, select:focus {
       outline: 2px solid var(--kelly);
       border-color: var(--kelly);
       background: var(--kelly-light);
@@ -331,6 +372,14 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+    }
+
+    .ind-only-footer {
+      background: var(--red-light);
+      padding: 10px 14px;
+      border-top: 1px solid #F5C2C7;
+      font-size: 0.82rem;
+      color: var(--charcoal);
     }
 
     .bracket-admin-card {
@@ -416,6 +465,9 @@
 
     <!-- GIRLS PANEL -->
     <section id="panel-girls" class="panel">
+      <div class="girls-ind-note">
+        <strong>Individual Bowlers Card:</strong> Use the <strong>Individual Bowlers</strong> card (crimson header) for girls competing strictly for individual awards. Select each bowler's school from the dropdown—their scores are excluded from all team standings, Baker awards, and the Finals Bracket.
+      </div>
       <div class="team-grid" id="girlsAdminGrid"></div>
       <div style="margin-top:16px;">
         <button class="btn btn-secondary" onclick="addTeam('girls')">+ Add Another Girls Team</button>
@@ -440,6 +492,15 @@
   <script>
     const STORAGE_KEY = "bobcat_holiday_classic_2026_draft";
 
+    const DEFAULT_SCHOOLS = [
+      "Frankenmuth",
+      "Houghton Lake",
+      "Ogemaw Heights",
+      "Standish-Sterling",
+      "Tawas",
+      "Whittemore-Prescott"
+    ];
+
     function createBlankState() {
       return {
         lastUpdated: "",
@@ -462,7 +523,7 @@
           teams: [
             { id: "girls-whittemore-prescott", name: "Whittemore-Prescott", lanes: { g1: 12, g2: 16, g3: 14, baker: 12 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
             { id: "girls-standish-sterling", name: "Standish-Sterling", lanes: { g1: 13, g2: 15, g3: 11, baker: 14 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
-            { id: "girls-houghton-lake", name: "Houghton Lake", lanes: { g1: 14, g2: 12, g3: 16, baker: 11 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
+            { id: "girls-individuals", name: "Individual Bowlers", individualOnly: true, lanes: { g1: 14, g2: 12, g3: 16, baker: 11 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", school: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
             { id: "girls-tawas", name: "Tawas", lanes: { g1: 15, g2: 11, g3: 13, baker: 16 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } },
             { id: "girls-ogemaw-heights", name: "Ogemaw Heights", lanes: { g1: 16, g2: 14, g3: 12, baker: 15 }, bowlers: Array.from({ length: 8 }, () => ({ name: "", g1: null, g2: null, g3: null })), baker: { g1: null, g2: null } }
           ],
@@ -487,12 +548,41 @@
         });
       });
       (data.girls.teams || []).forEach(team => {
+        const isIndOnly = Boolean(team.individualOnly) || team.id === "girls-individuals";
+        if (isIndOnly) team.individualOnly = true;
         if (!Array.isArray(team.bowlers)) team.bowlers = [];
         while (team.bowlers.length < 8) {
-          team.bowlers.push({ name: "", g1: null, g2: null, g3: null });
+          team.bowlers.push(
+            isIndOnly
+              ? { name: "", school: "", g1: null, g2: null, g3: null }
+              : { name: "", g1: null, g2: null, g3: null }
+          );
+        }
+        if (isIndOnly) {
+          team.bowlers.forEach(b => {
+            if (typeof b.school !== "string") b.school = "";
+          });
         }
       });
       return data;
+    }
+
+    function getSchoolOptions(currentSchool = "") {
+      const set = new Set(DEFAULT_SCHOOLS);
+      ["boys", "girls"].forEach(divKey => {
+        (state[divKey]?.teams || []).forEach(t => {
+          if (t.individualOnly) return;
+          const clean = String(t.name || "").trim();
+          if (!clean) return;
+          // Avoid adding numbered B-team suffix like "Ogemaw Heights 2" when base school exists
+          const baseName = clean.replace(/\s+\d+$/, "").trim();
+          if (baseName && set.has(baseName)) return;
+          set.add(clean);
+        });
+      });
+      const trimmedCurrent = String(currentSchool || "").trim();
+      if (trimmedCurrent) set.add(trimmedCurrent);
+      return Array.from(set).sort((a, b) => a.localeCompare(b));
     }
 
     // School PNG Logo Resolver (matches index.html)
@@ -567,28 +657,51 @@
       return { g1, g2, g3, reg, baker, grand: reg + baker };
     }
 
+    function countActiveBowlers(team) {
+      return (team.bowlers || []).filter(b =>
+        (b.name || "").trim() !== "" || isNum(b.g1) || isNum(b.g2) || isNum(b.g3)
+      ).length;
+    }
+
+    function renderSchoolSelectOptionsHtml(selectedSchool) {
+      const options = getSchoolOptions(selectedSchool);
+      const selected = String(selectedSchool || "").trim();
+      return [
+        `<option value="">— Select School —</option>`,
+        ...options.map(school =>
+          `<option value="${escapeHtml(school)}" ${school === selected ? "selected" : ""}>${escapeHtml(school)}</option>`
+        )
+      ].join("");
+    }
+
     function renderDivisionAdmin(divKey, containerId) {
       const container = document.getElementById(containerId);
       const teams = state[divKey].teams;
       const isBoys = divKey === "boys";
 
       container.innerHTML = teams.map((team, tIdx) => {
+        const isIndOnly = Boolean(team.individualOnly);
         while (team.bowlers.length < 8) {
           team.bowlers.push(
             isBoys
               ? { name: "", g1: null, g2: null, g3: null, scoreWithGirls: false }
-              : { name: "", g1: null, g2: null, g3: null }
+              : (isIndOnly
+                  ? { name: "", school: "", g1: null, g2: null, g3: null }
+                  : { name: "", g1: null, g2: null, g3: null })
           );
         }
         const tot = calcTeamTotals(team);
-        const logoUrl = getSchoolLogoUrl(team.name);
+        const logoUrl = isIndOnly ? null : getSchoolLogoUrl(team.name);
         const lanesText = (team.lanes && team.lanes.g1)
-          ? `G1 #${team.lanes.g1} &bull; G2 #${team.lanes.g2} &bull; G3 #${team.lanes.g3} &bull; Bkr #${team.lanes.baker}`
+          ? (isIndOnly
+              ? `G1 #${team.lanes.g1} &bull; G2 #${team.lanes.g2} &bull; G3 #${team.lanes.g3}`
+              : `G1 #${team.lanes.g1} &bull; G2 #${team.lanes.g2} &bull; G3 #${team.lanes.g3} &bull; Bkr #${team.lanes.baker}`)
           : "Lanes TBD";
         const girlsIndCount = isBoys ? team.bowlers.filter(b => b.scoreWithGirls).length : 0;
+        const activeCount = isIndOnly ? countActiveBowlers(team) : 0;
 
         return `
-          <div class="team-card" id="card-${divKey}-${tIdx}">
+          <div class="team-card ${isIndOnly ? "ind-only-card" : ""}" id="card-${divKey}-${tIdx}">
             <div class="team-card-head">
               <div class="team-head-left">
                 <img
@@ -609,15 +722,19 @@
                 <span class="lane-mini-tag">${lanesText}</span>
                 ${isBoys ? `<span class="girls-count-tag" id="girls-count-${divKey}-${tIdx}" style="${girlsIndCount > 0 ? "" : "display:none;"}">${girlsIndCount} &rarr; Girls Ind.</span>` : ""}
               </div>
-              <span class="team-grand-pill" id="grand-${divKey}-${tIdx}">Grand Total: ${tot.grand}</span>
+              ${isIndOnly
+                ? `<span class="ind-only-pill" id="ind-count-${divKey}-${tIdx}">Individual Only &bull; ${activeCount} Bowler${activeCount === 1 ? "" : "s"}</span>`
+                : `<span class="team-grand-pill" id="grand-${divKey}-${tIdx}">Grand Total: ${tot.grand}</span>`
+              }
             </div>
             <div class="table-scroll">
               <table>
                 <thead>
                   <tr>
                     <th class="num">#</th>
-                    <th>Bowler Name (8-Slot Roster)</th>
+                    <th>${isIndOnly ? "Bowler Name" : "Bowler Name (8-Slot Roster)"}</th>
                     ${isBoys ? `<th class="girls-ind-th" title="Score with Girls Division for individual medal awards only (scores still count for this boys team)">Girls<br />Ind.</th>` : ""}
+                    ${isIndOnly ? `<th>School</th>` : ""}
                     <th class="num">Game 1</th>
                     <th class="num">Game 2</th>
                     <th class="num">Game 3</th>
@@ -630,6 +747,9 @@
                     const hasAny = isNum(b.g1) || isNum(b.g2) || isNum(b.g3);
                     const checked = isBoys && Boolean(b.scoreWithGirls);
                     const bowlerLabel = (b.name || "").trim() || ("Bowler " + (bIdx + 1));
+                    const hasNameOrScore = (b.name || "").trim() !== "" || hasAny;
+                    const schoolVal = String(b.school || "").trim();
+                    const needsSchoolHighlight = isIndOnly && hasNameOrScore && !schoolVal;
                     return `
                       <tr id="row-${divKey}-${tIdx}-${bIdx}" class="${checked ? "scored-with-girls" : ""}">
                         <td class="num"><strong>${bIdx + 1}</strong></td>
@@ -654,6 +774,18 @@
                           />
                         </td>
                         ` : ""}
+                        ${isIndOnly ? `
+                        <td>
+                          <select
+                            id="school-${divKey}-${tIdx}-${bIdx}"
+                            class="school-select ${needsSchoolHighlight ? "school-unset" : ""}"
+                            onchange="updateBowlerSchool('${divKey}', ${tIdx}, ${bIdx}, this.value)"
+                            aria-label="School for ${escapeHtml(bowlerLabel)}"
+                          >
+                            ${renderSchoolSelectOptionsHtml(schoolVal)}
+                          </select>
+                        </td>
+                        ` : ""}
                         <td class="num">
                           <input type="number" min="0" max="300" class="score-input" value="${b.g1 ?? ""}"
                             oninput="updateBowlerScore('${divKey}', ${tIdx}, ${bIdx}, 'g1', this.value)" />
@@ -670,6 +802,7 @@
                       </tr>
                     `;
                   }).join("")}
+                  ${!isIndOnly ? `
                   <tr class="totals-row">
                     <td colspan="${isBoys ? 3 : 2}">Team Regular Game Totals</td>
                     <td class="num" id="tg1-${divKey}-${tIdx}">${tot.g1}</td>
@@ -677,9 +810,15 @@
                     <td class="num" id="tg3-${divKey}-${tIdx}">${tot.g3}</td>
                     <td class="num" id="treg-${divKey}-${tIdx}">${tot.reg}</td>
                   </tr>
+                  ` : ""}
                 </tbody>
               </table>
             </div>
+            ${isIndOnly ? `
+            <div class="ind-only-footer">
+              <strong>Individual Awards Only:</strong> Scores entered here appear exclusively on the Girls individual leaderboard under each bowler's selected school and do not count toward any team standings, Baker awards, or bracket seeding.
+            </div>
+            ` : `
             <div class="baker-box">
               <strong>Baker Games (G4 &amp; G5):</strong>
               <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
@@ -694,16 +833,51 @@
                 <span id="tbkr-${divKey}-${tIdx}" style="font-weight:800; color:var(--kelly-dark);">Baker Total: ${tot.baker}</span>
               </div>
             </div>
+            `}
           </div>
         `;
       }).join("");
     }
 
+    function refreshAllSchoolDropdowns() {
+      ["boys", "girls"].forEach(divKey => {
+        (state[divKey]?.teams || []).forEach((team, tIdx) => {
+          if (!team.individualOnly) return;
+          team.bowlers.forEach((b, bIdx) => {
+            const sel = document.getElementById(`school-${divKey}-${tIdx}-${bIdx}`);
+            if (sel) {
+              sel.innerHTML = renderSchoolSelectOptionsHtml(b.school || "");
+            }
+          });
+        });
+      });
+    }
+
+    function updateIndOnlyIndicators(divKey, tIdx, bIdx) {
+      const team = state[divKey].teams[tIdx];
+      if (!team.individualOnly) return;
+
+      const pill = document.getElementById(`ind-count-${divKey}-${tIdx}`);
+      if (pill) {
+        const cnt = countActiveBowlers(team);
+        pill.innerHTML = `Individual Only &bull; ${cnt} Bowler${cnt === 1 ? "" : "s"}`;
+      }
+
+      const b = team.bowlers[bIdx];
+      const sel = document.getElementById(`school-${divKey}-${tIdx}-${bIdx}`);
+      if (sel && b) {
+        const hasAny = (b.name || "").trim() !== "" || isNum(b.g1) || isNum(b.g2) || isNum(b.g3);
+        const schoolSet = String(b.school || "").trim() !== "";
+        sel.classList.toggle("school-unset", hasAny && !schoolSet);
+      }
+    }
+
     function updateTeamName(divKey, tIdx, val) {
-      state[divKey].teams[tIdx].name = val;
+      const team = state[divKey].teams[tIdx];
+      team.name = val;
       const logoEl = document.getElementById(`logo-${divKey}-${tIdx}`);
       if (logoEl) {
-        const url = getSchoolLogoUrl(val);
+        const url = team.individualOnly ? null : getSchoolLogoUrl(val);
         if (url) {
           logoEl.src = url;
           logoEl.style.display = "inline-block";
@@ -712,12 +886,23 @@
         }
       }
       saveDraft();
+      refreshAllSchoolDropdowns();
       renderBracketsAdmin();
     }
 
     function updateBowlerName(divKey, tIdx, bIdx, val) {
       state[divKey].teams[tIdx].bowlers[bIdx].name = val;
+      updateIndOnlyIndicators(divKey, tIdx, bIdx);
       saveDraft();
+    }
+
+    function updateBowlerSchool(divKey, tIdx, bIdx, val) {
+      state[divKey].teams[tIdx].bowlers[bIdx].school = val;
+      updateIndOnlyIndicators(divKey, tIdx, bIdx);
+      saveDraft();
+      if (val) {
+        showToast(`School set to ${val}.`);
+      }
     }
 
     function updateBowlerGirlsAward(divKey, tIdx, bIdx, isChecked) {
@@ -746,17 +931,27 @@
       const b = team.bowlers[bIdx];
       const hasAny = isNum(b.g1) || isNum(b.g2) || isNum(b.g3);
       const ser = (isNum(b.g1) ? Number(b.g1) : 0) + (isNum(b.g2) ? Number(b.g2) : 0) + (isNum(b.g3) ? Number(b.g3) : 0);
-      document.getElementById(`ser-${divKey}-${tIdx}-${bIdx}`).innerHTML = `<strong>${hasAny ? ser : "—"}</strong>`;
+      const serEl = document.getElementById(`ser-${divKey}-${tIdx}-${bIdx}`);
+      if (serEl) serEl.innerHTML = `<strong>${hasAny ? ser : "—"}</strong>`;
 
-      const tot = calcTeamTotals(team);
-      document.getElementById(`tg1-${divKey}-${tIdx}`).textContent = tot.g1;
-      document.getElementById(`tg2-${divKey}-${tIdx}`).textContent = tot.g2;
-      document.getElementById(`tg3-${divKey}-${tIdx}`).textContent = tot.g3;
-      document.getElementById(`treg-${divKey}-${tIdx}`).textContent = tot.reg;
-      document.getElementById(`grand-${divKey}-${tIdx}`).textContent = `Grand Total: ${tot.grand}`;
+      if (team.individualOnly) {
+        updateIndOnlyIndicators(divKey, tIdx, bIdx);
+      } else {
+        const tot = calcTeamTotals(team);
+        const tg1 = document.getElementById(`tg1-${divKey}-${tIdx}`);
+        const tg2 = document.getElementById(`tg2-${divKey}-${tIdx}`);
+        const tg3 = document.getElementById(`tg3-${divKey}-${tIdx}`);
+        const treg = document.getElementById(`treg-${divKey}-${tIdx}`);
+        const grand = document.getElementById(`grand-${divKey}-${tIdx}`);
+        if (tg1) tg1.textContent = tot.g1;
+        if (tg2) tg2.textContent = tot.g2;
+        if (tg3) tg3.textContent = tot.g3;
+        if (treg) treg.textContent = tot.reg;
+        if (grand) grand.textContent = `Grand Total: ${tot.grand}`;
+        renderBracketsAdmin();
+      }
 
       saveDraft();
-      renderBracketsAdmin();
     }
 
     function updateBakerScore(divKey, tIdx, gameKey, rawVal) {
@@ -765,18 +960,20 @@
       team.baker[gameKey] = parseScoreInput(rawVal);
 
       const tot = calcTeamTotals(team);
-      document.getElementById(`tbkr-${divKey}-${tIdx}`).textContent = `Baker Total: ${tot.baker}`;
-      document.getElementById(`grand-${divKey}-${tIdx}`).textContent = `Grand Total: ${tot.grand}`;
+      const tbkr = document.getElementById(`tbkr-${divKey}-${tIdx}`);
+      const grand = document.getElementById(`grand-${divKey}-${tIdx}`);
+      if (tbkr) tbkr.textContent = `Baker Total: ${tot.baker}`;
+      if (grand) grand.textContent = `Grand Total: ${tot.grand}`;
 
       saveDraft();
       renderBracketsAdmin();
     }
 
     function addTeam(divKey) {
-      const num = state[divKey].teams.length + 1;
+      const regularCount = state[divKey].teams.filter(t => !t.individualOnly).length;
       state[divKey].teams.push({
         id: `${divKey}-team-${Date.now()}`,
-        name: `Team ${num}`,
+        name: `Team ${regularCount + 1}`,
         lanes: { g1: "", g2: "", g3: "", baker: "" },
         bowlers: Array.from({ length: 8 }, () =>
           divKey === "boys"
@@ -790,7 +987,8 @@
     }
 
     function getTop4Seeds(divKey) {
-      const ranked = [...state[divKey].teams]
+      const ranked = state[divKey].teams
+        .filter(t => !t.individualOnly)
         .map((t, idx) => ({ ...t, idx, tot: calcTeamTotals(t) }))
         .sort((a, b) => b.tot.grand - a.tot.grand || a.idx - b.idx);
 
